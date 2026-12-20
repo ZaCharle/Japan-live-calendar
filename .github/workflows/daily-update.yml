@@ -1,0 +1,28 @@
+name: Daily Concert Update
+
+on:
+  schedule:
+    - cron: "0 23 * * *" # UTC 23:00 = 东京时间次日 08:00
+  workflow_dispatch:     # 支持随时手动点按钮立刻更新
+
+permissions:
+  contents: write
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install requests beautifulsoup4
+      - name: Run zero-API updater
+        run: python scripts/update_concerts.py
+      - name: Commit updated data
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add -A concerts.json scripts/
+          git diff --cached --quiet || git commit -m "chore: daily update concerts.json"
+          git push
