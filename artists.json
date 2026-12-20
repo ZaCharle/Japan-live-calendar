@@ -1,0 +1,17 @@
+[
+  { "name": "SAKANACTION", "aliases": ["サカナクション"], "color": "#0d9488" },
+  { "name": "King Gnu", "aliases": ["キングヌー"], "color": "#dc2626" },
+  { "name": "椎名林檎", "aliases": ["東京事変"], "color": "#e11d48" },
+  { "name": "宇多田ヒカル", "aliases": ["宇多田光"], "color": "#4f46e5" },
+  { "name": "ZUTOMAYO", "aliases": ["ずっと真夜中でいいのに。"], "color": "#7c3aed" },
+  { "name": "ONE OK ROCK", "aliases": ["ワンオクロック"], "color": "#475569" },
+  { "name": "米津玄師", "aliases": ["Kenshi Yonezu"], "color": "#0891b2" },
+  { "name": "toe", "aliases": ["toe バンド"], "color": "#52525b" },
+  { "name": "Ado", "aliases": [], "color": "#2563eb" },
+  { "name": "RADWIMPS", "aliases": ["ラッドウィンプス"], "color": "#9333ea" },
+  { "name": "Suchmos", "aliases": ["サチモス"], "color": "#0284c7" },
+  { "name": "SPITZ", "aliases": ["スピッツ"], "color": "#16a34a" },
+  { "name": "Vaundy", "aliases": ["バウンディ"], "color": "#d97706" },
+  { "name": "藤井 風", "aliases": ["藤井風", "Fujii Kaze"], "color": "#0369a1" },
+  { "name": "あいみょん", "aliases": ["AIMYON"], "color": "#db2777" }
+]
