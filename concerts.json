@@ -1,0 +1,1591 @@
+{
+  "updated_at": "2026-12-20 06:00",
+  "artists": [
+    {
+      "name": "藤井 風",
+      "color": "#0284c7",
+      "url": "https://fujiikaze.com/live/",
+      "note": ""
+    },
+    {
+      "name": "Ado",
+      "color": "#2563eb",
+      "url": "https://www.universal-music.co.jp/ado/news/",
+      "note": ""
+    },
+    {
+      "name": "ZUTOMAYO",
+      "color": "#7c3aed",
+      "url": "https://zutomayo.net/live/",
+      "note": ""
+    },
+    {
+      "name": "あいみょん",
+      "color": "#db2777",
+      "url": "https://www.aimyong.net/feature/tour2027",
+      "note": ""
+    },
+    {
+      "name": "King Gnu",
+      "color": "#b91c1c",
+      "url": "https://kinggnu.jp/live/",
+      "note": ""
+    },
+    {
+      "name": "SAKANACTION",
+      "color": "#0f766e",
+      "url": "https://sakanaction.jp/feature/tour2026-2027",
+      "note": "除“透明”巡演外，可随时导入补录 20th 公演"
+    },
+    {
+      "name": "SPITZ",
+      "color": "#15803d",
+      "url": "https://sp.spimo.net/feature/2027tour_kettle",
+      "note": ""
+    },
+    {
+      "name": "Suchmos",
+      "color": "#0369a1",
+      "url": "https://www.suchmos.com/live/",
+      "note": ""
+    },
+    {
+      "name": "Vaundy",
+      "color": "#d97706",
+      "url": "https://member.vaundy.jp/feature/ARENATOUR_2728",
+      "note": ""
+    },
+    {
+      "name": "椎名林檎",
+      "color": "#be123c",
+      "url": "https://www.kronekodow.com/gaiko/bonno_bodai2026/",
+      "note": "全国巡演已于 2026/11/26 收官，暂无 2027 新日程。"
+    },
+    {
+      "name": "宇多田ヒカル",
+      "color": "#4338ca",
+      "url": "https://www.utadahikaru.jp/live/",
+      "note": "暂未官宣 2026 年底或 2027 年单独巡演。"
+    },
+    {
+      "name": "ONE OK ROCK",
+      "color": "#334155",
+      "url": "https://www.oneokrock.com/jp/",
+      "note": "DETOX JAPAN TOUR 已于 2026/09 收官，暂无 2027 日本日程。"
+    },
+    {
+      "name": "米津玄師",
+      "color": "#0d9488",
+      "url": "https://reissuerecords.net/2026/10/22/kenshi-yonezu-2026-2027-world-tour-ghost/",
+      "note": "日本巡演刚于 2026/12/17 收官，近期为海外世界巡演。"
+    },
+    {
+      "name": "toe",
+      "color": "#52525b",
+      "url": "https://www.toe.st/category/shows/",
+      "note": "2026 年 10 月 25 周年公演后暂未发布 2027 新排期。"
+    },
+    {
+      "name": "RADWIMPS",
+      "color": "#9333ea",
+      "url": "https://radwimps.jp/live/",
+      "note": "乐队全员 2027 巡演暂未官宣。"
+    }
+  ],
+  "events": [
+    {
+      "artist": "藤井 風",
+      "tour": "Fujii Kaze Prema World Tour",
+      "date": "2026-12-19",
+      "region": "東京",
+      "venue": "東京ドーム",
+      "time": "開場 16:00 / 開演 18:00",
+      "url": "https://hehn.fujiikaze.com/pwt/"
+    },
+    {
+      "artist": "藤井 風",
+      "tour": "Fujii Kaze Prema World Tour",
+      "date": "2026-12-20",
+      "region": "東京",
+      "venue": "東京ドーム",
+      "time": "開場 16:00 / 開演 18:00",
+      "url": "https://hehn.fujiikaze.com/pwt/"
+    },
+    {
+      "artist": "Suchmos",
+      "tour": "フェス出演（CDJ / FUKUOKA MUSIC FES / BE FES）",
+      "date": "2026-12-29",
+      "region": "千葉",
+      "venue": "幕張メッセ国際展示場（COUNTDOWN JAPAN）",
+      "time": "フェス出演（详见官网）",
+      "url": "https://www.suchmos.com/live/"
+    },
+    {
+      "artist": "Ado",
+      "tour": "Adoの歌ってみたツアー2027",
+      "date": "2027-01-10",
+      "region": "東京",
+      "venue": "有明アリーナ",
+      "time": "開場 15:30 / 開演 17:00",
+      "url": "https://www.universal-music.co.jp/ado/news/2026-10-19/"
+    },
+    {
+      "artist": "Ado",
+      "tour": "Adoの歌ってみたツアー2027",
+      "date": "2027-01-11",
+      "region": "東京",
+      "venue": "有明アリーナ",
+      "time": "開場 14:30 / 開演 16:00",
+      "url": "https://www.universal-music.co.jp/ado/news/2026-10-19/"
+    },
+    {
+      "artist": "ZUTOMAYO",
+      "tour": "ZUTOMAYO Hall Tour 2027「アピクラ電機」LÚ.NIM.LÀL",
+      "date": "2027-01-15",
+      "region": "広島",
+      "venue": "広島文化学園HBGホール",
+      "time": "開演 18:00（開場は特設サイト参照）",
+      "url": "https://zutomayo.net/apicula/"
+    },
+    {
+      "artist": "ZUTOMAYO",
+      "tour": "ZUTOMAYO Hall Tour 2027「アピクラ電機」LÚ.NIM.LÀL",
+      "date": "2027-01-18",
+      "region": "千葉",
+      "venue": "市川市文化会館 大ホール",
+      "time": "開場 17:30 / 開演 18:30",
+      "url": "https://zutomayo.net/apicula/"
+    },
+    {
+      "artist": "ZUTOMAYO",
+      "tour": "ZUTOMAYO Hall Tour 2027「アピクラ電機」LÚ.NIM.LÀL",
+      "date": "2027-01-19",
+      "region": "千葉",
+      "venue": "市川市文化会館 大ホール",
+      "time": "開場 17:30 / 開演 18:30",
+      "url": "https://zutomayo.net/apicula/"
+    },
+    {
+      "artist": "ZUTOMAYO",
+      "tour": "ZUTOMAYO Hall Tour 2027「アピクラ電機」LÚ.NIM.LÀL",
+      "date": "2027-01-21",
+      "region": "東京",
+      "venue": "J:COMホール八王子",
+      "time": "開場 18:00 / 開演 19:00",
+      "url": "https://zutomayo.net/apicula/"
+    },
+    {
+      "artist": "ZUTOMAYO",
+      "tour": "ZUTOMAYO Hall Tour 2027「アピクラ電機」LÚ.NIM.LÀL",
+      "date": "2027-01-26",
+      "region": "東京",
+      "venue": "SGCホール有明",
+      "time": "详见特設サイト",
+      "url": "https://zutomayo.net/apicula/"
+    },
+    {
+      "artist": "ZUTOMAYO",
+      "tour": "ZUTOMAYO Hall Tour 2027「アピクラ電機」LÚ.NIM.LÀL",
+      "date": "2027-01-27",
+      "region": "東京",
+      "venue": "SGCホール有明",
+      "time": "详见特設サイト",
+      "url": "https://zutomayo.net/apicula/"
+    },
+    {
+      "artist": "Ado",
+      "tour": "Adoの歌ってみたツアー2027",
+      "date": "2027-01-30",
+      "region": "大阪",
+      "venue": "Asueアリーナ大阪",
+      "time": "開場 15:30 / 開演 17:00",
+      "url": "https://www.universal-music.co.jp/ado/news/2026-10-19/"
+    },
+    {
+      "artist": "Suchmos",
+      "tour": "フェス出演（CDJ / FUKUOKA MUSIC FES / BE FES）",
+      "date": "2027-01-30",
+      "region": "福岡",
+      "venue": "みずほPayPayドーム福岡（FUKUOKA MUSIC FES.2027）",
+      "time": "フェス出演（详见官网）",
+      "url": "https://www.suchmos.com/live/"
+    },
+    {
+      "artist": "Ado",
+      "tour": "Adoの歌ってみたツアー2027",
+      "date": "2027-01-31",
+      "region": "大阪",
+      "venue": "Asueアリーナ大阪",
+      "time": "開場 14:30 / 開演 16:00",
+      "url": "https://www.universal-music.co.jp/ado/news/2026-10-19/"
+    },
+    {
+      "artist": "ZUTOMAYO",
+      "tour": "ZUTOMAYO Hall Tour 2027「アピクラ電機」LÚ.NIM.LÀL",
+      "date": "2027-02-06",
+      "region": "静岡",
+      "venue": "富士市文化会館ロゼシアター",
+      "time": "详见特設サイト",
+      "url": "https://zutomayo.net/apicula/"
+    },
+    {
+      "artist": "あいみょん",
+      "tour": "AIMYON TOUR 2027 - cosmic % -",
+      "date": "2027-02-06",
+      "region": "神奈川",
+      "venue": "ぴあアリーナMM",
+      "time": "開場 17:00 / 開演 18:00",
+      "url": "https://www.aimyong.net/feature/tour2027"
+    },
+    {
+      "artist": "Suchmos",
+      "tour": "フェス出演（CDJ / FUKUOKA MUSIC FES / BE FES）",
+      "date": "2027-02-06",
+      "region": "東京",
+      "venue": "国立代々木競技場 第一体育館（BE FES）",
+      "time": "開場 10:00 / 開演 11:00",
+      "url": "https://www.suchmos.com/live/"
+    },
+    {
+      "artist": "あいみょん",
+      "tour": "AIMYON TOUR 2027 - cosmic % -",
+      "date": "2027-02-07",
+      "region": "神奈川",
+      "venue": "ぴあアリーナMM",
+      "time": "開場 16:00 / 開演 17:00",
+      "url": "https://www.aimyong.net/feature/tour2027"
+    },
+    {
+      "artist": "あいみょん",
+      "tour": "AIMYON TOUR 2027 - cosmic % -",
+      "date": "2027-02-13",
+      "region": "福井",
+      "venue": "サンドーム福井",
+      "time": "開場 17:00 / 開演 18:00",
+      "url": "https://www.aimyong.net/feature/tour2027"
+    },
+    {
+      "artist": "あいみょん",
+      "tour": "AIMYON TOUR 2027 - cosmic % -",
+      "date": "2027-02-14",
+      "region": "福井",
+      "venue": "サンドーム福井",
+      "time": "開場 16:00 / 開演 17:00",
+      "url": "https://www.aimyong.net/feature/tour2027"
+    },
+    {
+      "artist": "ZUTOMAYO",
+      "tour": "ZUTOMAYO Hall Tour 2027「アピクラ電機」LÚ.NIM.LÀL",
+      "date": "2027-02-15",
+      "region": "兵庫",
+      "venue": "神戸国際会館こくさいホール",
+      "time": "開場 18:00 / 開演 19:00",
+      "url": "https://zutomayo.net/apicula/"
+    },
+    {
+      "artist": "ZUTOMAYO",
+      "tour": "ZUTOMAYO Hall Tour 2027「アピクラ電機」LÚ.NIM.LÀL",
+      "date": "2027-02-16",
+      "region": "兵庫",
+      "venue": "神戸国際会館こくさいホール",
+      "time": "详见特設サイト",
+      "url": "https://zutomayo.net/apicula/"
+    },
+    {
+      "artist": "King Gnu",
+      "tour": "King Gnu 10th Anniversary Opening Live “KICKOFF”",
+      "date": "2027-02-17",
+      "region": "東京",
+      "venue": "東京ドーム",
+      "time": "開場 16:30 / 開演 18:30",
+      "url": "https://clubgnu.com/10th_KICKOFF/"
+    },
+    {
+      "artist": "King Gnu",
+      "tour": "King Gnu 10th Anniversary Opening Live “KICKOFF”",
+      "date": "2027-02-18",
+      "region": "東京",
+      "venue": "東京ドーム",
+      "time": "開場 16:30 / 開演 18:30",
+      "url": "https://clubgnu.com/10th_KICKOFF/"
+    },
+    {
+      "artist": "あいみょん",
+      "tour": "AIMYON TOUR 2027 - cosmic % -",
+      "date": "2027-02-20",
+      "region": "新潟",
+      "venue": "朱鷺メッセ・新潟コンベンションセンター",
+      "time": "開場 17:00 / 開演 18:00",
+      "url": "https://www.aimyong.net/feature/tour2027"
+    },
+    {
+      "artist": "SAKANACTION",
+      "tour": "SAKANAQUARIUM 2026-2027 “透明”",
+      "date": "2027-02-20",
+      "region": "千葉",
+      "venue": "ららアリーナ 東京ベイ",
+      "time": "開場 17:00 / 開演 18:00",
+      "url": "https://sakanaction.jp/feature/tour2026-2027"
+    },
+    {
+      "artist": "ZUTOMAYO",
+      "tour": "ZUTOMAYO Hall Tour 2027「アピクラ電機」LÚ.NIM.LÀL",
+      "date": "2027-02-21",
+      "region": "大分",
+      "venue": "iichikoグランシアタ",
+      "time": "详见特設サイト",
+      "url": "https://zutomayo.net/apicula/"
+    },
+    {
+      "artist": "あいみょん",
+      "tour": "AIMYON TOUR 2027 - cosmic % -",
+      "date": "2027-02-21",
+      "region": "新潟",
+      "venue": "朱鷺メッセ・新潟コンベンションセンター",
+      "time": "開場 16:00 / 開演 17:00",
+      "url": "https://www.aimyong.net/feature/tour2027"
+    },
+    {
+      "artist": "SAKANACTION",
+      "tour": "SAKANAQUARIUM 2026-2027 “透明”",
+      "date": "2027-02-21",
+      "region": "千葉",
+      "venue": "ららアリーナ 東京ベイ",
+      "time": "详见特設サイト",
+      "url": "https://sakanaction.jp/feature/tour2026-2027"
+    },
+    {
+      "artist": "ZUTOMAYO",
+      "tour": "ZUTOMAYO Hall Tour 2027「アピクラ電機」LÚ.NIM.LÀL",
+      "date": "2027-02-23",
+      "region": "熊本",
+      "venue": "熊本城ホール メインホール",
+      "time": "详见特設サイト",
+      "url": "https://zutomayo.net/apicula/"
+    },
+    {
+      "artist": "SAKANACTION",
+      "tour": "SAKANAQUARIUM 2026-2027 “透明”",
+      "date": "2027-02-23",
+      "region": "千葉",
+      "venue": "ららアリーナ 東京ベイ",
+      "time": "開場 16:00 / 開演 17:00",
+      "url": "https://sakanaction.jp/feature/tour2026-2027"
+    },
+    {
+      "artist": "Ado",
+      "tour": "Adoの歌ってみたツアー2027",
+      "date": "2027-02-27",
+      "region": "愛知",
+      "venue": "ポートメッセなごや 第1展示館",
+      "time": "開場 15:30 / 開演 17:00",
+      "url": "https://www.universal-music.co.jp/ado/news/2026-10-19/"
+    },
+    {
+      "artist": "ZUTOMAYO",
+      "tour": "ZUTOMAYO Hall Tour 2027「アピクラ電機」LÚ.NIM.LÀL",
+      "date": "2027-02-27",
+      "region": "福島",
+      "venue": "いわき芸術文化交流会館アリオス アルパイン大ホール",
+      "time": "详见特設サイト",
+      "url": "https://zutomayo.net/apicula/"
+    },
+    {
+      "artist": "SAKANACTION",
+      "tour": "SAKANAQUARIUM 2026-2027 “透明”",
+      "date": "2027-02-27",
+      "region": "千葉",
+      "venue": "ららアリーナ 東京ベイ",
+      "time": "详见特設サイト",
+      "url": "https://sakanaction.jp/feature/tour2026-2027"
+    },
+    {
+      "artist": "Ado",
+      "tour": "Adoの歌ってみたツアー2027",
+      "date": "2027-02-28",
+      "region": "愛知",
+      "venue": "ポートメッセなごや 第1展示館",
+      "time": "開場 14:30 / 開演 16:00",
+      "url": "https://www.universal-music.co.jp/ado/news/2026-10-19/"
+    },
+    {
+      "artist": "SAKANACTION",
+      "tour": "SAKANAQUARIUM 2026-2027 “透明”",
+      "date": "2027-02-28",
+      "region": "千葉",
+      "venue": "ららアリーナ 東京ベイ",
+      "time": "详见特設サイト",
+      "url": "https://sakanaction.jp/feature/tour2026-2027"
+    },
+    {
+      "artist": "ZUTOMAYO",
+      "tour": "ZUTOMAYO Hall Tour 2027「アピクラ電機」LÚ.NIM.LÀL",
+      "date": "2027-03-04",
+      "region": "東京",
+      "venue": "東京ガーデンシアター",
+      "time": "開演 19:00（開場は特設サイト参照）",
+      "url": "https://zutomayo.net/apicula/"
+    },
+    {
+      "artist": "ZUTOMAYO",
+      "tour": "ZUTOMAYO Hall Tour 2027「アピクラ電機」LÚ.NIM.LÀL",
+      "date": "2027-03-05",
+      "region": "東京",
+      "venue": "東京ガーデンシアター",
+      "time": "详见特設サイト",
+      "url": "https://zutomayo.net/apicula/"
+    },
+    {
+      "artist": "SAKANACTION",
+      "tour": "SAKANAQUARIUM 2026-2027 “透明”",
+      "date": "2027-03-06",
+      "region": "北海道",
+      "venue": "北海道立総合体育センター 北海きたえーる",
+      "time": "详见特設サイト",
+      "url": "https://sakanaction.jp/feature/tour2026-2027"
+    },
+    {
+      "artist": "SPITZ",
+      "tour": "SPITZ JAMBOREE TOUR 2027 “kettle”",
+      "date": "2027-03-06",
+      "region": "神奈川",
+      "venue": "横浜アリーナ",
+      "time": "開場 17:00 / 開演 18:00",
+      "url": "https://sp.spimo.net/feature/2027tour_kettle"
+    },
+    {
+      "artist": "SAKANACTION",
+      "tour": "SAKANAQUARIUM 2026-2027 “透明”",
+      "date": "2027-03-07",
+      "region": "北海道",
+      "venue": "北海道立総合体育センター 北海きたえーる",
+      "time": "详见特設サイト",
+      "url": "https://sakanaction.jp/feature/tour2026-2027"
+    },
+    {
+      "artist": "SPITZ",
+      "tour": "SPITZ JAMBOREE TOUR 2027 “kettle”",
+      "date": "2027-03-07",
+      "region": "神奈川",
+      "venue": "横浜アリーナ",
+      "time": "開場 17:00 / 開演 18:00",
+      "url": "https://sp.spimo.net/feature/2027tour_kettle"
+    },
+    {
+      "artist": "ZUTOMAYO",
+      "tour": "ZUTOMAYO Hall Tour 2027「アピクラ電機」LÚ.NIM.LÀL",
+      "date": "2027-03-13",
+      "region": "愛媛",
+      "venue": "松山市民会館 大ホール",
+      "time": "详见特設サイト",
+      "url": "https://zutomayo.net/apicula/"
+    },
+    {
+      "artist": "あいみょん",
+      "tour": "AIMYON TOUR 2027 - cosmic % -",
+      "date": "2027-03-13",
+      "region": "神奈川",
+      "venue": "K-Arena Yokohama",
+      "time": "開場 16:30 / 開演 18:00",
+      "url": "https://www.aimyong.net/feature/tour2027"
+    },
+    {
+      "artist": "King Gnu",
+      "tour": "King Gnu 10th Anniversary Opening Live “KICKOFF”",
+      "date": "2027-03-13",
+      "region": "大阪",
+      "venue": "京セラドーム大阪",
+      "time": "開場 15:00 / 開演 17:00",
+      "url": "https://clubgnu.com/10th_KICKOFF/"
+    },
+    {
+      "artist": "SPITZ",
+      "tour": "SPITZ JAMBOREE TOUR 2027 “kettle”",
+      "date": "2027-03-13",
+      "region": "千葉",
+      "venue": "LaLa arena TOKYO-BAY",
+      "time": "開場 17:00 / 開演 18:00",
+      "url": "https://sp.spimo.net/feature/2027tour_kettle"
+    },
+    {
+      "artist": "Suchmos",
+      "tour": "Suchmos BAY SIDE TOUR 2027",
+      "date": "2027-03-13",
+      "region": "宮城",
+      "venue": "ゼビオアリーナ仙台",
+      "time": "開場 17:00 / 開演 18:00",
+      "url": "https://www.suchmos.com/live/"
+    },
+    {
+      "artist": "あいみょん",
+      "tour": "AIMYON TOUR 2027 - cosmic % -",
+      "date": "2027-03-14",
+      "region": "神奈川",
+      "venue": "K-Arena Yokohama",
+      "time": "開場 15:30 / 開演 17:00",
+      "url": "https://www.aimyong.net/feature/tour2027"
+    },
+    {
+      "artist": "King Gnu",
+      "tour": "King Gnu 10th Anniversary Opening Live “KICKOFF”",
+      "date": "2027-03-14",
+      "region": "大阪",
+      "venue": "京セラドーム大阪",
+      "time": "開場 15:00 / 開演 17:00",
+      "url": "https://clubgnu.com/10th_KICKOFF/"
+    },
+    {
+      "artist": "SPITZ",
+      "tour": "SPITZ JAMBOREE TOUR 2027 “kettle”",
+      "date": "2027-03-14",
+      "region": "千葉",
+      "venue": "LaLa arena TOKYO-BAY",
+      "time": "開場 17:00 / 開演 18:00",
+      "url": "https://sp.spimo.net/feature/2027tour_kettle"
+    },
+    {
+      "artist": "Suchmos",
+      "tour": "Suchmos BAY SIDE TOUR 2027",
+      "date": "2027-03-14",
+      "region": "宮城",
+      "venue": "ゼビオアリーナ仙台",
+      "time": "開場 15:00 / 開演 16:00",
+      "url": "https://www.suchmos.com/live/"
+    },
+    {
+      "artist": "ZUTOMAYO",
+      "tour": "ZUTOMAYO Hall Tour 2027「アピクラ電機」LÚ.NIM.LÀL",
+      "date": "2027-03-15",
+      "region": "福岡",
+      "venue": "福岡サンパレス",
+      "time": "详见特設サイト",
+      "url": "https://zutomayo.net/apicula/"
+    },
+    {
+      "artist": "ZUTOMAYO",
+      "tour": "ZUTOMAYO Hall Tour 2027「アピクラ電機」LÚ.NIM.LÀL",
+      "date": "2027-03-16",
+      "region": "山口",
+      "venue": "KDDI維新ホール",
+      "time": "详见特設サイト",
+      "url": "https://zutomayo.net/apicula/"
+    },
+    {
+      "artist": "SAKANACTION",
+      "tour": "SAKANAQUARIUM 2026-2027 “透明”",
+      "date": "2027-03-17",
+      "region": "兵庫",
+      "venue": "GLION ARENA KOBE",
+      "time": "详见特設サイト",
+      "url": "https://sakanaction.jp/feature/tour2026-2027"
+    },
+    {
+      "artist": "SAKANACTION",
+      "tour": "SAKANAQUARIUM 2026-2027 “透明”",
+      "date": "2027-03-18",
+      "region": "兵庫",
+      "venue": "GLION ARENA KOBE",
+      "time": "详见特設サイト",
+      "url": "https://sakanaction.jp/feature/tour2026-2027"
+    },
+    {
+      "artist": "あいみょん",
+      "tour": "AIMYON TOUR 2027 - cosmic % -",
+      "date": "2027-03-20",
+      "region": "宮城",
+      "venue": "セキスイハイムスーパーアリーナ",
+      "time": "開場 17:00 / 開演 18:00",
+      "url": "https://www.aimyong.net/feature/tour2027"
+    },
+    {
+      "artist": "SPITZ",
+      "tour": "SPITZ JAMBOREE TOUR 2027 “kettle”",
+      "date": "2027-03-20",
+      "region": "長野",
+      "venue": "長野ビッグハット",
+      "time": "開場 17:00 / 開演 18:00",
+      "url": "https://sp.spimo.net/feature/2027tour_kettle"
+    },
+    {
+      "artist": "あいみょん",
+      "tour": "AIMYON TOUR 2027 - cosmic % -",
+      "date": "2027-03-21",
+      "region": "宮城",
+      "venue": "セキスイハイムスーパーアリーナ",
+      "time": "開場 16:00 / 開演 17:00",
+      "url": "https://www.aimyong.net/feature/tour2027"
+    },
+    {
+      "artist": "SPITZ",
+      "tour": "SPITZ JAMBOREE TOUR 2027 “kettle”",
+      "date": "2027-03-21",
+      "region": "長野",
+      "venue": "長野ビッグハット",
+      "time": "開場 17:00 / 開演 18:00",
+      "url": "https://sp.spimo.net/feature/2027tour_kettle"
+    },
+    {
+      "artist": "ZUTOMAYO",
+      "tour": "ZUTOMAYO Hall Tour 2027「アピクラ電機」LÚ.NIM.LÀL",
+      "date": "2027-03-24",
+      "region": "愛知",
+      "venue": "愛知県芸術劇場 大ホール",
+      "time": "详见特設サイト",
+      "url": "https://zutomayo.net/apicula/"
+    },
+    {
+      "artist": "ZUTOMAYO",
+      "tour": "ZUTOMAYO Hall Tour 2027「アピクラ電機」LÚ.NIM.LÀL",
+      "date": "2027-03-25",
+      "region": "愛知",
+      "venue": "愛知県芸術劇場 大ホール",
+      "time": "详见特設サイト",
+      "url": "https://zutomayo.net/apicula/"
+    },
+    {
+      "artist": "SAKANACTION",
+      "tour": "SAKANAQUARIUM 2026-2027 “透明”",
+      "date": "2027-03-27",
+      "region": "愛知",
+      "venue": "ポートメッセなごや 第一展示館",
+      "time": "開場 17:00 / 開演 18:00",
+      "url": "https://sakanaction.jp/feature/tour2026-2027"
+    },
+    {
+      "artist": "SPITZ",
+      "tour": "SPITZ JAMBOREE TOUR 2027 “kettle”",
+      "date": "2027-03-27",
+      "region": "福岡",
+      "venue": "マリンメッセ福岡 A館",
+      "time": "開場 17:00 / 開演 18:00",
+      "url": "https://sp.spimo.net/feature/2027tour_kettle"
+    },
+    {
+      "artist": "SAKANACTION",
+      "tour": "SAKANAQUARIUM 2026-2027 “透明”",
+      "date": "2027-03-28",
+      "region": "愛知",
+      "venue": "ポートメッセなごや 第一展示館",
+      "time": "開場 16:00 / 開演 17:00",
+      "url": "https://sakanaction.jp/feature/tour2026-2027"
+    },
+    {
+      "artist": "SPITZ",
+      "tour": "SPITZ JAMBOREE TOUR 2027 “kettle”",
+      "date": "2027-03-28",
+      "region": "福岡",
+      "venue": "マリンメッセ福岡 A館",
+      "time": "開場 17:00 / 開演 18:00",
+      "url": "https://sp.spimo.net/feature/2027tour_kettle"
+    },
+    {
+      "artist": "ZUTOMAYO",
+      "tour": "ZUTOMAYO Hall Tour 2027「アピクラ電機」LÚ.NIM.LÀL",
+      "date": "2027-03-30",
+      "region": "石川",
+      "venue": "金沢歌劇座",
+      "time": "详见特設サイト",
+      "url": "https://zutomayo.net/apicula/"
+    },
+    {
+      "artist": "ZUTOMAYO",
+      "tour": "ZUTOMAYO Hall Tour 2027「アピクラ電機」LÚ.NIM.LÀL",
+      "date": "2027-03-31",
+      "region": "石川",
+      "venue": "金沢歌劇座",
+      "time": "详见特設サイト",
+      "url": "https://zutomayo.net/apicula/"
+    },
+    {
+      "artist": "あいみょん",
+      "tour": "AIMYON TOUR 2027 - cosmic % -",
+      "date": "2027-03-31",
+      "region": "東京",
+      "venue": "国立代々木競技場 第一体育館",
+      "time": "開場 17:30 / 開演 18:30",
+      "url": "https://www.aimyong.net/feature/tour2027"
+    },
+    {
+      "artist": "あいみょん",
+      "tour": "AIMYON TOUR 2027 - cosmic % -",
+      "date": "2027-04-01",
+      "region": "東京",
+      "venue": "国立代々木競技場 第一体育館",
+      "time": "開場 17:30 / 開演 18:30",
+      "url": "https://www.aimyong.net/feature/tour2027"
+    },
+    {
+      "artist": "SAKANACTION",
+      "tour": "SAKANAQUARIUM 2026-2027 “透明”",
+      "date": "2027-04-03",
+      "region": "香川",
+      "venue": "あなぶきアリーナ香川",
+      "time": "開場 17:00 / 開演 18:00",
+      "url": "https://sakanaction.jp/feature/tour2026-2027"
+    },
+    {
+      "artist": "SPITZ",
+      "tour": "SPITZ JAMBOREE TOUR 2027 “kettle”",
+      "date": "2027-04-03",
+      "region": "広島",
+      "venue": "広島グリーンアリーナ",
+      "time": "開場 17:00 / 開演 18:00",
+      "url": "https://sp.spimo.net/feature/2027tour_kettle"
+    },
+    {
+      "artist": "SAKANACTION",
+      "tour": "SAKANAQUARIUM 2026-2027 “透明”",
+      "date": "2027-04-04",
+      "region": "香川",
+      "venue": "あなぶきアリーナ香川",
+      "time": "详见特設サイト",
+      "url": "https://sakanaction.jp/feature/tour2026-2027"
+    },
+    {
+      "artist": "SPITZ",
+      "tour": "SPITZ JAMBOREE TOUR 2027 “kettle”",
+      "date": "2027-04-04",
+      "region": "広島",
+      "venue": "広島グリーンアリーナ",
+      "time": "開場 17:00 / 開演 18:00",
+      "url": "https://sp.spimo.net/feature/2027tour_kettle"
+    },
+    {
+      "artist": "ZUTOMAYO",
+      "tour": "ZUTOMAYO Hall Tour 2027「アピクラ電機」LÚ.NIM.LÀL",
+      "date": "2027-04-08",
+      "region": "奈良",
+      "venue": "なら100年会館 大ホール",
+      "time": "详见特設サイト",
+      "url": "https://zutomayo.net/apicula/"
+    },
+    {
+      "artist": "ZUTOMAYO",
+      "tour": "ZUTOMAYO Hall Tour 2027「アピクラ電機」LÚ.NIM.LÀL",
+      "date": "2027-04-10",
+      "region": "岡山",
+      "venue": "岡山芸術創造劇場 ハレノワ 大劇場",
+      "time": "详见特設サイト",
+      "url": "https://zutomayo.net/apicula/"
+    },
+    {
+      "artist": "SPITZ",
+      "tour": "SPITZ JAMBOREE TOUR 2027 “kettle”",
+      "date": "2027-04-10",
+      "region": "北海道",
+      "venue": "北海きたえーる",
+      "time": "開場 17:00 / 開演 18:00",
+      "url": "https://sp.spimo.net/feature/2027tour_kettle"
+    },
+    {
+      "artist": "ZUTOMAYO",
+      "tour": "ZUTOMAYO Hall Tour 2027「アピクラ電機」LÚ.NIM.LÀL",
+      "date": "2027-04-11",
+      "region": "岡山",
+      "venue": "岡山芸術創造劇場 ハレノワ 大劇場",
+      "time": "详见特設サイト",
+      "url": "https://zutomayo.net/apicula/"
+    },
+    {
+      "artist": "SPITZ",
+      "tour": "SPITZ JAMBOREE TOUR 2027 “kettle”",
+      "date": "2027-04-11",
+      "region": "北海道",
+      "venue": "北海きたえーる",
+      "time": "開場 17:00 / 開演 18:00",
+      "url": "https://sp.spimo.net/feature/2027tour_kettle"
+    },
+    {
+      "artist": "Suchmos",
+      "tour": "Suchmos BAY SIDE TOUR 2027",
+      "date": "2027-04-16",
+      "region": "福岡",
+      "venue": "マリンメッセ福岡 B館",
+      "time": "開場 18:00 / 開演 19:00",
+      "url": "https://www.suchmos.com/live/"
+    },
+    {
+      "artist": "あいみょん",
+      "tour": "AIMYON TOUR 2027 - cosmic % -",
+      "date": "2027-04-17",
+      "region": "兵庫",
+      "venue": "GLION ARENA KOBE",
+      "time": "開場 17:00 / 開演 18:00",
+      "url": "https://www.aimyong.net/feature/tour2027"
+    },
+    {
+      "artist": "SAKANACTION",
+      "tour": "SAKANAQUARIUM 2026-2027 “透明”",
+      "date": "2027-04-17",
+      "region": "宮城",
+      "venue": "ゼビオアリーナ仙台",
+      "time": "详见特設サイト",
+      "url": "https://sakanaction.jp/feature/tour2026-2027"
+    },
+    {
+      "artist": "SPITZ",
+      "tour": "SPITZ JAMBOREE TOUR 2027 “kettle”",
+      "date": "2027-04-17",
+      "region": "沖縄",
+      "venue": "沖縄サントリーアリーナ",
+      "time": "開場 17:00 / 開演 18:00",
+      "url": "https://sp.spimo.net/feature/2027tour_kettle"
+    },
+    {
+      "artist": "Suchmos",
+      "tour": "Suchmos BAY SIDE TOUR 2027",
+      "date": "2027-04-17",
+      "region": "福岡",
+      "venue": "マリンメッセ福岡 B館",
+      "time": "開場 15:00 / 開演 16:00",
+      "url": "https://www.suchmos.com/live/"
+    },
+    {
+      "artist": "あいみょん",
+      "tour": "AIMYON TOUR 2027 - cosmic % -",
+      "date": "2027-04-18",
+      "region": "兵庫",
+      "venue": "GLION ARENA KOBE",
+      "time": "開場 16:00 / 開演 17:00",
+      "url": "https://www.aimyong.net/feature/tour2027"
+    },
+    {
+      "artist": "SAKANACTION",
+      "tour": "SAKANAQUARIUM 2026-2027 “透明”",
+      "date": "2027-04-18",
+      "region": "宮城",
+      "venue": "ゼビオアリーナ仙台",
+      "time": "详见特設サイト",
+      "url": "https://sakanaction.jp/feature/tour2026-2027"
+    },
+    {
+      "artist": "SPITZ",
+      "tour": "SPITZ JAMBOREE TOUR 2027 “kettle”",
+      "date": "2027-04-18",
+      "region": "沖縄",
+      "venue": "沖縄サントリーアリーナ",
+      "time": "開場 17:00 / 開演 18:00",
+      "url": "https://sp.spimo.net/feature/2027tour_kettle"
+    },
+    {
+      "artist": "ZUTOMAYO",
+      "tour": "ZUTOMAYO Hall Tour 2027「アピクラ電機」LÚ.NIM.LÀL",
+      "date": "2027-04-20",
+      "region": "北海道",
+      "venue": "札幌文化芸術劇場 hitaru",
+      "time": "详见特設サイト",
+      "url": "https://zutomayo.net/apicula/"
+    },
+    {
+      "artist": "ZUTOMAYO",
+      "tour": "ZUTOMAYO Hall Tour 2027「アピクラ電機」LÚ.NIM.LÀL",
+      "date": "2027-04-21",
+      "region": "北海道",
+      "venue": "札幌文化芸術劇場 hitaru",
+      "time": "详见特設サイト",
+      "url": "https://zutomayo.net/apicula/"
+    },
+    {
+      "artist": "あいみょん",
+      "tour": "AIMYON TOUR 2027 - cosmic % -",
+      "date": "2027-04-21",
+      "region": "愛知",
+      "venue": "クロコくんホール（旧 日本ガイシホール）",
+      "time": "開場 17:30 / 開演 18:30",
+      "url": "https://www.aimyong.net/feature/tour2027"
+    },
+    {
+      "artist": "あいみょん",
+      "tour": "AIMYON TOUR 2027 - cosmic % -",
+      "date": "2027-04-22",
+      "region": "愛知",
+      "venue": "クロコくんホール（旧 日本ガイシホール）",
+      "time": "開場 17:30 / 開演 18:30",
+      "url": "https://www.aimyong.net/feature/tour2027"
+    },
+    {
+      "artist": "SAKANACTION",
+      "tour": "SAKANAQUARIUM 2026-2027 “透明”",
+      "date": "2027-04-24",
+      "region": "福井",
+      "venue": "サンドーム福井",
+      "time": "详见特設サイト",
+      "url": "https://sakanaction.jp/feature/tour2026-2027"
+    },
+    {
+      "artist": "SPITZ",
+      "tour": "SPITZ JAMBOREE TOUR 2027 “kettle”",
+      "date": "2027-04-24",
+      "region": "静岡",
+      "venue": "静岡エコパアリーナ",
+      "time": "開場 17:00 / 開演 18:00",
+      "url": "https://sp.spimo.net/feature/2027tour_kettle"
+    },
+    {
+      "artist": "Suchmos",
+      "tour": "Suchmos BAY SIDE TOUR 2027",
+      "date": "2027-04-24",
+      "region": "神奈川",
+      "venue": "Kアリーナ横浜",
+      "time": "開場 16:30 / 開演 18:00",
+      "url": "https://www.suchmos.com/live/"
+    },
+    {
+      "artist": "SAKANACTION",
+      "tour": "SAKANAQUARIUM 2026-2027 “透明”",
+      "date": "2027-04-25",
+      "region": "福井",
+      "venue": "サンドーム福井",
+      "time": "详见特設サイト",
+      "url": "https://sakanaction.jp/feature/tour2026-2027"
+    },
+    {
+      "artist": "SPITZ",
+      "tour": "SPITZ JAMBOREE TOUR 2027 “kettle”",
+      "date": "2027-04-25",
+      "region": "静岡",
+      "venue": "静岡エコパアリーナ",
+      "time": "開場 17:00 / 開演 18:00",
+      "url": "https://sp.spimo.net/feature/2027tour_kettle"
+    },
+    {
+      "artist": "Suchmos",
+      "tour": "Suchmos BAY SIDE TOUR 2027",
+      "date": "2027-04-25",
+      "region": "神奈川",
+      "venue": "Kアリーナ横浜",
+      "time": "開場 15:30 / 開演 17:00",
+      "url": "https://www.suchmos.com/live/"
+    },
+    {
+      "artist": "ZUTOMAYO",
+      "tour": "ZUTOMAYO Hall Tour 2027「アピクラ電機」LÚ.NIM.LÀL",
+      "date": "2027-04-27",
+      "region": "大阪",
+      "venue": "フェスティバルホール",
+      "time": "详见特設サイト",
+      "url": "https://zutomayo.net/apicula/"
+    },
+    {
+      "artist": "ZUTOMAYO",
+      "tour": "ZUTOMAYO Hall Tour 2027「アピクラ電機」LÚ.NIM.LÀL",
+      "date": "2027-04-28",
+      "region": "大阪",
+      "venue": "フェスティバルホール",
+      "time": "详见特設サイト",
+      "url": "https://zutomayo.net/apicula/"
+    },
+    {
+      "artist": "あいみょん",
+      "tour": "AIMYON TOUR 2027 - cosmic % -",
+      "date": "2027-04-28",
+      "region": "静岡",
+      "venue": "静岡エコパアリーナ",
+      "time": "開場 17:00 / 開演 18:00",
+      "url": "https://www.aimyong.net/feature/tour2027"
+    },
+    {
+      "artist": "あいみょん",
+      "tour": "AIMYON TOUR 2027 - cosmic % -",
+      "date": "2027-04-29",
+      "region": "静岡",
+      "venue": "静岡エコパアリーナ",
+      "time": "開場 16:00 / 開演 17:00",
+      "url": "https://www.aimyong.net/feature/tour2027"
+    },
+    {
+      "artist": "ZUTOMAYO",
+      "tour": "ZUTOMAYO Hall Tour 2027「アピクラ電機」LÚ.NIM.LÀL",
+      "date": "2027-05-01",
+      "region": "東京",
+      "venue": "立川ステージガーデン",
+      "time": "開演 18:00（開場は特設サイト参照）",
+      "url": "https://zutomayo.net/apicula/"
+    },
+    {
+      "artist": "SPITZ",
+      "tour": "SPITZ JAMBOREE TOUR 2027 “kettle”",
+      "date": "2027-05-01",
+      "region": "宮城",
+      "venue": "宮城・セキスイハイムスーパーアリーナ",
+      "time": "開場 17:00 / 開演 18:00",
+      "url": "https://sp.spimo.net/feature/2027tour_kettle"
+    },
+    {
+      "artist": "Suchmos",
+      "tour": "Suchmos BAY SIDE TOUR 2027",
+      "date": "2027-05-01",
+      "region": "兵庫",
+      "venue": "GLION ARENA KOBE",
+      "time": "開場 17:00 / 開演 18:00",
+      "url": "https://www.suchmos.com/live/"
+    },
+    {
+      "artist": "ZUTOMAYO",
+      "tour": "ZUTOMAYO Hall Tour 2027「アピクラ電機」LÚ.NIM.LÀL",
+      "date": "2027-05-02",
+      "region": "東京",
+      "venue": "立川ステージガーデン",
+      "time": "開演 18:00（開場は特設サイト参照）",
+      "url": "https://zutomayo.net/apicula/"
+    },
+    {
+      "artist": "あいみょん",
+      "tour": "AIMYON TOUR 2027 - cosmic % -",
+      "date": "2027-05-02",
+      "region": "神奈川",
+      "venue": "K-Arena Yokohama",
+      "time": "開場 16:30 / 開演 18:00",
+      "url": "https://www.aimyong.net/feature/tour2027"
+    },
+    {
+      "artist": "SPITZ",
+      "tour": "SPITZ JAMBOREE TOUR 2027 “kettle”",
+      "date": "2027-05-02",
+      "region": "宮城",
+      "venue": "宮城・セキスイハイムスーパーアリーナ",
+      "time": "開場 17:00 / 開演 18:00",
+      "url": "https://sp.spimo.net/feature/2027tour_kettle"
+    },
+    {
+      "artist": "Suchmos",
+      "tour": "Suchmos BAY SIDE TOUR 2027",
+      "date": "2027-05-02",
+      "region": "兵庫",
+      "venue": "GLION ARENA KOBE",
+      "time": "開場 15:00 / 開演 16:00",
+      "url": "https://www.suchmos.com/live/"
+    },
+    {
+      "artist": "あいみょん",
+      "tour": "AIMYON TOUR 2027 - cosmic % -",
+      "date": "2027-05-03",
+      "region": "神奈川",
+      "venue": "K-Arena Yokohama",
+      "time": "開場 15:30 / 開演 17:00",
+      "url": "https://www.aimyong.net/feature/tour2027"
+    },
+    {
+      "artist": "SAKANACTION",
+      "tour": "SAKANAQUARIUM 2026-2027 “透明”",
+      "date": "2027-05-04",
+      "region": "福岡",
+      "venue": "マリンメッセ福岡 A館",
+      "time": "详见特設サイト",
+      "url": "https://sakanaction.jp/feature/tour2026-2027"
+    },
+    {
+      "artist": "SAKANACTION",
+      "tour": "SAKANAQUARIUM 2026-2027 “透明”",
+      "date": "2027-05-05",
+      "region": "福岡",
+      "venue": "マリンメッセ福岡 A館",
+      "time": "详见特設サイト",
+      "url": "https://sakanaction.jp/feature/tour2026-2027"
+    },
+    {
+      "artist": "SAKANACTION",
+      "tour": "SAKANAQUARIUM 2026-2027 “透明”",
+      "date": "2027-05-08",
+      "region": "広島",
+      "venue": "広島県立総合体育館 広島グリーンアリーナ",
+      "time": "開場 17:00 / 開演 18:00",
+      "url": "https://sakanaction.jp/feature/tour2026-2027"
+    },
+    {
+      "artist": "SAKANACTION",
+      "tour": "SAKANAQUARIUM 2026-2027 “透明”",
+      "date": "2027-05-09",
+      "region": "広島",
+      "venue": "広島県立総合体育館 広島グリーンアリーナ",
+      "time": "開場 16:00 / 開演 17:00",
+      "url": "https://sakanaction.jp/feature/tour2026-2027"
+    },
+    {
+      "artist": "ZUTOMAYO",
+      "tour": "ZUTOMAYO Hall Tour 2027「アピクラ電機」LÚ.NIM.LÀL",
+      "date": "2027-05-11",
+      "region": "宮城",
+      "venue": "仙台サンプラザホール",
+      "time": "開演 19:00（開場は特設サイト参照）",
+      "url": "https://zutomayo.net/apicula/"
+    },
+    {
+      "artist": "SPITZ",
+      "tour": "SPITZ JAMBOREE TOUR 2027 “kettle”",
+      "date": "2027-05-11",
+      "region": "東京",
+      "venue": "有明アリーナ",
+      "time": "開場 18:00 / 開演 19:00",
+      "url": "https://sp.spimo.net/feature/2027tour_kettle"
+    },
+    {
+      "artist": "ZUTOMAYO",
+      "tour": "ZUTOMAYO Hall Tour 2027「アピクラ電機」LÚ.NIM.LÀL",
+      "date": "2027-05-12",
+      "region": "宮城",
+      "venue": "仙台サンプラザホール",
+      "time": "详见特設サイト",
+      "url": "https://zutomayo.net/apicula/"
+    },
+    {
+      "artist": "あいみょん",
+      "tour": "AIMYON TOUR 2027 - cosmic % -",
+      "date": "2027-05-12",
+      "region": "大阪",
+      "venue": "大阪城ホール",
+      "time": "開場 17:30 / 開演 18:30",
+      "url": "https://www.aimyong.net/feature/tour2027"
+    },
+    {
+      "artist": "SPITZ",
+      "tour": "SPITZ JAMBOREE TOUR 2027 “kettle”",
+      "date": "2027-05-12",
+      "region": "東京",
+      "venue": "有明アリーナ",
+      "time": "開場 18:00 / 開演 19:00",
+      "url": "https://sp.spimo.net/feature/2027tour_kettle"
+    },
+    {
+      "artist": "あいみょん",
+      "tour": "AIMYON TOUR 2027 - cosmic % -",
+      "date": "2027-05-13",
+      "region": "大阪",
+      "venue": "大阪城ホール",
+      "time": "開場 17:30 / 開演 18:30",
+      "url": "https://www.aimyong.net/feature/tour2027"
+    },
+    {
+      "artist": "SPITZ",
+      "tour": "SPITZ JAMBOREE TOUR 2027 “kettle”",
+      "date": "2027-05-15",
+      "region": "香川",
+      "venue": "あなぶきアリーナ香川",
+      "time": "開場 17:00 / 開演 18:00",
+      "url": "https://sp.spimo.net/feature/2027tour_kettle"
+    },
+    {
+      "artist": "SPITZ",
+      "tour": "SPITZ JAMBOREE TOUR 2027 “kettle”",
+      "date": "2027-05-16",
+      "region": "香川",
+      "venue": "あなぶきアリーナ香川",
+      "time": "開場 17:00 / 開演 18:00",
+      "url": "https://sp.spimo.net/feature/2027tour_kettle"
+    },
+    {
+      "artist": "ZUTOMAYO",
+      "tour": "ZUTOMAYO Hall Tour 2027「アピクラ電機」LÚ.NIM.LÀL",
+      "date": "2027-05-17",
+      "region": "神奈川",
+      "venue": "カルッツかわさき ホール",
+      "time": "详见特設サイト",
+      "url": "https://zutomayo.net/apicula/"
+    },
+    {
+      "artist": "ZUTOMAYO",
+      "tour": "ZUTOMAYO Hall Tour 2027「アピクラ電機」LÚ.NIM.LÀL",
+      "date": "2027-05-18",
+      "region": "神奈川",
+      "venue": "カルッツかわさき ホール",
+      "time": "详见特設サイト",
+      "url": "https://zutomayo.net/apicula/"
+    },
+    {
+      "artist": "ZUTOMAYO",
+      "tour": "ZUTOMAYO Hall Tour 2027「アピクラ電機」LÚ.NIM.LÀL",
+      "date": "2027-05-22",
+      "region": "和歌山",
+      "venue": "和歌山県民文化会館",
+      "time": "详见特設サイト",
+      "url": "https://zutomayo.net/apicula/"
+    },
+    {
+      "artist": "ZUTOMAYO",
+      "tour": "ZUTOMAYO Hall Tour 2027「アピクラ電機」LÚ.NIM.LÀL",
+      "date": "2027-05-23",
+      "region": "和歌山",
+      "venue": "和歌山県民文化会館",
+      "time": "開演 18:00（開場は特設サイト参照）",
+      "url": "https://zutomayo.net/apicula/"
+    },
+    {
+      "artist": "SPITZ",
+      "tour": "SPITZ JAMBOREE TOUR 2027 “kettle”",
+      "date": "2027-05-25",
+      "region": "大阪",
+      "venue": "大阪城ホール",
+      "time": "開場 18:00 / 開演 19:00",
+      "url": "https://sp.spimo.net/feature/2027tour_kettle"
+    },
+    {
+      "artist": "SPITZ",
+      "tour": "SPITZ JAMBOREE TOUR 2027 “kettle”",
+      "date": "2027-05-26",
+      "region": "大阪",
+      "venue": "大阪城ホール",
+      "time": "開場 18:00 / 開演 19:00",
+      "url": "https://sp.spimo.net/feature/2027tour_kettle"
+    },
+    {
+      "artist": "あいみょん",
+      "tour": "AIMYON TOUR 2027 - cosmic % -",
+      "date": "2027-05-29",
+      "region": "香川",
+      "venue": "あなぶきアリーナ香川",
+      "time": "開場 17:00 / 開演 18:00",
+      "url": "https://www.aimyong.net/feature/tour2027"
+    },
+    {
+      "artist": "あいみょん",
+      "tour": "AIMYON TOUR 2027 - cosmic % -",
+      "date": "2027-05-30",
+      "region": "香川",
+      "venue": "あなぶきアリーナ香川",
+      "time": "開場 16:00 / 開演 17:00",
+      "url": "https://www.aimyong.net/feature/tour2027"
+    },
+    {
+      "artist": "SPITZ",
+      "tour": "SPITZ JAMBOREE TOUR 2027 “kettle”",
+      "date": "2027-06-01",
+      "region": "大阪",
+      "venue": "大阪城ホール",
+      "time": "開場 18:00 / 開演 19:00",
+      "url": "https://sp.spimo.net/feature/2027tour_kettle"
+    },
+    {
+      "artist": "SPITZ",
+      "tour": "SPITZ JAMBOREE TOUR 2027 “kettle”",
+      "date": "2027-06-02",
+      "region": "大阪",
+      "venue": "大阪城ホール",
+      "time": "開場 18:00 / 開演 19:00",
+      "url": "https://sp.spimo.net/feature/2027tour_kettle"
+    },
+    {
+      "artist": "あいみょん",
+      "tour": "AIMYON TOUR 2027 - cosmic % -",
+      "date": "2027-06-05",
+      "region": "愛知",
+      "venue": "クロコくんホール（旧 日本ガイシホール）",
+      "time": "開場 17:00 / 開演 18:00",
+      "url": "https://www.aimyong.net/feature/tour2027"
+    },
+    {
+      "artist": "あいみょん",
+      "tour": "AIMYON TOUR 2027 - cosmic % -",
+      "date": "2027-06-06",
+      "region": "愛知",
+      "venue": "クロコくんホール（旧 日本ガイシホール）",
+      "time": "開場 16:00 / 開演 17:00",
+      "url": "https://www.aimyong.net/feature/tour2027"
+    },
+    {
+      "artist": "あいみょん",
+      "tour": "AIMYON TOUR 2027 - cosmic % -",
+      "date": "2027-06-12",
+      "region": "北海道",
+      "venue": "真駒内セキスイハイムアイスアリーナ",
+      "time": "開場 17:00 / 開演 18:00",
+      "url": "https://www.aimyong.net/feature/tour2027"
+    },
+    {
+      "artist": "あいみょん",
+      "tour": "AIMYON TOUR 2027 - cosmic % -",
+      "date": "2027-06-13",
+      "region": "北海道",
+      "venue": "真駒内セキスイハイムアイスアリーナ",
+      "time": "開場 16:00 / 開演 17:00",
+      "url": "https://www.aimyong.net/feature/tour2027"
+    },
+    {
+      "artist": "SPITZ",
+      "tour": "SPITZ JAMBOREE TOUR 2027 “kettle”",
+      "date": "2027-06-19",
+      "region": "愛知",
+      "venue": "クロコくんホール（旧 日本ガイシホール）",
+      "time": "開場 17:00 / 開演 18:00",
+      "url": "https://sp.spimo.net/feature/2027tour_kettle"
+    },
+    {
+      "artist": "SPITZ",
+      "tour": "SPITZ JAMBOREE TOUR 2027 “kettle”",
+      "date": "2027-06-20",
+      "region": "愛知",
+      "venue": "クロコくんホール（旧 日本ガイシホール）",
+      "time": "開場 17:00 / 開演 18:00",
+      "url": "https://sp.spimo.net/feature/2027tour_kettle"
+    },
+    {
+      "artist": "あいみょん",
+      "tour": "AIMYON TOUR 2027 - cosmic % -",
+      "date": "2027-06-22",
+      "region": "兵庫",
+      "venue": "GLION ARENA KOBE",
+      "time": "開場 17:30 / 開演 18:30",
+      "url": "https://www.aimyong.net/feature/tour2027"
+    },
+    {
+      "artist": "あいみょん",
+      "tour": "AIMYON TOUR 2027 - cosmic % -",
+      "date": "2027-06-23",
+      "region": "兵庫",
+      "venue": "GLION ARENA KOBE",
+      "time": "開場 17:30 / 開演 18:30",
+      "url": "https://www.aimyong.net/feature/tour2027"
+    },
+    {
+      "artist": "あいみょん",
+      "tour": "AIMYON TOUR 2027 - cosmic % -",
+      "date": "2027-06-26",
+      "region": "広島",
+      "venue": "広島グリーンアリーナ",
+      "time": "開場 17:00 / 開演 18:00",
+      "url": "https://www.aimyong.net/feature/tour2027"
+    },
+    {
+      "artist": "あいみょん",
+      "tour": "AIMYON TOUR 2027 - cosmic % -",
+      "date": "2027-06-27",
+      "region": "広島",
+      "venue": "広島グリーンアリーナ",
+      "time": "開場 16:00 / 開演 17:00",
+      "url": "https://www.aimyong.net/feature/tour2027"
+    },
+    {
+      "artist": "あいみょん",
+      "tour": "AIMYON TOUR 2027 - cosmic % -",
+      "date": "2027-07-03",
+      "region": "福岡",
+      "venue": "マリンメッセ福岡 A館",
+      "time": "開場 17:00 / 開演 18:00",
+      "url": "https://www.aimyong.net/feature/tour2027"
+    },
+    {
+      "artist": "あいみょん",
+      "tour": "AIMYON TOUR 2027 - cosmic % -",
+      "date": "2027-07-04",
+      "region": "福岡",
+      "venue": "マリンメッセ福岡 A館",
+      "time": "開場 16:00 / 開演 17:00",
+      "url": "https://www.aimyong.net/feature/tour2027"
+    },
+    {
+      "artist": "あいみょん",
+      "tour": "AIMYON TOUR 2027 - cosmic % -",
+      "date": "2027-07-10",
+      "region": "沖縄",
+      "venue": "沖縄サントリーアリーナ",
+      "time": "開場 17:00 / 開演 18:00",
+      "url": "https://www.aimyong.net/feature/tour2027"
+    },
+    {
+      "artist": "あいみょん",
+      "tour": "AIMYON TOUR 2027 - cosmic % -",
+      "date": "2027-07-11",
+      "region": "沖縄",
+      "venue": "沖縄サントリーアリーナ",
+      "time": "開場 16:00 / 開演 17:00",
+      "url": "https://www.aimyong.net/feature/tour2027"
+    },
+    {
+      "artist": "Vaundy",
+      "tour": "Vaundy JAPAN ARENA TOUR 2027-2028",
+      "date": "2027-08-14",
+      "region": "兵庫",
+      "venue": "GLION ARENA KOBE",
+      "time": "開場 17:00 / 開演 18:00",
+      "url": "https://member.vaundy.jp/feature/ARENATOUR_2728"
+    },
+    {
+      "artist": "Vaundy",
+      "tour": "Vaundy JAPAN ARENA TOUR 2027-2028",
+      "date": "2027-08-15",
+      "region": "兵庫",
+      "venue": "GLION ARENA KOBE",
+      "time": "開場 15:00 / 開演 16:00",
+      "url": "https://member.vaundy.jp/feature/ARENATOUR_2728"
+    },
+    {
+      "artist": "Vaundy",
+      "tour": "Vaundy JAPAN ARENA TOUR 2027-2028",
+      "date": "2027-08-28",
+      "region": "愛知",
+      "venue": "クロコくんホール（旧 日本ガイシホール）",
+      "time": "開場 17:00 / 開演 18:00",
+      "url": "https://member.vaundy.jp/feature/ARENATOUR_2728"
+    },
+    {
+      "artist": "Vaundy",
+      "tour": "Vaundy JAPAN ARENA TOUR 2027-2028",
+      "date": "2027-08-29",
+      "region": "愛知",
+      "venue": "クロコくんホール（旧 日本ガイシホール）",
+      "time": "開場 15:00 / 開演 16:00",
+      "url": "https://member.vaundy.jp/feature/ARENATOUR_2728"
+    },
+    {
+      "artist": "Vaundy",
+      "tour": "Vaundy JAPAN ARENA TOUR 2027-2028",
+      "date": "2027-09-19",
+      "region": "福岡",
+      "venue": "マリンメッセ福岡 A館",
+      "time": "開場 17:00 / 開演 18:00",
+      "url": "https://member.vaundy.jp/feature/ARENATOUR_2728"
+    },
+    {
+      "artist": "Vaundy",
+      "tour": "Vaundy JAPAN ARENA TOUR 2027-2028",
+      "date": "2027-09-20",
+      "region": "福岡",
+      "venue": "マリンメッセ福岡 A館",
+      "time": "開場 15:00 / 開演 16:00",
+      "url": "https://member.vaundy.jp/feature/ARENATOUR_2728"
+    },
+    {
+      "artist": "Vaundy",
+      "tour": "Vaundy JAPAN ARENA TOUR 2027-2028",
+      "date": "2027-09-25",
+      "region": "北海道",
+      "venue": "真駒内セキスイハイムアイスアリーナ",
+      "time": "開場 17:00 / 開演 18:00",
+      "url": "https://member.vaundy.jp/feature/ARENATOUR_2728"
+    },
+    {
+      "artist": "Vaundy",
+      "tour": "Vaundy JAPAN ARENA TOUR 2027-2028",
+      "date": "2027-09-26",
+      "region": "北海道",
+      "venue": "真駒内セキスイハイムアイスアリーナ",
+      "time": "開場 15:00 / 開演 16:00",
+      "url": "https://member.vaundy.jp/feature/ARENATOUR_2728"
+    },
+    {
+      "artist": "Vaundy",
+      "tour": "Vaundy JAPAN ARENA TOUR 2027-2028",
+      "date": "2027-10-02",
+      "region": "大阪",
+      "venue": "大阪城ホール",
+      "time": "開場 17:00 / 開演 18:00",
+      "url": "https://member.vaundy.jp/feature/ARENATOUR_2728"
+    },
+    {
+      "artist": "Vaundy",
+      "tour": "Vaundy JAPAN ARENA TOUR 2027-2028",
+      "date": "2027-10-03",
+      "region": "大阪",
+      "venue": "大阪城ホール",
+      "time": "開場 15:00 / 開演 16:00",
+      "url": "https://member.vaundy.jp/feature/ARENATOUR_2728"
+    },
+    {
+      "artist": "Vaundy",
+      "tour": "Vaundy JAPAN ARENA TOUR 2027-2028",
+      "date": "2027-10-16",
+      "region": "広島",
+      "venue": "広島グリーンアリーナ",
+      "time": "開場 17:00 / 開演 18:00",
+      "url": "https://member.vaundy.jp/feature/ARENATOUR_2728"
+    },
+    {
+      "artist": "Vaundy",
+      "tour": "Vaundy JAPAN ARENA TOUR 2027-2028",
+      "date": "2027-10-17",
+      "region": "広島",
+      "venue": "広島グリーンアリーナ",
+      "time": "開場 15:00 / 開演 16:00",
+      "url": "https://member.vaundy.jp/feature/ARENATOUR_2728"
+    },
+    {
+      "artist": "Vaundy",
+      "tour": "Vaundy JAPAN ARENA TOUR 2027-2028",
+      "date": "2027-10-23",
+      "region": "新潟",
+      "venue": "朱鷺メッセ・新潟コンベンションセンター",
+      "time": "開場 17:00 / 開演 18:00",
+      "url": "https://member.vaundy.jp/feature/ARENATOUR_2728"
+    },
+    {
+      "artist": "Vaundy",
+      "tour": "Vaundy JAPAN ARENA TOUR 2027-2028",
+      "date": "2027-10-24",
+      "region": "新潟",
+      "venue": "朱鷺メッセ・新潟コンベンションセンター",
+      "time": "開場 15:00 / 開演 16:00",
+      "url": "https://member.vaundy.jp/feature/ARENATOUR_2728"
+    },
+    {
+      "artist": "Vaundy",
+      "tour": "Vaundy JAPAN ARENA TOUR 2027-2028",
+      "date": "2027-11-20",
+      "region": "岩手",
+      "venue": "盛岡タカヤアリーナ（盛岡市総合アリーナ）",
+      "time": "開場 17:00 / 開演 18:00",
+      "url": "https://member.vaundy.jp/feature/ARENATOUR_2728"
+    },
+    {
+      "artist": "Vaundy",
+      "tour": "Vaundy JAPAN ARENA TOUR 2027-2028",
+      "date": "2027-11-21",
+      "region": "岩手",
+      "venue": "盛岡タカヤアリーナ（盛岡市総合アリーナ）",
+      "time": "開場 15:00 / 開演 16:00",
+      "url": "https://member.vaundy.jp/feature/ARENATOUR_2728"
+    },
+    {
+      "artist": "Vaundy",
+      "tour": "Vaundy JAPAN ARENA TOUR 2027-2028",
+      "date": "2027-11-27",
+      "region": "神奈川",
+      "venue": "横浜アリーナ",
+      "time": "開場 17:00 / 開演 18:00",
+      "url": "https://member.vaundy.jp/feature/ARENATOUR_2728"
+    },
+    {
+      "artist": "Vaundy",
+      "tour": "Vaundy JAPAN ARENA TOUR 2027-2028",
+      "date": "2027-11-28",
+      "region": "神奈川",
+      "venue": "横浜アリーナ",
+      "time": "開場 15:00 / 開演 16:00",
+      "url": "https://member.vaundy.jp/feature/ARENATOUR_2728"
+    },
+    {
+      "artist": "Vaundy",
+      "tour": "Vaundy JAPAN ARENA TOUR 2027-2028",
+      "date": "2027-12-04",
+      "region": "千葉",
+      "venue": "LaLa arena TOKYO-BAY",
+      "time": "開場 17:00 / 開演 18:00",
+      "url": "https://member.vaundy.jp/feature/ARENATOUR_2728"
+    },
+    {
+      "artist": "Vaundy",
+      "tour": "Vaundy JAPAN ARENA TOUR 2027-2028",
+      "date": "2027-12-05",
+      "region": "千葉",
+      "venue": "LaLa arena TOKYO-BAY",
+      "time": "開場 15:00 / 開演 16:00",
+      "url": "https://member.vaundy.jp/feature/ARENATOUR_2728"
+    },
+    {
+      "artist": "Vaundy",
+      "tour": "Vaundy JAPAN ARENA TOUR 2027-2028",
+      "date": "2027-12-11",
+      "region": "福井",
+      "venue": "サンドーム福井",
+      "time": "開場 17:00 / 開演 18:00",
+      "url": "https://member.vaundy.jp/feature/ARENATOUR_2728"
+    },
+    {
+      "artist": "Vaundy",
+      "tour": "Vaundy JAPAN ARENA TOUR 2027-2028",
+      "date": "2027-12-12",
+      "region": "福井",
+      "venue": "サンドーム福井",
+      "time": "開場 15:00 / 開演 16:00",
+      "url": "https://member.vaundy.jp/feature/ARENATOUR_2728"
+    }
+  ]
+}

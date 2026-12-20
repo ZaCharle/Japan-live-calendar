@@ -1,0 +1,1619 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>日本主流艺人演出日历 2026–2027 | Japan Live Schedule</title>
+  <style>
+    :root {
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+      --danger: #dc2626;
+      --today-bg: #fef9c3;
+      --shadow: 0 4px 20px rgba(15, 23, 42, 0.06);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Meiryo", "PingFang SC", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      padding: 20px 16px 64px;
+    }
+
+    .container { max-width: 1260px; margin: 0 auto; }
+
+    /* Header */
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 16px;
+      margin-bottom: 16px;
+    }
+    .title-group h1 { font-size: 1.6rem; font-weight: 800; letter-spacing: -0.02em; }
+    .title-group p { color: var(--muted); font-size: 0.86rem; margin-top: 4px; }
+    .stats-badge {
+      display: inline-block;
+      background: #dbeafe;
+      color: #1e40af;
+      font-weight: 700;
+      font-size: 0.76rem;
+      padding: 2px 10px;
+      border-radius: 99px;
+      margin-left: 8px;
+      vertical-align: middle;
+    }
+
+    /* Action Toolbar */
+    .action-bar {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 16px;
+      box-shadow: var(--shadow);
+      margin-bottom: 14px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+    .sync-status {
+      font-size: 0.83rem;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #10b981;
+      display: inline-block;
+    }
+    .action-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    /* Artist Chips */
+    .artist-bar {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 16px;
+      box-shadow: var(--shadow);
+      margin-bottom: 14px;
+    }
+    .artist-bar-title {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .artist-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+    .chip {
+      cursor: pointer;
+      border: 1.5px solid var(--border);
+      background: #fff;
+      color: var(--text);
+      padding: 5px 12px;
+      border-radius: 99px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.15s ease;
+    }
+    .chip:hover { border-color: #94a3b8; }
+    .chip.active { background: var(--text); color: #fff; border-color: var(--text); }
+    .chip-dot { width: 9px; height: 9px; border-radius: 50%; flex-shrink: 0; }
+    .chip-count { font-size: 0.72rem; opacity: 0.75; }
+
+    /* Controls Bar */
+    .controls {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 16px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 16px;
+    }
+
+    .nav-group { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .nav-group h2 { font-size: 1.15rem; min-width: 118px; text-align: center; font-weight: 800; }
+
+    button {
+      cursor: pointer;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      padding: 7px 13px;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      transition: all 0.15s ease;
+    }
+    button:hover { background: #f8fafc; border-color: #cbd5e1; }
+    button.active, button.primary {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+    button.primary:hover { background: var(--primary-hover); }
+    button.danger { color: var(--danger); border-color: #fecaca; background: #fef2f2; }
+    button.danger:hover { background: #fee2e2; }
+
+    .filter-group { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    input[type="text"], input[type="url"], input[type="date"], select, textarea {
+      padding: 8px 11px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.86rem;
+      background: #fff;
+      color: var(--text);
+      outline: none;
+      font-family: inherit;
+    }
+    input:focus, select:focus, textarea:focus { border-color: var(--primary); }
+
+    /* Calendar Grid */
+    .calendar-wrapper {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+    }
+    .weekdays {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      background: #f8fafc;
+      border-bottom: 1px solid var(--border);
+      text-align: center;
+      font-weight: 700;
+      font-size: 0.82rem;
+      padding: 10px 0;
+      color: var(--muted);
+    }
+    .weekdays div:first-child { color: #e11d48; }
+    .weekdays div:last-child { color: #2563eb; }
+
+    .days-grid { display: grid; grid-template-columns: repeat(7, 1fr); }
+    .day-cell {
+      min-height: 120px;
+      border-right: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      padding: 6px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      background: #fff;
+      overflow: hidden;
+    }
+    .day-cell:nth-child(7n) { border-right: none; }
+    .day-cell.other-month { background: #f8fafc; opacity: 0.4; }
+    .day-cell.today { background: var(--today-bg); }
+
+    .day-number {
+      font-size: 0.82rem;
+      font-weight: 700;
+      margin-bottom: 2px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .today-badge {
+      font-size: 0.68rem;
+      background: #d97706;
+      color: #fff;
+      padding: 1px 6px;
+      border-radius: 99px;
+    }
+
+    .event-pill {
+      font-size: 0.74rem;
+      padding: 3px 6px;
+      border-radius: 5px;
+      cursor: pointer;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      font-weight: 600;
+      border-left: 3px solid transparent;
+      transition: filter 0.15s, transform 0.1s;
+    }
+    .event-pill:hover { filter: brightness(0.94); transform: translateY(-1px); }
+
+    /* List View */
+    .list-view { display: none; flex-direction: column; gap: 20px; }
+    .month-group-title {
+      font-size: 1rem;
+      font-weight: 800;
+      margin-bottom: 10px;
+      padding-left: 10px;
+      border-left: 4px solid var(--primary);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .month-group-count { font-size: 0.78rem; font-weight: 600; color: var(--muted); }
+    .month-cards { display: flex; flex-direction: column; gap: 10px; }
+    .list-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--primary);
+      border-radius: 12px;
+      padding: 14px 18px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+      box-shadow: var(--shadow);
+      cursor: pointer;
+      transition: transform 0.12s, box-shadow 0.15s;
+    }
+    .list-card:hover { transform: translateY(-1px); box-shadow: 0 8px 24px rgba(15, 23, 42, 0.09); }
+    .list-date { min-width: 125px; font-weight: 800; font-size: 0.96rem; }
+    .list-weekday { font-size: 0.78rem; font-weight: 600; color: var(--muted); margin-left: 4px; }
+    .list-info { flex: 1; min-width: 240px; }
+    .list-artist { font-size: 1.04rem; font-weight: 800; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .region-tag, .custom-badge {
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 6px;
+      background: #f1f5f9;
+      color: #334155;
+    }
+    .custom-badge { background: #fef3c7; color: #b45309; }
+    .list-tour { font-size: 0.86rem; color: var(--muted); margin-top: 2px; }
+    .list-meta { font-size: 0.84rem; margin-top: 5px; }
+
+    .btn-link {
+      display: inline-block;
+      text-decoration: none;
+      background: var(--primary);
+      color: #fff;
+      padding: 7px 14px;
+      border-radius: 8px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+    .btn-link:hover { background: var(--primary-hover); }
+
+    /* TBA Artists Section */
+    .tba-section {
+      margin-top: 26px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px 20px;
+      box-shadow: var(--shadow);
+    }
+    .tba-section h3 { font-size: 1rem; font-weight: 800; margin-bottom: 6px; }
+    .tba-section .tba-desc { font-size: 0.84rem; color: var(--muted); margin-bottom: 14px; }
+    .tba-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 12px; }
+    .tba-card {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 14px;
+      background: #f8fafc;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .tba-card-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .tba-note { font-size: 0.8rem; color: var(--muted); line-height: 1.45; }
+    .tba-link { font-size: 0.8rem; font-weight: 700; color: var(--primary); text-decoration: none; }
+    .tba-link:hover { text-decoration: underline; }
+
+    /* Modals */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.55);
+      display: none;
+      justify-content: center;
+      align-items: center;
+      padding: 16px;
+      z-index: 1000;
+    }
+    .modal-overlay.open { display: flex; }
+    .modal {
+      background: #fff;
+      border-radius: 16px;
+      max-width: 540px;
+      width: 100%;
+      max-height: 90vh;
+      overflow-y: auto;
+      padding: 24px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.25);
+      position: relative;
+    }
+    .modal-close {
+      position: absolute;
+      top: 16px;
+      right: 16px;
+      border: none;
+      background: #f1f5f9;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      font-size: 1.15rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0;
+    }
+    .modal h3 { font-size: 1.25rem; margin-bottom: 6px; padding-right: 36px; }
+    .modal-sub { color: var(--muted); font-size: 0.86rem; margin-bottom: 16px; }
+    .modal-tag {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 99px;
+      margin-bottom: 10px;
+    }
+    .modal-details {
+      background: #f8fafc;
+      border-radius: 10px;
+      padding: 14px;
+      font-size: 0.9rem;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+    .modal-details div { display: flex; gap: 8px; }
+    .modal-details div strong { min-width: 78px; color: var(--muted); flex-shrink: 0; }
+    .modal-actions { display: flex; justify-content: flex-end; gap: 10px; flex-wrap: wrap; margin-top: 16px; }
+
+    /* Form */
+    .form-grid { display: flex; flex-direction: column; gap: 12px; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .field { display: flex; flex-direction: column; gap: 5px; }
+    .field label { font-size: 0.82rem; font-weight: 700; color: #334155; }
+    .field input, .field select, .field textarea { width: 100%; }
+    .hint-box {
+      background: #f8fafc;
+      border: 1px dashed #cbd5e1;
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 0.78rem;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+    .hint-box code {
+      background: #e2e8f0;
+      padding: 1px 5px;
+      border-radius: 4px;
+      color: #0f172a;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      background: #0f172a;
+      color: #fff;
+      padding: 10px 16px;
+      border-radius: 10px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      box-shadow: 0 10px 30px rgba(15, 23, 42, 0.25);
+      opacity: 0;
+      transform: translateY(12px);
+      pointer-events: none;
+      transition: all 0.25s ease;
+      z-index: 2000;
+    }
+    .toast.show { opacity: 1; transform: translateY(0); }
+
+    .empty-state {
+      text-align: center;
+      padding: 48px 16px;
+      color: var(--muted);
+      background: var(--card);
+      border-radius: 14px;
+      border: 1px solid var(--border);
+    }
+
+    @media (max-width: 768px) {
+      .day-cell { min-height: 84px; padding: 4px; }
+      .event-pill { font-size: 0.68rem; padding: 2px 4px; }
+      .form-row { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="title-group">
+        <h1>🎸 日本主流艺人演出日历 <span class="stats-badge" id="totalCountBadge">加载中...</span></h1>
+        <p>支持每日自动同步 <code>concerts.json</code>、手动新增艺人/演出、批量 CSV/JSON 导入与日历导出</p>
+      </div>
+      <div class="nav-group">
+        <button id="btnCalendarView" class="active">📅 月历视图</button>
+        <button id="btnListView">📋 全年时间轴</button>
+      </div>
+    </header>
+
+    <!-- 同步与管理工具栏 -->
+    <div class="action-bar">
+      <div class="sync-status">
+        <span class="status-dot" id="statusDot"></span>
+        <span id="lastUpdatedLabel">数据来源：内置基准（2026-12-19）</span>
+      </div>
+      <div class="action-buttons">
+        <button id="btnRefresh">🔄 刷新最新数据</button>
+        <button id="btnAddEvent" class="primary">＋ 新增演出</button>
+        <button id="btnAddArtist">＋ 新增艺人</button>
+        <button id="btnImportExport">📥 导入 / 导出</button>
+      </div>
+    </div>
+
+    <!-- 艺人快捷筛选栏 -->
+    <div class="artist-bar">
+      <div class="artist-bar-title">
+        <span>按艺人筛选（点击切换）</span>
+        <span id="filteredHint"></span>
+      </div>
+      <div class="artist-chips" id="artistChips"></div>
+    </div>
+
+    <!-- 控制与筛选栏 -->
+    <div class="controls">
+      <div class="nav-group" id="monthNav">
+        <button id="prevMonth">◀ 上月</button>
+        <h2 id="currentMonthLabel">2027年 1月</h2>
+        <button id="nextMonth">下月 ▶</button>
+        <select id="monthJump" title="快速跳转月份"></select>
+      </div>
+
+      <div class="filter-group">
+        <select id="regionFilter">
+          <option value="ALL">全部地区</option>
+        </select>
+        <input type="text" id="searchInput" placeholder="搜索艺人、场馆、巡演名..." />
+        <button id="resetBtn">重置</button>
+      </div>
+    </div>
+
+    <!-- 月历视图 -->
+    <div class="calendar-wrapper" id="calendarView">
+      <div class="weekdays">
+        <div>日</div><div>一</div><div>二</div><div>三</div><div>四</div><div>五</div><div>六</div>
+      </div>
+      <div class="days-grid" id="daysGrid"></div>
+    </div>
+
+    <!-- 全年列表视图 -->
+    <div class="list-view" id="listView"></div>
+
+    <!-- 待官宣艺人监控区 -->
+    <section class="tba-section" id="tbaSection">
+      <h3 id="tbaTitle">⏳ 暂未收录未来演出的追踪艺人</h3>
+      <p class="tba-desc">以下艺人当前尚未有排期记录，点击官网链接可查看最新动态，或直接点击上方「＋ 新增演出」补录：</p>
+      <div class="tba-grid" id="tbaGrid"></div>
+    </section>
+  </div>
+
+  <!-- 1. 演出详情弹窗 -->
+  <div class="modal-overlay" id="detailModal">
+    <div class="modal">
+      <button class="modal-close" data-close="detailModal">×</button>
+      <span class="modal-tag" id="modalRegion">東京</span>
+      <h3 id="modalArtist">艺人名称</h3>
+      <div class="modal-sub" id="modalTour">巡演名称</div>
+      <div class="modal-details">
+        <div><strong>演出日期</strong><span id="modalDate"></span></div>
+        <div><strong>时间安排</strong><span id="modalTime"></span></div>
+        <div><strong>演出场馆</strong><span id="modalVenue"></span></div>
+        <div><strong>演出地区</strong><span id="modalRegionText"></span></div>
+      </div>
+      <div class="modal-actions">
+        <button id="modalDeleteBtn" class="danger" style="display:none; margin-right:auto;">🗑 删除此条</button>
+        <button id="modalExportIcs">📥 导出 .ics</button>
+        <a id="modalUrl" href="#" target="_blank" rel="noopener noreferrer" class="btn-link">前往巡演特设网站 ↗</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2. 新增演出弹窗 -->
+  <div class="modal-overlay" id="addEventModal">
+    <div class="modal">
+      <button class="modal-close" data-close="addEventModal">×</button>
+      <h3>＋ 新增演出排期</h3>
+      <p class="modal-sub">新增记录会立即保存到浏览器本地，并支持在「导入 / 导出」中合并导出为 concerts.json。</p>
+      <form id="addEventForm" class="form-grid">
+        <div class="form-row">
+          <div class="field">
+            <label>选择艺人 *</label>
+            <select id="evArtistSelect" required></select>
+          </div>
+          <div class="field">
+            <label>演出日期 *</label>
+            <input type="date" id="evDate" required />
+          </div>
+        </div>
+        <div class="field">
+          <label>巡演 / 公演名称 *</label>
+          <input type="text" id="evTour" placeholder="例如：SAKANAQUARIUM 20th Anniversary Live" required />
+        </div>
+        <div class="form-row">
+          <div class="field">
+            <label>演出地区 *</label>
+            <input type="text" id="evRegion" placeholder="如 東京、大阪、神奈川" required />
+          </div>
+          <div class="field">
+            <label>时间安排</label>
+            <input type="text" id="evTime" placeholder="開場 17:00 / 開演 18:00" />
+          </div>
+        </div>
+        <div class="field">
+          <label>演出场馆 *</label>
+          <input type="text" id="evVenue" placeholder="如 東京ドーム / 横浜アリーナ" required />
+        </div>
+        <div class="field">
+          <label>特设网站 / 官网链接</label>
+          <input type="url" id="evUrl" placeholder="https://..." />
+        </div>
+        <div class="modal-actions">
+          <button type="button" data-close="addEventModal">取消</button>
+          <button type="submit" class="primary">保存演出</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- 3. 新增艺人弹窗 -->
+  <div class="modal-overlay" id="addArtistModal">
+    <div class="modal">
+      <button class="modal-close" data-close="addArtistModal">×</button>
+      <h3>＋ 新增追踪艺人</h3>
+      <p class="modal-sub">添加后可立即为其录入演出；导出 concerts.json 提交到仓库后，定时脚本也会自动纳入监控。</p>
+      <form id="addArtistForm" class="form-grid">
+        <div class="form-row">
+          <div class="field">
+            <label>艺人名称 *</label>
+            <input type="text" id="arName" placeholder="如 BUMP OF CHICKEN / YOASOBI" required />
+          </div>
+          <div class="field">
+            <label>专属标签颜色</label>
+            <input type="color" id="arColor" value="#4f46e5" style="height:37px; padding:2px;" />
+          </div>
+        </div>
+        <div class="field">
+          <label>官网 Live 页面地址 *</label>
+          <input type="url" id="arUrl" placeholder="https://example.jp/live/" required />
+        </div>
+        <div class="field">
+          <label>备注说明（可选）</label>
+          <input type="text" id="arNote" placeholder="例如：待官宣 2027 秋季巡演" />
+        </div>
+        <div class="modal-actions">
+          <button type="button" data-close="addArtistModal">取消</button>
+          <button type="submit" class="primary">添加艺人</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- 4. 批量导入 / 导出弹窗 -->
+  <div class="modal-overlay" id="importExportModal">
+    <div class="modal">
+      <button class="modal-close" data-close="importExportModal">×</button>
+      <h3>📥 批量导入 / 导出数据</h3>
+      <p class="modal-sub">支持上传 <code>.json</code> 或 <code>.csv</code> 文件，或直接粘贴文本批量导入（自动按“艺人+日期+场馆”去重）。</p>
+
+      <div class="form-grid">
+        <div class="field">
+          <label>方式一：选择本地文件导入（JSON / CSV）</label>
+          <input type="file" id="importFileInput" accept=".json,.csv,.txt" />
+        </div>
+
+        <div class="field">
+          <label>方式二：直接粘贴 JSON 数组或 CSV 行</label>
+          <textarea id="importTextArea" rows="5" placeholder="CSV 每行格式：艺人,巡演名,YYYY-MM-DD,地区,场馆,时间,特设网址&#10;例如：&#10;SAKANACTION,SAKANAQUARIUM 20th,2027-05-09,東京,日本武道館,開場 17:00 / 開演 18:00,https://sakanaction.jp/"></textarea>
+        </div>
+
+        <div class="hint-box">
+          <strong>CSV 字段顺序：</strong><code>艺人, 巡演名, 日期(YYYY-MM-DD), 地区, 场馆, 时间, 特设网址</code>（时间和网址可留空；如果包含未登记艺人，会自动创建该艺人）。
+        </div>
+
+        <div class="modal-actions" style="justify-content: space-between; margin-top: 6px;">
+          <button type="button" id="btnClearLocal" class="danger">清空本地新增数据</button>
+          <button type="button" id="btnDoImport" class="primary">执行批量导入</button>
+        </div>
+
+        <hr style="border:none; border-top:1px solid var(--border); margin: 6px 0;" />
+
+        <div class="field">
+          <label>导出当前数据</label>
+          <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:4px;">
+            <button type="button" id="btnExportJson">💾 导出完整 concerts.json</button>
+            <button type="button" id="btnExportFilteredIcs">📅 导出当前筛选全部场次 (.ics)</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const STORAGE_KEY_EVENTS = "jp_live_custom_events_v1";
+    const STORAGE_KEY_ARTISTS = "jp_live_custom_artists_v1";
+
+    // 默认内置艺人清单（15 组）
+    const DEFAULT_ARTISTS = [
+      { name: "藤井 風", color: "#0284c7", url: "https://fujiikaze.com/live/", note: "" },
+      { name: "Ado", color: "#2563eb", url: "https://www.universal-music.co.jp/ado/news/", note: "" },
+      { name: "ZUTOMAYO", color: "#7c3aed", url: "https://zutomayo.net/live/", note: "" },
+      { name: "あいみょん", color: "#db2777", url: "https://www.aimyong.net/feature/tour2027", note: "" },
+      { name: "King Gnu", color: "#b91c1c", url: "https://kinggnu.jp/live/", note: "" },
+      { name: "SAKANACTION", color: "#0f766e", url: "https://sakanaction.jp/feature/tour2026-2027", note: "除“透明”巡演外，可随时导入补录 20th 公演" },
+      { name: "SPITZ", color: "#15803d", url: "https://sp.spimo.net/feature/2027tour_kettle", note: "" },
+      { name: "Suchmos", color: "#0369a1", url: "https://www.suchmos.com/live/", note: "" },
+      { name: "Vaundy", color: "#d97706", url: "https://member.vaundy.jp/feature/ARENATOUR_2728", note: "" },
+      { name: "椎名林檎", color: "#be123c", url: "https://www.kronekodow.com/gaiko/bonno_bodai2026/", note: "全国巡演已于 2026/11/26 收官，暂无 2027 新日程。" },
+      { name: "宇多田ヒカル", color: "#4338ca", url: "https://www.utadahikaru.jp/live/", note: "暂未官宣 2026 年底或 2027 年单独巡演。" },
+      { name: "ONE OK ROCK", color: "#334155", url: "https://www.oneokrock.com/jp/", note: "DETOX JAPAN TOUR 已于 2026/09 收官，暂无 2027 日本日程。" },
+      { name: "米津玄師", color: "#0d9488", url: "https://reissuerecords.net/2026/10/22/kenshi-yonezu-2026-2027-world-tour-ghost/", note: "日本巡演刚于 2026/12/17 收官，近期为海外世界巡演。" },
+      { name: "toe", color: "#52525b", url: "https://www.toe.st/category/shows/", note: "2026 年 10 月 25 周年公演后暂未发布 2027 新排期。" },
+      { name: "RADWIMPS", color: "#9333ea", url: "https://radwimps.jp/live/", note: "乐队全员 2027 巡演暂未官宣。" }
+    ];
+
+    // 默认内置已核实排期（作为无法读取 concerts.json 时的回退基准）
+    const DEFAULT_TOURS = [
+      {
+        artist: "藤井 風", tour: "Fujii Kaze Prema World Tour", url: "https://hehn.fujiikaze.com/pwt/",
+        dates: [
+          ["2026-12-19", "東京", "東京ドーム", "開場 16:00 / 開演 18:00"],
+          ["2026-12-20", "東京", "東京ドーム", "開場 16:00 / 開演 18:00"]
+        ]
+      },
+      {
+        artist: "Ado", tour: "Adoの歌ってみたツアー2027", url: "https://www.universal-music.co.jp/ado/news/2026-10-19/",
+        dates: [
+          ["2027-01-10", "東京", "有明アリーナ", "開場 15:30 / 開演 17:00"],
+          ["2027-01-11", "東京", "有明アリーナ", "開場 14:30 / 開演 16:00"],
+          ["2027-01-30", "大阪", "Asueアリーナ大阪", "開場 15:30 / 開演 17:00"],
+          ["2027-01-31", "大阪", "Asueアリーナ大阪", "開場 14:30 / 開演 16:00"],
+          ["2027-02-27", "愛知", "ポートメッセなごや 第1展示館", "開場 15:30 / 開演 17:00"],
+          ["2027-02-28", "愛知", "ポートメッセなごや 第1展示館", "開場 14:30 / 開演 16:00"]
+        ]
+      },
+      {
+        artist: "ZUTOMAYO", tour: "ZUTOMAYO Hall Tour 2027「アピクラ電機」LÚ.NIM.LÀL", url: "https://zutomayo.net/apicula/",
+        dates: [
+          ["2027-01-15", "広島", "広島文化学園HBGホール", "開演 18:00（開場は特設サイト参照）"],
+          ["2027-01-18", "千葉", "市川市文化会館 大ホール", "開場 17:30 / 開演 18:30"],
+          ["2027-01-19", "千葉", "市川市文化会館 大ホール", "開場 17:30 / 開演 18:30"],
+          ["2027-01-21", "東京", "J:COMホール八王子", "開場 18:00 / 開演 19:00"],
+          ["2027-01-26", "東京", "SGCホール有明", "详见特設サイト"],
+          ["2027-01-27", "東京", "SGCホール有明", "详见特設サイト"],
+          ["2027-02-06", "静岡", "富士市文化会館ロゼシアター", "详见特設サイト"],
+          ["2027-02-15", "兵庫", "神戸国際会館こくさいホール", "開場 18:00 / 開演 19:00"],
+          ["2027-02-16", "兵庫", "神戸国際会館こくさいホール", "详见特設サイト"],
+          ["2027-02-21", "大分", "iichikoグランシアタ", "详见特設サイト"],
+          ["2027-02-23", "熊本", "熊本城ホール メインホール", "详见特設サイト"],
+          ["2027-02-27", "福島", "いわき芸術文化交流会館アリオス アルパイン大ホール", "详见特設サイト"],
+          ["2027-03-04", "東京", "東京ガーデンシアター", "開演 19:00（開場は特設サイト参照）"],
+          ["2027-03-05", "東京", "東京ガーデンシアター", "详见特設サイト"],
+          ["2027-03-13", "愛媛", "松山市民会館 大ホール", "详见特設サイト"],
+          ["2027-03-15", "福岡", "福岡サンパレス", "详见特設サイト"],
+          ["2027-03-16", "山口", "KDDI維新ホール", "详见特設サイト"],
+          ["2027-03-24", "愛知", "愛知県芸術劇場 大ホール", "详见特設サイト"],
+          ["2027-03-25", "愛知", "愛知県芸術劇場 大ホール", "详见特設サイト"],
+          ["2027-03-30", "石川", "金沢歌劇座", "详见特設サイト"],
+          ["2027-03-31", "石川", "金沢歌劇座", "详见特設サイト"],
+          ["2027-04-08", "奈良", "なら100年会館 大ホール", "详见特設サイト"],
+          ["2027-04-10", "岡山", "岡山芸術創造劇場 ハレノワ 大劇場", "详见特設サイト"],
+          ["2027-04-11", "岡山", "岡山芸術創造劇場 ハレノワ 大劇場", "详见特設サイト"],
+          ["2027-04-20", "北海道", "札幌文化芸術劇場 hitaru", "详见特設サイト"],
+          ["2027-04-21", "北海道", "札幌文化芸術劇場 hitaru", "详见特設サイト"],
+          ["2027-04-27", "大阪", "フェスティバルホール", "详见特設サイト"],
+          ["2027-04-28", "大阪", "フェスティバルホール", "详见特設サイト"],
+          ["2027-05-01", "東京", "立川ステージガーデン", "開演 18:00（開場は特設サイト参照）"],
+          ["2027-05-02", "東京", "立川ステージガーデン", "開演 18:00（開場は特設サイト参照）"],
+          ["2027-05-11", "宮城", "仙台サンプラザホール", "開演 19:00（開場は特設サイト参照）"],
+          ["2027-05-12", "宮城", "仙台サンプラザホール", "详见特設サイト"],
+          ["2027-05-17", "神奈川", "カルッツかわさき ホール", "详见特設サイト"],
+          ["2027-05-18", "神奈川", "カルッツかわさき ホール", "详见特設サイト"],
+          ["2027-05-22", "和歌山", "和歌山県民文化会館", "详见特設サイト"],
+          ["2027-05-23", "和歌山", "和歌山県民文化会館", "開演 18:00（開場は特設サイト参照）"]
+        ]
+      },
+      {
+        artist: "あいみょん", tour: "AIMYON TOUR 2027 - cosmic % -", url: "https://www.aimyong.net/feature/tour2027",
+        dates: [
+          ["2027-02-06", "神奈川", "ぴあアリーナMM", "開場 17:00 / 開演 18:00"],
+          ["2027-02-07", "神奈川", "ぴあアリーナMM", "開場 16:00 / 開演 17:00"],
+          ["2027-02-13", "福井", "サンドーム福井", "開場 17:00 / 開演 18:00"],
+          ["2027-02-14", "福井", "サンドーム福井", "開場 16:00 / 開演 17:00"],
+          ["2027-02-20", "新潟", "朱鷺メッセ・新潟コンベンションセンター", "開場 17:00 / 開演 18:00"],
+          ["2027-02-21", "新潟", "朱鷺メッセ・新潟コンベンションセンター", "開場 16:00 / 開演 17:00"],
+          ["2027-03-13", "神奈川", "K-Arena Yokohama", "開場 16:30 / 開演 18:00"],
+          ["2027-03-14", "神奈川", "K-Arena Yokohama", "開場 15:30 / 開演 17:00"],
+          ["2027-03-20", "宮城", "セキスイハイムスーパーアリーナ", "開場 17:00 / 開演 18:00"],
+          ["2027-03-21", "宮城", "セキスイハイムスーパーアリーナ", "開場 16:00 / 開演 17:00"],
+          ["2027-03-31", "東京", "国立代々木競技場 第一体育館", "開場 17:30 / 開演 18:30"],
+          ["2027-04-01", "東京", "国立代々木競技場 第一体育館", "開場 17:30 / 開演 18:30"],
+          ["2027-04-17", "兵庫", "GLION ARENA KOBE", "開場 17:00 / 開演 18:00"],
+          ["2027-04-18", "兵庫", "GLION ARENA KOBE", "開場 16:00 / 開演 17:00"],
+          ["2027-04-21", "愛知", "クロコくんホール（旧 日本ガイシホール）", "開場 17:30 / 開演 18:30"],
+          ["2027-04-22", "愛知", "クロコくんホール（旧 日本ガイシホール）", "開場 17:30 / 開演 18:30"],
+          ["2027-04-28", "静岡", "静岡エコパアリーナ", "開場 17:00 / 開演 18:00"],
+          ["2027-04-29", "静岡", "静岡エコパアリーナ", "開場 16:00 / 開演 17:00"],
+          ["2027-05-02", "神奈川", "K-Arena Yokohama", "開場 16:30 / 開演 18:00"],
+          ["2027-05-03", "神奈川", "K-Arena Yokohama", "開場 15:30 / 開演 17:00"],
+          ["2027-05-12", "大阪", "大阪城ホール", "開場 17:30 / 開演 18:30"],
+          ["2027-05-13", "大阪", "大阪城ホール", "開場 17:30 / 開演 18:30"],
+          ["2027-05-29", "香川", "あなぶきアリーナ香川", "開場 17:00 / 開演 18:00"],
+          ["2027-05-30", "香川", "あなぶきアリーナ香川", "開場 16:00 / 開演 17:00"],
+          ["2027-06-05", "愛知", "クロコくんホール（旧 日本ガイシホール）", "開場 17:00 / 開演 18:00"],
+          ["2027-06-06", "愛知", "クロコくんホール（旧 日本ガイシホール）", "開場 16:00 / 開演 17:00"],
+          ["2027-06-12", "北海道", "真駒内セキスイハイムアイスアリーナ", "開場 17:00 / 開演 18:00"],
+          ["2027-06-13", "北海道", "真駒内セキスイハイムアイスアリーナ", "開場 16:00 / 開演 17:00"],
+          ["2027-06-22", "兵庫", "GLION ARENA KOBE", "開場 17:30 / 開演 18:30"],
+          ["2027-06-23", "兵庫", "GLION ARENA KOBE", "開場 17:30 / 開演 18:30"],
+          ["2027-06-26", "広島", "広島グリーンアリーナ", "開場 17:00 / 開演 18:00"],
+          ["2027-06-27", "広島", "広島グリーンアリーナ", "開場 16:00 / 開演 17:00"],
+          ["2027-07-03", "福岡", "マリンメッセ福岡 A館", "開場 17:00 / 開演 18:00"],
+          ["2027-07-04", "福岡", "マリンメッセ福岡 A館", "開場 16:00 / 開演 17:00"],
+          ["2027-07-10", "沖縄", "沖縄サントリーアリーナ", "開場 17:00 / 開演 18:00"],
+          ["2027-07-11", "沖縄", "沖縄サントリーアリーナ", "開場 16:00 / 開演 17:00"]
+        ]
+      },
+      {
+        artist: "King Gnu", tour: "King Gnu 10th Anniversary Opening Live “KICKOFF”", url: "https://clubgnu.com/10th_KICKOFF/",
+        dates: [
+          ["2027-02-17", "東京", "東京ドーム", "開場 16:30 / 開演 18:30"],
+          ["2027-02-18", "東京", "東京ドーム", "開場 16:30 / 開演 18:30"],
+          ["2027-03-13", "大阪", "京セラドーム大阪", "開場 15:00 / 開演 17:00"],
+          ["2027-03-14", "大阪", "京セラドーム大阪", "開場 15:00 / 開演 17:00"]
+        ]
+      },
+      {
+        artist: "SAKANACTION", tour: "SAKANAQUARIUM 2026-2027 “透明”", url: "https://sakanaction.jp/feature/tour2026-2027",
+        dates: [
+          ["2027-02-20", "千葉", "ららアリーナ 東京ベイ", "開場 17:00 / 開演 18:00"],
+          ["2027-02-21", "千葉", "ららアリーナ 東京ベイ", "详见特設サイト"],
+          ["2027-02-23", "千葉", "ららアリーナ 東京ベイ", "開場 16:00 / 開演 17:00"],
+          ["2027-02-27", "千葉", "ららアリーナ 東京ベイ", "详见特設サイト"],
+          ["2027-02-28", "千葉", "ららアリーナ 東京ベイ", "详见特設サイト"],
+          ["2027-03-06", "北海道", "北海道立総合体育センター 北海きたえーる", "详见特設サイト"],
+          ["2027-03-07", "北海道", "北海道立総合体育センター 北海きたえーる", "详见特設サイト"],
+          ["2027-03-17", "兵庫", "GLION ARENA KOBE", "详见特設サイト"],
+          ["2027-03-18", "兵庫", "GLION ARENA KOBE", "详见特設サイト"],
+          ["2027-03-27", "愛知", "ポートメッセなごや 第一展示館", "開場 17:00 / 開演 18:00"],
+          ["2027-03-28", "愛知", "ポートメッセなごや 第一展示館", "開場 16:00 / 開演 17:00"],
+          ["2027-04-03", "香川", "あなぶきアリーナ香川", "開場 17:00 / 開演 18:00"],
+          ["2027-04-04", "香川", "あなぶきアリーナ香川", "详见特設サイト"],
+          ["2027-04-17", "宮城", "ゼビオアリーナ仙台", "详见特設サイト"],
+          ["2027-04-18", "宮城", "ゼビオアリーナ仙台", "详见特設サイト"],
+          ["2027-04-24", "福井", "サンドーム福井", "详见特設サイト"],
+          ["2027-04-25", "福井", "サンドーム福井", "详见特設サイト"],
+          ["2027-05-04", "福岡", "マリンメッセ福岡 A館", "详见特設サイト"],
+          ["2027-05-05", "福岡", "マリンメッセ福岡 A館", "详见特設サイト"],
+          ["2027-05-08", "広島", "広島県立総合体育館 広島グリーンアリーナ", "開場 17:00 / 開演 18:00"],
+          ["2027-05-09", "広島", "広島県立総合体育館 広島グリーンアリーナ", "開場 16:00 / 開演 17:00"]
+        ]
+      },
+      {
+        artist: "SPITZ", tour: "SPITZ JAMBOREE TOUR 2027 “kettle”", url: "https://sp.spimo.net/feature/2027tour_kettle",
+        dates: [
+          ["2027-03-06", "神奈川", "横浜アリーナ", "開場 17:00 / 開演 18:00"],
+          ["2027-03-07", "神奈川", "横浜アリーナ", "開場 17:00 / 開演 18:00"],
+          ["2027-03-13", "千葉", "LaLa arena TOKYO-BAY", "開場 17:00 / 開演 18:00"],
+          ["2027-03-14", "千葉", "LaLa arena TOKYO-BAY", "開場 17:00 / 開演 18:00"],
+          ["2027-03-20", "長野", "長野ビッグハット", "開場 17:00 / 開演 18:00"],
+          ["2027-03-21", "長野", "長野ビッグハット", "開場 17:00 / 開演 18:00"],
+          ["2027-03-27", "福岡", "マリンメッセ福岡 A館", "開場 17:00 / 開演 18:00"],
+          ["2027-03-28", "福岡", "マリンメッセ福岡 A館", "開場 17:00 / 開演 18:00"],
+          ["2027-04-03", "広島", "広島グリーンアリーナ", "開場 17:00 / 開演 18:00"],
+          ["2027-04-04", "広島", "広島グリーンアリーナ", "開場 17:00 / 開演 18:00"],
+          ["2027-04-10", "北海道", "北海きたえーる", "開場 17:00 / 開演 18:00"],
+          ["2027-04-11", "北海道", "北海きたえーる", "開場 17:00 / 開演 18:00"],
+          ["2027-04-17", "沖縄", "沖縄サントリーアリーナ", "開場 17:00 / 開演 18:00"],
+          ["2027-04-18", "沖縄", "沖縄サントリーアリーナ", "開場 17:00 / 開演 18:00"],
+          ["2027-04-24", "静岡", "静岡エコパアリーナ", "開場 17:00 / 開演 18:00"],
+          ["2027-04-25", "静岡", "静岡エコパアリーナ", "開場 17:00 / 開演 18:00"],
+          ["2027-05-01", "宮城", "宮城・セキスイハイムスーパーアリーナ", "開場 17:00 / 開演 18:00"],
+          ["2027-05-02", "宮城", "宮城・セキスイハイムスーパーアリーナ", "開場 17:00 / 開演 18:00"],
+          ["2027-05-11", "東京", "有明アリーナ", "開場 18:00 / 開演 19:00"],
+          ["2027-05-12", "東京", "有明アリーナ", "開場 18:00 / 開演 19:00"],
+          ["2027-05-15", "香川", "あなぶきアリーナ香川", "開場 17:00 / 開演 18:00"],
+          ["2027-05-16", "香川", "あなぶきアリーナ香川", "開場 17:00 / 開演 18:00"],
+          ["2027-05-25", "大阪", "大阪城ホール", "開場 18:00 / 開演 19:00"],
+          ["2027-05-26", "大阪", "大阪城ホール", "開場 18:00 / 開演 19:00"],
+          ["2027-06-01", "大阪", "大阪城ホール", "開場 18:00 / 開演 19:00"],
+          ["2027-06-02", "大阪", "大阪城ホール", "開場 18:00 / 開演 19:00"],
+          ["2027-06-19", "愛知", "クロコくんホール（旧 日本ガイシホール）", "開場 17:00 / 開演 18:00"],
+          ["2027-06-20", "愛知", "クロコくんホール（旧 日本ガイシホール）", "開場 17:00 / 開演 18:00"]
+        ]
+      },
+      {
+        artist: "Suchmos", tour: "Suchmos BAY SIDE TOUR 2027", url: "https://www.suchmos.com/live/",
+        dates: [
+          ["2027-03-13", "宮城", "ゼビオアリーナ仙台", "開場 17:00 / 開演 18:00"],
+          ["2027-03-14", "宮城", "ゼビオアリーナ仙台", "開場 15:00 / 開演 16:00"],
+          ["2027-04-16", "福岡", "マリンメッセ福岡 B館", "開場 18:00 / 開演 19:00"],
+          ["2027-04-17", "福岡", "マリンメッセ福岡 B館", "開場 15:00 / 開演 16:00"],
+          ["2027-04-24", "神奈川", "Kアリーナ横浜", "開場 16:30 / 開演 18:00"],
+          ["2027-04-25", "神奈川", "Kアリーナ横浜", "開場 15:30 / 開演 17:00"],
+          ["2027-05-01", "兵庫", "GLION ARENA KOBE", "開場 17:00 / 開演 18:00"],
+          ["2027-05-02", "兵庫", "GLION ARENA KOBE", "開場 15:00 / 開演 16:00"]
+        ]
+      },
+      {
+        artist: "Suchmos", tour: "フェス出演（CDJ / FUKUOKA MUSIC FES / BE FES）", url: "https://www.suchmos.com/live/",
+        dates: [
+          ["2026-12-29", "千葉", "幕張メッセ国際展示場（COUNTDOWN JAPAN）", "フェス出演（详见官网）"],
+          ["2027-01-30", "福岡", "みずほPayPayドーム福岡（FUKUOKA MUSIC FES.2027）", "フェス出演（详见官网）"],
+          ["2027-02-06", "東京", "国立代々木競技場 第一体育館（BE FES）", "開場 10:00 / 開演 11:00"]
+        ]
+      },
+      {
+        artist: "Vaundy", tour: "Vaundy JAPAN ARENA TOUR 2027-2028", url: "https://member.vaundy.jp/feature/ARENATOUR_2728",
+        dates: [
+          ["2027-08-14", "兵庫", "GLION ARENA KOBE", "開場 17:00 / 開演 18:00"],
+          ["2027-08-15", "兵庫", "GLION ARENA KOBE", "開場 15:00 / 開演 16:00"],
+          ["2027-08-28", "愛知", "クロコくんホール（旧 日本ガイシホール）", "開場 17:00 / 開演 18:00"],
+          ["2027-08-29", "愛知", "クロコくんホール（旧 日本ガイシホール）", "開場 15:00 / 開演 16:00"],
+          ["2027-09-19", "福岡", "マリンメッセ福岡 A館", "開場 17:00 / 開演 18:00"],
+          ["2027-09-20", "福岡", "マリンメッセ福岡 A館", "開場 15:00 / 開演 16:00"],
+          ["2027-09-25", "北海道", "真駒内セキスイハイムアイスアリーナ", "開場 17:00 / 開演 18:00"],
+          ["2027-09-26", "北海道", "真駒内セキスイハイムアイスアリーナ", "開場 15:00 / 開演 16:00"],
+          ["2027-10-02", "大阪", "大阪城ホール", "開場 17:00 / 開演 18:00"],
+          ["2027-10-03", "大阪", "大阪城ホール", "開場 15:00 / 開演 16:00"],
+          ["2027-10-16", "広島", "広島グリーンアリーナ", "開場 17:00 / 開演 18:00"],
+          ["2027-10-17", "広島", "広島グリーンアリーナ", "開場 15:00 / 開演 16:00"],
+          ["2027-10-23", "新潟", "朱鷺メッセ・新潟コンベンションセンター", "開場 17:00 / 開演 18:00"],
+          ["2027-10-24", "新潟", "朱鷺メッセ・新潟コンベンションセンター", "開場 15:00 / 開演 16:00"],
+          ["2027-11-20", "岩手", "盛岡タカヤアリーナ（盛岡市総合アリーナ）", "開場 17:00 / 開演 18:00"],
+          ["2027-11-21", "岩手", "盛岡タカヤアリーナ（盛岡市総合アリーナ）", "開場 15:00 / 開演 16:00"],
+          ["2027-11-27", "神奈川", "横浜アリーナ", "開場 17:00 / 開演 18:00"],
+          ["2027-11-28", "神奈川", "横浜アリーナ", "開場 15:00 / 開演 16:00"],
+          ["2027-12-04", "千葉", "LaLa arena TOKYO-BAY", "開場 17:00 / 開演 18:00"],
+          ["2027-12-05", "千葉", "LaLa arena TOKYO-BAY", "開場 15:00 / 開演 16:00"],
+          ["2027-12-11", "福井", "サンドーム福井", "開場 17:00 / 開演 18:00"],
+          ["2027-12-12", "福井", "サンドーム福井", "開場 15:00 / 開演 16:00"]
+        ]
+      }
+    ];
+
+    function flattenDefaultEvents() {
+      const list = [];
+      DEFAULT_TOURS.forEach(t => {
+        t.dates.forEach(([date, region, venue, time]) => {
+          list.push({ artist: t.artist, tour: t.tour, date, region, venue, time, url: t.url });
+        });
+      });
+      return list;
+    }
+
+    function hexToRgba(hex, alpha = 0.14) {
+      const clean = (hex || "#2563eb").replace("#", "");
+      if (clean.length !== 6) return "rgba(37,99,235,0.14)";
+      const r = parseInt(clean.slice(0, 2), 16);
+      const g = parseInt(clean.slice(2, 4), 16);
+      const b = parseInt(clean.slice(4, 6), 16);
+      return `rgba(${r},${g},${b},${alpha})`;
+    }
+
+    function eventKey(ev) {
+      return `${ev.artist}|${ev.date}|${ev.venue}`;
+    }
+
+    // 状态
+    let remoteArtists = [...DEFAULT_ARTISTS];
+    let remoteEvents = flattenDefaultEvents();
+    let localArtists = JSON.parse(localStorage.getItem(STORAGE_KEY_ARTISTS) || "[]");
+    let localEvents = JSON.parse(localStorage.getItem(STORAGE_KEY_EVENTS) || "[]");
+    let remoteUpdatedAt = "内置基准（2026-12-19）";
+
+    const WEEKDAYS_CN = ["日", "一", "二", "三", "四", "五", "六"];
+    const today = new Date();
+    let currentYear = today.getFullYear() === 2026 && today.getMonth() === 11 ? 2026 : 2027;
+    let currentMonth = currentYear === 2026 ? 11 : 0;
+    let currentView = "calendar";
+    let selectedArtist = "ALL";
+    let activeModalEvent = null;
+
+    // 工具函数
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.add("show");
+      clearTimeout(el._timer);
+      el._timer = setTimeout(() => el.classList.remove("show"), 2800);
+    }
+
+    function getAllArtistsMap() {
+      const map = new Map();
+      [...remoteArtists, ...localArtists].forEach(a => {
+        map.set(a.name, {
+          name: a.name,
+          color: a.color || "#2563eb",
+          url: a.url || "#",
+          note: a.note || ""
+        });
+      });
+      // 确保导入的陌生艺人也有样式
+      [...remoteEvents, ...localEvents].forEach(ev => {
+        if (!map.has(ev.artist)) {
+          map.set(ev.artist, { name: ev.artist, color: "#4f46e5", url: ev.url || "#", note: "" });
+        }
+      });
+      return map;
+    }
+
+    function getMergedEvents() {
+      const artistMap = getAllArtistsMap();
+      const map = new Map();
+      remoteEvents.forEach(ev => {
+        const meta = artistMap.get(ev.artist) || { color: "#2563eb" };
+        map.set(eventKey(ev), { ...ev, color: meta.color, bg: hexToRgba(meta.color), isCustom: false });
+      });
+      localEvents.forEach(ev => {
+        const meta = artistMap.get(ev.artist) || { color: "#4f46e5" };
+        map.set(eventKey(ev), { ...ev, color: meta.color, bg: hexToRgba(meta.color), isCustom: true });
+      });
+      return Array.from(map.values()).sort((a, b) => a.date.localeCompare(b.date));
+    }
+
+    function saveLocalState() {
+      localStorage.setItem(STORAGE_KEY_ARTISTS, JSON.stringify(localArtists));
+      localStorage.setItem(STORAGE_KEY_EVENTS, JSON.stringify(localEvents));
+    }
+
+    function getWeekday(dateStr) {
+      const [y, m, d] = dateStr.split("-").map(Number);
+      return WEEKDAYS_CN[new Date(y, m - 1, d).getDay()];
+    }
+
+    function formatDate(y, m, d) {
+      return `${y}-${String(m + 1).padStart(2, "0")}-${String(d).padStart(2, "0")}`;
+    }
+
+    // 从同目录 concerts.json 刷新每日更新数据
+    async function syncRemoteJson(manual = false) {
+      const label = document.getElementById("lastUpdatedLabel");
+      const dot = document.getElementById("statusDot");
+      try {
+        const resp = await fetch(`./concerts.json?t=${Date.now()}`, { cache: "no-store" });
+        if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
+        const json = await resp.json();
+        if (Array.isArray(json.artists) && json.artists.length) {
+          remoteArtists = json.artists;
+        }
+        if (Array.isArray(json.events)) {
+          remoteEvents = json.events;
+        }
+        remoteUpdatedAt = json.updated_at || new Date().toLocaleString("zh-CN");
+        label.textContent = `已同步 concerts.json · 更新于 ${remoteUpdatedAt}`;
+        dot.style.background = "#10b981";
+        rebuildAll();
+        if (manual) showToast(`已刷新最新数据，当前共 ${getMergedEvents().length} 场演出`);
+      } catch (err) {
+        dot.style.background = "#f59e0b";
+        label.textContent = `数据来源：${remoteUpdatedAt}（未检测到同目录 concerts.json，可在部署后自动同步）`;
+        if (manual) {
+          showToast("未找到可访问的 concerts.json（本地双击模式受限于浏览器安全策略，请通过网页服务访问）");
+        }
+      }
+    }
+
+    // 重建所有下拉菜单、标签、日历与监控区
+    function rebuildAll() {
+      const events = getMergedEvents();
+      const artistMap = getAllArtistsMap();
+      document.getElementById("totalCountBadge").textContent = `共 ${events.length} 场公演`;
+
+      // 1. 月份跳转（动态覆盖所有已有演出的月份 + 2026-12 至 2027-12）
+      const monthJump = document.getElementById("monthJump");
+      const monthSet = new Set(["2026-11"]);
+      for (let m = 0; m < 12; m++) monthSet.add(`2027-${m}`);
+      events.forEach(e => {
+        const [y, m] = e.date.split("-").map(Number);
+        if (y && m) monthSet.add(`${y}-${m - 1}`);
+      });
+      const sortedMonths = Array.from(monthSet)
+        .map(s => s.split("-").map(Number))
+        .sort((a, b) => a[0] - b[0] || a[1] - b[1]);
+      monthJump.innerHTML = "";
+      sortedMonths.forEach(([y, m]) => {
+        const opt = document.createElement("option");
+        opt.value = `${y}-${m}`;
+        opt.textContent = `${y}年${m + 1}月`;
+        monthJump.appendChild(opt);
+      });
+
+      // 2. 地区筛选
+      const regionSelect = document.getElementById("regionFilter");
+      const prevRegion = regionSelect.value || "ALL";
+      const regions = [...new Set(events.map(e => e.region).filter(Boolean))];
+      regionSelect.innerHTML = `<option value="ALL">全部地区</option>`;
+      regions.forEach(r => {
+        const opt = document.createElement("option");
+        opt.value = r;
+        opt.textContent = r;
+        regionSelect.appendChild(opt);
+      });
+      regionSelect.value = regions.includes(prevRegion) ? prevRegion : "ALL";
+
+      // 3. 艺人快捷标签
+      const artistChips = document.getElementById("artistChips");
+      artistChips.innerHTML = "";
+      const countMap = new Map();
+      events.forEach(e => countMap.set(e.artist, (countMap.get(e.artist) || 0) + 1));
+
+      const allChip = document.createElement("button");
+      allChip.className = "chip" + (selectedArtist === "ALL" ? " active" : "");
+      allChip.dataset.artist = "ALL";
+      allChip.innerHTML = `全部有排期艺人 <span class="chip-count">(${events.length})</span>`;
+      allChip.addEventListener("click", () => selectArtist("ALL"));
+      artistChips.appendChild(allChip);
+
+      artistMap.forEach((meta, name) => {
+        const cnt = countMap.get(name) || 0;
+        if (cnt === 0) return;
+        const btn = document.createElement("button");
+        btn.className = "chip" + (selectedArtist === name ? " active" : "");
+        btn.dataset.artist = name;
+        btn.innerHTML = `<span class="chip-dot" style="background:${meta.color}"></span>${name} <span class="chip-count">(${cnt})</span>`;
+        btn.addEventListener("click", () => selectArtist(name));
+        artistChips.appendChild(btn);
+      });
+
+      // 4. 新增演出弹窗的艺人下拉
+      const evArtistSelect = document.getElementById("evArtistSelect");
+      evArtistSelect.innerHTML = "";
+      artistMap.forEach((meta, name) => {
+        const opt = document.createElement("option");
+        opt.value = name;
+        opt.textContent = name;
+        evArtistSelect.appendChild(opt);
+      });
+
+      // 5. 待官宣艺人监控区（显示当前 0 场演出的追踪艺人）
+      const tbaGrid = document.getElementById("tbaGrid");
+      tbaGrid.innerHTML = "";
+      const tbaList = [];
+      artistMap.forEach((meta, name) => {
+        if (!countMap.get(name)) tbaList.push(meta);
+      });
+      document.getElementById("tbaTitle").textContent = `⏳ 暂未收录未来演出的追踪艺人（${tbaList.length} 组）`;
+      document.getElementById("tbaSection").style.display = tbaList.length ? "block" : "none";
+      tbaList.forEach(item => {
+        const card = document.createElement("div");
+        card.className = "tba-card";
+        card.innerHTML = `
+          <div>
+            <div class="tba-card-head">
+              <strong><span class="chip-dot" style="display:inline-block;margin-right:6px;background:${item.color}"></span>${item.name}</strong>
+              <a class="tba-link" href="${item.url}" target="_blank" rel="noopener noreferrer">官网追踪 ↗</a>
+            </div>
+            <p class="tba-note" style="margin-top:6px;">${item.note || "暂未官宣新日程，可点上方「＋ 新增演出」随时补录。"}</p>
+          </div>
+        `;
+        tbaGrid.appendChild(card);
+      });
+
+      render();
+    }
+
+    function selectArtist(artist) {
+      selectedArtist = artist;
+      document.querySelectorAll("#artistChips .chip").forEach(el => {
+        el.classList.toggle("active", el.dataset.artist === artist);
+      });
+      if (artist !== "ALL" && currentView === "calendar") {
+        const filtered = getFilteredData();
+        const hasHere = filtered.some(e => {
+          const [y, m] = e.date.split("-").map(Number);
+          return y === currentYear && m - 1 === currentMonth;
+        });
+        if (!hasHere && filtered.length > 0) {
+          const [y, m] = filtered[0].date.split("-").map(Number);
+          currentYear = y;
+          currentMonth = m - 1;
+        }
+      }
+      render();
+    }
+
+    function getFilteredData() {
+      const region = document.getElementById("regionFilter").value;
+      const kw = document.getElementById("searchInput").value.trim().toLowerCase();
+      return getMergedEvents().filter(item => {
+        const matchArtist = selectedArtist === "ALL" || item.artist === selectedArtist;
+        const matchRegion = region === "ALL" || item.region === region;
+        const matchKw = !kw ||
+          item.artist.toLowerCase().includes(kw) ||
+          item.venue.toLowerCase().includes(kw) ||
+          item.region.toLowerCase().includes(kw) ||
+          item.tour.toLowerCase().includes(kw);
+        return matchArtist && matchRegion && matchKw;
+      });
+    }
+
+    function renderCalendar() {
+      document.getElementById("currentMonthLabel").textContent = `${currentYear}年 ${currentMonth + 1}月`;
+      document.getElementById("monthJump").value = `${currentYear}-${currentMonth}`;
+      const daysGrid = document.getElementById("daysGrid");
+      daysGrid.innerHTML = "";
+
+      const filtered = getFilteredData();
+      document.getElementById("filteredHint").textContent = `当前筛选命中 ${filtered.length} 场`;
+
+      const firstDay = new Date(currentYear, currentMonth, 1).getDay();
+      const daysInMonth = new Date(currentYear, currentMonth + 1, 0).getDate();
+      const prevMonthDays = new Date(currentYear, currentMonth, 0).getDate();
+      const todayStr = formatDate(today.getFullYear(), today.getMonth(), today.getDate());
+
+      for (let i = firstDay - 1; i >= 0; i--) {
+        const cell = document.createElement("div");
+        cell.className = "day-cell other-month";
+        cell.innerHTML = `<div class="day-number">${prevMonthDays - i}</div>`;
+        daysGrid.appendChild(cell);
+      }
+
+      for (let day = 1; day <= daysInMonth; day++) {
+        const dateStr = formatDate(currentYear, currentMonth, day);
+        const cell = document.createElement("div");
+        cell.className = "day-cell" + (dateStr === todayStr ? " today" : "");
+
+        const header = document.createElement("div");
+        header.className = "day-number";
+        header.innerHTML = `<span>${day}</span>` + (dateStr === todayStr ? `<span class="today-badge">今日</span>` : "");
+        cell.appendChild(header);
+
+        filtered.filter(e => e.date === dateStr).forEach(ev => {
+          const pill = document.createElement("div");
+          pill.className = "event-pill";
+          pill.style.background = ev.bg;
+          pill.style.color = ev.color;
+          pill.style.borderLeftColor = ev.color;
+          pill.textContent = `${ev.artist} · ${ev.region}`;
+          pill.title = `${ev.artist}｜${ev.venue} (${ev.time})`;
+          pill.addEventListener("click", () => openDetailModal(ev));
+          cell.appendChild(pill);
+        });
+
+        daysGrid.appendChild(cell);
+      }
+
+      const totalCells = firstDay + daysInMonth;
+      const remaining = (7 - (totalCells % 7)) % 7;
+      for (let i = 1; i <= remaining; i++) {
+        const cell = document.createElement("div");
+        cell.className = "day-cell other-month";
+        cell.innerHTML = `<div class="day-number">${i}</div>`;
+        daysGrid.appendChild(cell);
+      }
+    }
+
+    function renderList() {
+      const filtered = getFilteredData();
+      document.getElementById("filteredHint").textContent = `当前筛选命中 ${filtered.length} 场`;
+      const listView = document.getElementById("listView");
+      listView.innerHTML = "";
+
+      if (!filtered.length) {
+        listView.innerHTML = `<div class="empty-state">未找到符合条件的演出安排</div>`;
+        return;
+      }
+
+      const groups = new Map();
+      filtered.forEach(ev => {
+        const ym = ev.date.slice(0, 7);
+        if (!groups.has(ym)) groups.set(ym, []);
+        groups.get(ym).push(ev);
+      });
+
+      groups.forEach((events, ym) => {
+        const [y, m] = ym.split("-");
+        const section = document.createElement("div");
+        section.innerHTML = `
+          <div class="month-group-title">
+            <span>${y}年 ${Number(m)}月</span>
+            <span class="month-group-count">(${events.length} 场)</span>
+          </div>
+        `;
+        const wrap = document.createElement("div");
+        wrap.className = "month-cards";
+
+        events.forEach(ev => {
+          const card = document.createElement("div");
+          card.className = "list-card";
+          card.style.borderLeftColor = ev.color;
+          card.innerHTML = `
+            <div class="list-date" style="color:${ev.color}">
+              ${ev.date}<span class="list-weekday">(${getWeekday(ev.date)})</span>
+            </div>
+            <div class="list-info">
+              <div class="list-artist">
+                <span>${ev.artist}</span>
+                <span class="region-tag">${ev.region}</span>
+                ${ev.isCustom ? `<span class="custom-badge">自定义/导入</span>` : ""}
+              </div>
+              <div class="list-tour">${ev.tour}</div>
+              <div class="list-meta">📍 ${ev.venue} &nbsp;|&nbsp; 🕒 ${ev.time}</div>
+            </div>
+            <a href="${ev.url || "#"}" target="_blank" rel="noopener noreferrer" class="btn-link" onclick="event.stopPropagation()">特设网站 ↗</a>
+          `;
+          card.addEventListener("click", () => openDetailModal(ev));
+          wrap.appendChild(card);
+        });
+
+        section.appendChild(wrap);
+        listView.appendChild(section);
+      });
+    }
+
+    function render() {
+      const cal = document.getElementById("calendarView");
+      const list = document.getElementById("listView");
+      const nav = document.getElementById("monthNav");
+      if (currentView === "calendar") {
+        cal.style.display = "block";
+        nav.style.display = "flex";
+        list.style.display = "none";
+        renderCalendar();
+      } else {
+        cal.style.display = "none";
+        nav.style.display = "none";
+        list.style.display = "flex";
+        renderList();
+      }
+    }
+
+    // 弹窗控制
+    function openModal(id) { document.getElementById(id).classList.add("open"); }
+    function closeModal(id) { document.getElementById(id).classList.remove("open"); }
+
+    document.querySelectorAll("[data-close]").forEach(btn => {
+      btn.addEventListener("click", () => closeModal(btn.dataset.close));
+    });
+    document.querySelectorAll(".modal-overlay").forEach(ov => {
+      ov.addEventListener("click", e => { if (e.target === ov) ov.classList.remove("open"); });
+    });
+
+    function openDetailModal(ev) {
+      activeModalEvent = ev;
+      const tag = document.getElementById("modalRegion");
+      tag.textContent = ev.region;
+      tag.style.background = ev.bg;
+      tag.style.color = ev.color;
+      document.getElementById("modalArtist").textContent = ev.artist;
+      document.getElementById("modalTour").textContent = ev.tour;
+      document.getElementById("modalDate").textContent = `${ev.date}（周${getWeekday(ev.date)}）`;
+      document.getElementById("modalTime").textContent = ev.time || "详见特設サイト";
+      document.getElementById("modalVenue").textContent = ev.venue;
+      document.getElementById("modalRegionText").textContent = ev.region;
+      document.getElementById("modalUrl").href = ev.url || "#";
+      document.getElementById("modalDeleteBtn").style.display = ev.isCustom ? "inline-block" : "none";
+      openModal("detailModal");
+    }
+
+    // 删除自定义演出
+    document.getElementById("modalDeleteBtn").addEventListener("click", () => {
+      if (!activeModalEvent) return;
+      const key = eventKey(activeModalEvent);
+      localEvents = localEvents.filter(e => eventKey(e) !== key);
+      saveLocalState();
+      closeModal("detailModal");
+      rebuildAll();
+      showToast("已删除该条自定义演出");
+    });
+
+    // ICS 生成器（支持单场与批量）
+    function buildIcs(events) {
+      const lines = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Japan Live Calendar//ZH"];
+      events.forEach((ev, idx) => {
+        const ymd = ev.date.replace(/-/g, "");
+        const m = (ev.time || "").match(/開演\s*(\d{2}):(\d{2})/);
+        const dt = m
+          ? `DTSTART;TZID=Asia/Tokyo:${ymd}T${m[1]}${m[2]}00\r\nDTEND;TZID=Asia/Tokyo:${ymd}T${String(Number(m[1]) + 2).padStart(2, "0")}${m[2]}00`
+          : `DTSTART;VALUE=DATE:${ymd}\r\nDTEND;VALUE=DATE:${ymd}`;
+        lines.push(
+          "BEGIN:VEVENT",
+          `UID:jp-live-${ymd}-${idx}@calendar`,
+          dt,
+          `SUMMARY:${ev.artist} - ${ev.tour}`,
+          `LOCATION:${ev.region} ${ev.venue}`,
+          `DESCRIPTION:${ev.time || ""}\\n特设网站: ${ev.url || ""}`,
+          `URL:${ev.url || ""}`,
+          "END:VEVENT"
+        );
+      });
+      lines.push("END:VCALENDAR");
+      return lines.join("\r\n");
+    }
+
+    function downloadFile(content, filename, mime) {
+      const blob = new Blob([content], { type: mime });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = filename;
+      a.click();
+      URL.revokeObjectURL(a.href);
+    }
+
+    document.getElementById("modalExportIcs").addEventListener("click", () => {
+      if (!activeModalEvent) return;
+      downloadFile(buildIcs([activeModalEvent]), `${activeModalEvent.date}_${activeModalEvent.artist}.ics`, "text/calendar;charset=utf-8");
+    });
+
+    // 新增演出表单
+    document.getElementById("btnAddEvent").addEventListener("click", () => {
+      const artistSel = document.getElementById("evArtistSelect");
+      const meta = getAllArtistsMap().get(artistSel.value);
+      if (meta && !document.getElementById("evUrl").value) {
+        document.getElementById("evUrl").value = meta.url;
+      }
+      openModal("addEventModal");
+    });
+
+    document.getElementById("evArtistSelect").addEventListener("change", e => {
+      const meta = getAllArtistsMap().get(e.target.value);
+      if (meta) document.getElementById("evUrl").value = meta.url;
+    });
+
+    document.getElementById("addEventForm").addEventListener("submit", e => {
+      e.preventDefault();
+      const newEv = {
+        artist: document.getElementById("evArtistSelect").value.trim(),
+        tour: document.getElementById("evTour").value.trim(),
+        date: document.getElementById("evDate").value,
+        region: document.getElementById("evRegion").value.trim(),
+        venue: document.getElementById("evVenue").value.trim(),
+        time: document.getElementById("evTime").value.trim() || "详见特設サイト",
+        url: document.getElementById("evUrl").value.trim() || "#"
+      };
+      const existing = new Set(getMergedEvents().map(eventKey));
+      if (existing.has(eventKey(newEv))) {
+        showToast("已存在同艺人、同日期、同场馆的演出记录");
+        return;
+      }
+      localEvents.push(newEv);
+      saveLocalState();
+      e.target.reset();
+      closeModal("addEventModal");
+      const [y, m] = newEv.date.split("-").map(Number);
+      currentYear = y;
+      currentMonth = m - 1;
+      rebuildAll();
+      showToast(`已新增：${newEv.artist} (${newEv.date})`);
+    });
+
+    // 新增艺人表单
+    document.getElementById("btnAddArtist").addEventListener("click", () => openModal("addArtistModal"));
+    document.getElementById("addArtistForm").addEventListener("submit", e => {
+      e.preventDefault();
+      const name = document.getElementById("arName").value.trim();
+      if (!name) return;
+      const newAr = {
+        name,
+        color: document.getElementById("arColor").value,
+        url: document.getElementById("arUrl").value.trim(),
+        note: document.getElementById("arNote").value.trim()
+      };
+      localArtists = localArtists.filter(a => a.name !== name);
+      localArtists.push(newAr);
+      saveLocalState();
+      e.target.reset();
+      closeModal("addArtistModal");
+      rebuildAll();
+      showToast(`已添加追踪艺人：${name}`);
+    });
+
+    // 批量导入与导出逻辑
+    document.getElementById("btnImportExport").addEventListener("click", () => openModal("importExportModal"));
+
+    function parseImportPayload(rawText) {
+      const text = rawText.trim();
+      if (!text) return { artists: [], events: [] };
+
+      // 优先尝试 JSON
+      if (text.startsWith("{") || text.startsWith("[")) {
+        const parsed = JSON.parse(text);
+        if (Array.isArray(parsed)) return { artists: [], events: parsed };
+        return {
+          artists: Array.isArray(parsed.artists) ? parsed.artists : [],
+          events: Array.isArray(parsed.events) ? parsed.events : []
+        };
+      }
+
+      // 回退为 CSV 解析（支持逗号或制表符分隔）
+      const events = [];
+      const lines = text.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
+      lines.forEach(line => {
+        if (/^(artist|艺人)/i.test(line)) return; // 跳过表头
+        const cols = line.includes("\t") ? line.split("\t") : line.split(",");
+        if (cols.length < 5) return;
+        const [artist, tour, date, region, venue, time, url] = cols.map(c => c.trim().replace(/^"|"$/g, ""));
+        if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) return;
+        events.push({
+          artist,
+          tour: tour || `${artist} Live`,
+          date,
+          region: region || "未定",
+          venue,
+          time: time || "详见特設サイト",
+          url: url || "#"
+        });
+      });
+      return { artists: [], events };
+    }
+
+    function applyImportedData(payload) {
+      const existingKeys = new Set(getMergedEvents().map(eventKey));
+      let addedEvents = 0;
+      let skipped = 0;
+
+      (payload.artists || []).forEach(a => {
+        if (a.name && !getAllArtistsMap().has(a.name)) {
+          localArtists.push({ name: a.name, color: a.color || "#4f46e5", url: a.url || "#", note: a.note || "" });
+        }
+      });
+
+      (payload.events || []).forEach(ev => {
+        if (!ev.artist || !ev.date || !ev.venue) return;
+        const key = eventKey(ev);
+        if (existingKeys.has(key)) {
+          skipped++;
+        } else {
+          localEvents.push({
+            artist: ev.artist,
+            tour: ev.tour || `${ev.artist} Live`,
+            date: ev.date,
+            region: ev.region || "日本",
+            venue: ev.venue,
+            time: ev.time || "详见特設サイト",
+            url: ev.url || "#"
+          });
+          existingKeys.add(key);
+          addedEvents++;
+        }
+      });
+
+      saveLocalState();
+      rebuildAll();
+      showToast(`导入完成：新增 ${addedEvents} 场，跳过重复 ${skipped} 场`);
+    }
+
+    document.getElementById("importFileInput").addEventListener("change", e => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        document.getElementById("importTextArea").value = reader.result;
+      };
+      reader.readAsText(file, "utf-8");
+    });
+
+    document.getElementById("btnDoImport").addEventListener("click", () => {
+      try {
+        const raw = document.getElementById("importTextArea").value;
+        const payload = parseImportPayload(raw);
+        if (!payload.events.length && !payload.artists.length) {
+          showToast("未识别到有效的 JSON 或 CSV 演出数据，请检查日期格式 YYYY-MM-DD");
+          return;
+        }
+        applyImportedData(payload);
+        document.getElementById("importTextArea").value = "";
+        closeModal("importExportModal");
+      } catch (err) {
+        showToast("解析失败：请检查 JSON 语法或 CSV 格式");
+      }
+    });
+
+    document.getElementById("btnClearLocal").addEventListener("click", () => {
+      if (!confirm("确定清空所有本地手动新增和导入的艺人/演出数据吗？（内置基准数据不受影响）")) return;
+      localArtists = [];
+      localEvents = [];
+      saveLocalState();
+      selectedArtist = "ALL";
+      rebuildAll();
+      closeModal("importExportModal");
+      showToast("已清空本地自定义数据");
+    });
+
+    document.getElementById("btnExportJson").addEventListener("click", () => {
+      const artistMap = getAllArtistsMap();
+      const exportObj = {
+        updated_at: new Date().toISOString().slice(0, 16).replace("T", " "),
+        artists: Array.from(artistMap.values()),
+        events: getMergedEvents().map(({ artist, tour, date, region, venue, time, url }) => ({
+          artist, tour, date, region, venue, time, url
+        }))
+      };
+      downloadFile(JSON.stringify(exportObj, null, 2), "concerts.json", "application/json;charset=utf-8");
+      showToast("已导出 concerts.json（可直接上传到 GitHub 仓库）");
+    });
+
+    document.getElementById("btnExportFilteredIcs").addEventListener("click", () => {
+      const filtered = getFilteredData();
+      if (!filtered.length) {
+        showToast("当前筛选结果为空，无法导出");
+        return;
+      }
+      downloadFile(buildIcs(filtered), `japan-live-${filtered.length}shows.ics`, "text/calendar;charset=utf-8");
+      showToast(`已导出 ${filtered.length} 场演出到 .ics 日历文件`);
+    });
+
+    // 常规导航与按钮绑定
+    document.getElementById("btnRefresh").addEventListener("click", () => syncRemoteJson(true));
+    document.getElementById("prevMonth").addEventListener("click", () => {
+      currentMonth--;
+      if (currentMonth < 0) { currentMonth = 11; currentYear--; }
+      render();
+    });
+    document.getElementById("nextMonth").addEventListener("click", () => {
+      currentMonth++;
+      if (currentMonth > 11) { currentMonth = 0; currentYear++; }
+      render();
+    });
+    document.getElementById("monthJump").addEventListener("change", e => {
+      const [y, m] = e.target.value.split("-").map(Number);
+      currentYear = y;
+      currentMonth = m;
+      render();
+    });
+    document.getElementById("btnCalendarView").addEventListener("click", e => {
+      currentView = "calendar";
+      e.target.classList.add("active");
+      document.getElementById("btnListView").classList.remove("active");
+      render();
+    });
+    document.getElementById("btnListView").addEventListener("click", e => {
+      currentView = "list";
+      e.target.classList.add("active");
+      document.getElementById("btnCalendarView").classList.remove("active");
+      render();
+    });
+    document.getElementById("regionFilter").addEventListener("change", render);
+    document.getElementById("searchInput").addEventListener("input", render);
+    document.getElementById("resetBtn").addEventListener("click", () => {
+      document.getElementById("regionFilter").value = "ALL";
+      document.getElementById("searchInput").value = "";
+      selectArtist("ALL");
+    });
+
+    // 启动初始化：先用本地+内置渲染，再静默尝试拉取同目录 concerts.json
+    rebuildAll();
+    syncRemoteJson(false);
+  </script>
+</body>
+</html>
