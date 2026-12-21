@@ -1,15 +1,18 @@
-name: Daily Concert Update
+name: Daily Auto Search Concerts
 
 on:
   schedule:
-    - cron: "0 23 * * *" # UTC 23:00 = 东京时间次日 08:00
-  workflow_dispatch:     # 支持随时手动点按钮立刻更新
+    - cron: "0 23 * * *"      # 每天 UTC 23:00 = 东京时间次日 08:00 自动搜索
+  push:
+    paths:
+      - "artists.json"        # 你在 GitHub 上一改艺人名单，立刻自动开搜
+  workflow_dispatch:          # 也支持随时手动点按钮立刻运行
 
 permissions:
   contents: write
 
 jobs:
-  update:
+  search:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -17,12 +20,12 @@ jobs:
         with:
           python-version: "3.11"
       - run: pip install requests beautifulsoup4
-      - name: Run zero-API updater
-        run: python scripts/update_concerts.py
-      - name: Commit updated data
+      - name: Search live schedules & news
+        run: python scripts/auto_search.py
+      - name: Commit updated concerts.json
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add -A concerts.json scripts/
-          git diff --cached --quiet || git commit -m "chore: daily update concerts.json"
+          git add concerts.json
+          git diff --cached --quiet || git commit -m "chore: auto search live schedules & news"
           git push
