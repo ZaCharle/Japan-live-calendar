@@ -21,7 +21,9 @@ jobs:
         with:
           python-version: "3.11"
       - name: Install dependencies
-        run: pip install requests beautifulsoup4 googlenewsdecoder
+        run: |
+          pip install requests beautifulsoup4 googlenewsdecoder playwright
+          playwright install chromium
       - name: Run concert updater
         run: |
           if [ -f "scripts/auto_search.py" ]; then
