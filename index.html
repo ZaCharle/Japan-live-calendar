@@ -3,526 +3,994 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Japan Live Calendar 2026–2027</title>
+  <title>音历 · 日本演出日历</title>
   <style>
     :root {
       color-scheme: light;
-      --bg: #f6f6f4;
+      --bg: #f8f8f6;
       --surface: #ffffff;
-      --surface-subtle: #f4f4f1;
-      --surface-hover: #efefec;
-      --text: #18181b;
-      --text-secondary: #52525b;
-      --muted: #71717a;
-      --border: #e4e4e0;
-      --border-strong: #d4d4ce;
-      --accent: #18181b;
-      --accent-text: #ffffff;
-      --link: #2563eb;
-      --today-bg: #fefce8;
-      --today-border: #eab308;
-      --alert-bg: #fffbeb;
-      --alert-border: #fde68a;
-      --alert-text: #92400e;
-      --danger: #dc2626;
-      --danger-bg: #fef2f2;
-      --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.04);
-      --shadow-md: 0 8px 28px rgba(15, 23, 42, 0.06);
-      --shadow-modal: 0 24px 64px rgba(0, 0, 0, 0.18);
+      --surface-soft: #f3f3f0;
+      --surface-hover: #f5f5f2;
+      --text: #1c1c1e;
+      --text-sub: #6b6b70;
+      --muted: #98989f;
+      --border: #ecece8;
+      --border-strong: #ddddda;
+      --coral: #e85a4f;
+      --coral-soft: #fdf0ef;
+      --coral-border: #f7d2cf;
+      --green: #22a06b;
+      --green-soft: #eef8f2;
+      --shadow-card: 0 1px 2px rgba(20, 20, 20, 0.03);
+      --shadow-modal: 0 24px 60px rgba(0, 0, 0, 0.14);
+      --sidebar-w: 256px;
     }
 
     [data-theme="dark"] {
       color-scheme: dark;
-      --bg: #101113;
-      --surface: #17181c;
-      --surface-subtle: #1e2026;
-      --surface-hover: #262932;
-      --text: #f4f4f5;
-      --text-secondary: #a1a1aa;
-      --muted: #8b8b96;
-      --border: #272930;
-      --border-strong: #373a44;
-      --accent: #f4f4f5;
-      --accent-text: #111214;
-      --link: #60a5fa;
-      --today-bg: rgba(234, 179, 8, 0.11);
-      --today-border: #ca8a04;
-      --alert-bg: rgba(245, 158, 11, 0.08);
-      --alert-border: rgba(245, 158, 11, 0.25);
-      --alert-text: #fcd34d;
-      --danger: #f87171;
-      --danger-bg: rgba(239, 68, 68, 0.12);
-      --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.28);
-      --shadow-md: 0 10px 30px rgba(0, 0, 0, 0.35);
+      --bg: #111214;
+      --surface: #18191c;
+      --surface-soft: #202227;
+      --surface-hover: #25272d;
+      --text: #f0f0f2;
+      --text-sub: #a0a0aa;
+      --muted: #6e6e78;
+      --border: #26282e;
+      --border-strong: #353841;
+      --coral: #f06d63;
+      --coral-soft: rgba(240, 109, 99, 0.12);
+      --coral-border: rgba(240, 109, 99, 0.3);
+      --green: #34c789;
+      --green-soft: rgba(52, 199, 137, 0.12);
+      --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.25);
       --shadow-modal: 0 28px 70px rgba(0, 0, 0, 0.6);
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { height: 100%; }
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Inter", "Hiragino Sans", "Hiragino Kaku Gothic ProN", "PingFang SC", "Noto Sans SC", sans-serif;
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans SC", sans-serif;
       background: var(--bg);
       color: var(--text);
-      line-height: 1.55;
-      padding: 28px 18px 80px;
-      transition: background 0.2s ease, color 0.2s ease;
+      line-height: 1.5;
       -webkit-font-smoothing: antialiased;
+      transition: background 0.18s ease, color 0.18s ease;
     }
 
-    .container { max-width: 1240px; margin: 0 auto; }
+    button, input, select, textarea { font-family: inherit; color: inherit; }
+    a { color: inherit; text-decoration: none; }
 
-    /* Header */
-    header {
+    /* App Shell */
+    .app {
       display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 16px;
-      margin-bottom: 22px;
+      min-height: 100vh;
     }
-    .brand-eyebrow {
-      font-size: 0.72rem;
-      font-weight: 700;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
+
+    /* Left Sidebar */
+    .sidebar {
+      width: var(--sidebar-w);
+      flex-shrink: 0;
+      background: var(--surface);
+      border-right: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      overflow-y: auto;
+      z-index: 40;
+      transition: transform 0.22s ease, background 0.18s ease;
+    }
+    .sidebar::-webkit-scrollbar { width: 4px; }
+    .sidebar::-webkit-scrollbar-thumb { background: var(--border-strong); border-radius: 99px; }
+
+    .brand {
+      padding: 20px 18px 14px;
+      display: flex;
+      align-items: center;
+      gap: 11px;
+    }
+    .brand-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: var(--coral);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .brand-text h1 {
+      font-size: 1.05rem;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      line-height: 1.15;
+    }
+    .brand-text span {
+      font-size: 0.65rem;
+      letter-spacing: 0.14em;
       color: var(--muted);
-      margin-bottom: 4px;
+      font-weight: 600;
+      display: block;
+      margin-top: 2px;
     }
-    .title-row {
+    .brand-kicker {
+      padding: 0 18px 12px;
+      font-size: 0.64rem;
+      letter-spacing: 0.1em;
+      color: var(--muted);
+    }
+
+    /* Sidebar Navigation */
+    .side-nav {
+      padding: 0 12px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-item {
+      border: none;
+      background: transparent;
+      width: 100%;
+      padding: 9px 11px;
+      border-radius: 9px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: var(--text-sub);
+      cursor: pointer;
+      transition: background 0.14s, color 0.14s;
+    }
+    .nav-item:hover { background: var(--surface-hover); color: var(--text); }
+    .nav-item.active {
+      background: var(--coral-soft);
+      color: var(--coral);
+      font-weight: 600;
+    }
+    .nav-left { display: flex; align-items: center; gap: 9px; }
+    .nav-badge {
+      font-size: 0.7rem;
+      font-weight: 600;
+      padding: 1px 7px;
+      border-radius: 99px;
+      background: var(--surface-soft);
+      color: var(--muted);
+      font-variant-numeric: tabular-nums;
+    }
+    .nav-item.active .nav-badge {
+      background: transparent;
+      color: var(--coral);
+      font-size: 0.66rem;
+      letter-spacing: 0.06em;
+    }
+
+    /* Mini Calendar */
+    .mini-cal {
+      padding: 16px 16px 14px;
+      border-bottom: 1px solid var(--border);
+    }
+    .mini-cal-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+    .mini-cal-title {
+      font-size: 0.82rem;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+    }
+    .mini-cal-nav { display: flex; gap: 4px; }
+    .mini-cal-nav button {
+      border: none;
+      background: transparent;
+      width: 24px;
+      height: 24px;
+      border-radius: 6px;
+      cursor: pointer;
+      color: var(--muted);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .mini-cal-nav button:hover { background: var(--surface-hover); color: var(--text); }
+    .mini-weekdays, .mini-days {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      text-align: center;
+    }
+    .mini-weekdays div {
+      font-size: 0.68rem;
+      color: var(--muted);
+      padding-bottom: 6px;
+    }
+    .mini-day {
+      height: 28px;
+      border: none;
+      background: transparent;
+      border-radius: 50%;
+      font-size: 0.74rem;
+      font-variant-numeric: tabular-nums;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      color: var(--text);
+      margin: 1px auto;
+      width: 28px;
+    }
+    .mini-day:hover { background: var(--surface-hover); }
+    .mini-day.other { color: var(--muted); opacity: 0.45; }
+    .mini-day.today {
+      background: var(--coral);
+      color: #fff;
+      font-weight: 700;
+    }
+    .mini-day.has-event::after {
+      content: "";
+      width: 3.5px;
+      height: 3.5px;
+      border-radius: 50%;
+      background: var(--coral);
+      position: absolute;
+      bottom: 2px;
+    }
+    .mini-day.today.has-event::after { background: #fff; }
+
+    /* Artist Checklist in Sidebar */
+    .side-artists {
+      padding: 15px 14px 12px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      min-height: 180px;
+    }
+    .side-sec-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0 4px 10px;
+      font-size: 0.78rem;
+    }
+    .side-sec-title {
+      font-weight: 600;
+      color: var(--text-sub);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .side-sec-count {
+      font-size: 0.7rem;
+      color: var(--muted);
+      background: var(--surface-soft);
+      padding: 0 6px;
+      border-radius: 99px;
+    }
+    .side-sec-actions { display: flex; gap: 8px; align-items: center; }
+    .text-btn {
+      border: none;
+      background: transparent;
+      font-size: 0.74rem;
+      color: var(--muted);
+      cursor: pointer;
+      padding: 2px 3px;
+    }
+    .text-btn:hover { color: var(--text); }
+
+    .artist-list {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      overflow-y: auto;
+      padding-right: 2px;
+    }
+    .artist-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 6px 6px;
+      border-radius: 7px;
+      cursor: pointer;
+      transition: background 0.12s;
+      user-select: none;
+    }
+    .artist-row:hover { background: var(--surface-hover); }
+    .artist-row-left {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      min-width: 0;
+    }
+    .artist-check {
+      width: 15px;
+      height: 15px;
+      border-radius: 4px;
+      border: 1.5px solid var(--border-strong);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: all 0.14s;
+      color: #fff;
+    }
+    .artist-row.checked .artist-check { border-color: transparent; }
+    .artist-name {
+      font-size: 0.82rem;
+      color: var(--text);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .artist-row:not(.checked) .artist-name { color: var(--muted); }
+    .artist-row-right {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.73rem;
+      color: var(--muted);
+      font-variant-numeric: tabular-nums;
+      flex-shrink: 0;
+    }
+
+    .side-footer {
+      padding: 14px 16px;
+      border-top: 1px solid var(--border);
       display: flex;
       align-items: center;
       gap: 10px;
-      flex-wrap: wrap;
     }
-    .title-group h1 {
+    .side-footer-icon {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: var(--surface-soft);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--muted);
+      flex-shrink: 0;
+    }
+    .side-footer p { font-size: 0.74rem; color: var(--text-sub); line-height: 1.35; }
+    .side-footer small { font-size: 0.66rem; color: var(--muted); display: block; }
+
+    /* Main Workspace */
+    .main {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Top Thin Header */
+    .topbar {
+      height: 54px;
+      padding: 0 32px;
+      border-bottom: 1px solid var(--border);
+      background: var(--surface);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+    .topbar-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+    .topbar-left strong { color: var(--text); font-weight: 600; }
+    .mobile-menu-btn {
+      display: none;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+    .topbar-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .sync-pill {
+      font-size: 0.75rem;
+      color: var(--text-sub);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 99px;
+      cursor: pointer;
+      border: 1px solid transparent;
+      background: transparent;
+      transition: background 0.14s, border-color 0.14s;
+    }
+    .sync-pill:hover { background: var(--surface-soft); border-color: var(--border); }
+    .dot-live {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--green);
+    }
+    .icon-circle {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-sub);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all 0.14s;
+    }
+    .icon-circle:hover { background: var(--surface-hover); color: var(--text); border-color: var(--border-strong); }
+
+    /* Content Container */
+    .content {
+      max-width: 1120px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 28px 32px 64px;
+    }
+
+    /* Hero */
+    .hero {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 16px;
+      margin-bottom: 22px;
+    }
+    .hero-kicker {
+      font-size: 0.68rem;
+      letter-spacing: 0.14em;
+      color: var(--muted);
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+    .hero h2 {
       font-size: 1.75rem;
       font-weight: 800;
-      letter-spacing: -0.03em;
+      letter-spacing: -0.025em;
+      line-height: 1.25;
     }
-    .count-pill {
-      font-size: 0.76rem;
-      font-weight: 600;
-      padding: 3px 10px;
-      border-radius: 99px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      color: var(--text-secondary);
-    }
-    .sync-line {
-      font-size: 0.82rem;
+    .hero p {
+      font-size: 0.85rem;
       color: var(--muted);
       margin-top: 6px;
-      display: flex;
-      align-items: center;
-      gap: 7px;
-      flex-wrap: wrap;
     }
-    .status-dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: #10b981;
-      display: inline-block;
-    }
+    .hero-actions { display: flex; gap: 8px; flex-wrap: wrap; }
 
-    .header-actions {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-
-    /* Segmented View Switch & Buttons */
-    .segmented {
-      display: inline-flex;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 3px;
-      box-shadow: var(--shadow-sm);
-    }
-    .segmented button {
-      border: none;
-      background: transparent;
-      padding: 6px 12px;
-      border-radius: 7px;
-      font-size: 0.83rem;
-      box-shadow: none;
-    }
-    .segmented button.active {
-      background: var(--accent);
-      color: var(--accent-text);
-    }
-
-    button {
-      cursor: pointer;
+    .btn {
       border: 1px solid var(--border);
       background: var(--surface);
       color: var(--text);
-      padding: 7px 13px;
+      padding: 8px 14px;
       border-radius: 9px;
-      font-size: 0.84rem;
+      font-size: 0.82rem;
       font-weight: 600;
-      font-family: inherit;
-      transition: all 0.15s ease;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.14s;
+      box-shadow: var(--shadow-card);
+    }
+    .btn:hover { background: var(--surface-hover); border-color: var(--border-strong); }
+    .btn-coral {
+      background: var(--coral-soft);
+      color: var(--coral);
+      border-color: var(--coral-border);
+    }
+    .btn-coral:hover { filter: brightness(0.97); }
+    .btn-solid {
+      background: var(--text);
+      color: var(--surface);
+      border-color: var(--text);
+    }
+    .btn-solid:hover { opacity: 0.88; }
+    .btn-danger {
+      color: var(--coral);
+      background: var(--coral-soft);
+      border-color: transparent;
+    }
+
+    /* Filter Bar */
+    .filter-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .search-box {
+      flex: 1;
+      min-width: 240px;
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+    .search-box svg {
+      position: absolute;
+      left: 13px;
+      color: var(--muted);
+      pointer-events: none;
+    }
+    .search-box input {
+      width: 100%;
+      height: 40px;
+      padding: 0 36px 0 38px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-size: 0.84rem;
+      outline: none;
+      box-shadow: var(--shadow-card);
+      transition: border-color 0.15s;
+    }
+    .search-box input:focus { border-color: var(--border-strong); }
+    .kbd-hint {
+      position: absolute;
+      right: 11px;
+      font-size: 0.7rem;
+      color: var(--muted);
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      padding: 1px 6px;
+      border-radius: 5px;
+      pointer-events: none;
+    }
+    .select-pill {
+      height: 40px;
+      padding: 0 30px 0 13px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-size: 0.83rem;
+      color: var(--text);
+      outline: none;
+      cursor: pointer;
+      box-shadow: var(--shadow-card);
+      appearance: none;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%2398989f' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 10px center;
+    }
+    .select-pill:hover { border-color: var(--border-strong); }
+
+    /* Holiday / Options Strip */
+    .options-strip {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 16px;
+      margin-bottom: 16px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      font-size: 0.8rem;
+      color: var(--text-sub);
+      box-shadow: var(--shadow-card);
+    }
+    .holiday-toggles { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; }
+    .chk-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      cursor: pointer;
+      user-select: none;
+    }
+    .chk-label input {
+      accent-color: var(--coral);
+      width: 14px;
+      height: 14px;
+      cursor: pointer;
+    }
+    .chk-label.jp input { accent-color: var(--green); }
+
+    /* Main Schedule Card */
+    .schedule-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      box-shadow: var(--shadow-card);
+      overflow: hidden;
+    }
+    .card-head {
+      padding: 18px 22px 14px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+    .card-head-left { display: flex; flex-direction: column; gap: 4px; }
+    .month-bar { display: flex; align-items: center; gap: 10px; }
+    .month-bar h3 {
+      font-size: 1.25rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      font-variant-numeric: tabular-nums;
+    }
+    .month-bar h3 span { font-size: 0.85rem; font-weight: 500; color: var(--muted); margin: 0 2px; }
+    .nav-arrow {
+      border: none;
+      background: transparent;
+      width: 28px;
+      height: 28px;
+      border-radius: 7px;
+      cursor: pointer;
+      color: var(--text-sub);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .nav-arrow:hover { background: var(--surface-soft); color: var(--text); }
+    .today-btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      padding: 4px 11px;
+      border-radius: 7px;
+      font-size: 0.76rem;
+      font-weight: 500;
+      color: var(--text-sub);
+      cursor: pointer;
+    }
+    .today-btn:hover { background: var(--surface-hover); color: var(--text); }
+    .card-submeta {
+      font-size: 0.76rem;
+      color: var(--muted);
+    }
+
+    .card-head-right {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 7px;
+    }
+    .view-switch {
+      display: inline-flex;
+      background: var(--surface-soft);
+      padding: 3px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+    }
+    .view-switch button {
+      border: none;
+      background: transparent;
+      padding: 5px 12px;
+      border-radius: 6px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--text-sub);
+      cursor: pointer;
       display: inline-flex;
       align-items: center;
       gap: 5px;
     }
-    button:hover { background: var(--surface-hover); border-color: var(--border-strong); }
-    button.primary {
-      background: var(--accent);
-      color: var(--accent-text);
-      border-color: var(--accent);
-    }
-    button.primary:hover { opacity: 0.9; }
-    button.danger { color: var(--danger); border-color: transparent; background: var(--danger-bg); }
-    button.danger:hover { filter: brightness(0.95); }
-    button.icon-btn {
-      padding: 7px 11px;
-    }
-
-    /* Card Surface */
-    .panel {
+    .view-switch button.active {
       background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      box-shadow: var(--shadow-sm);
-      margin-bottom: 14px;
+      color: var(--text);
+      box-shadow: 0 1px 2px rgba(0,0,0,0.06);
     }
-
-    /* 🔔 News Alerts Panel */
-    .alerts-panel {
-      border-color: var(--alert-border);
-      overflow: hidden;
-    }
-    .alerts-header {
-      padding: 13px 16px;
-      background: var(--alert-bg);
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-      cursor: pointer;
-      user-select: none;
-    }
-    .alerts-title-wrap {
-      display: flex;
-      align-items: center;
-      gap: 9px;
-      flex-wrap: wrap;
-    }
-    .alerts-title {
-      font-size: 0.92rem;
-      font-weight: 700;
-      color: var(--alert-text);
-    }
-    .alerts-badge {
+    .verified-note {
       font-size: 0.72rem;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    /* Clean List View */
+    .list-container { padding: 8px 22px 12px; }
+    .month-group { margin-top: 14px; }
+    .month-group:first-child { margin-top: 6px; }
+    .month-group-head {
+      font-size: 0.82rem;
       font-weight: 700;
-      padding: 2px 8px;
-      border-radius: 99px;
-      background: var(--surface);
-      color: var(--alert-text);
-      border: 1px solid var(--alert-border);
+      color: var(--text);
+      padding: 8px 0 6px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      border-bottom: 1px solid var(--border);
     }
-    .alerts-body {
-      padding: 12px 16px 14px;
+    .month-group-head span { font-weight: 500; color: var(--muted); font-size: 0.75rem; }
+
+    .event-row {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
-      gap: 10px;
-      max-height: 310px;
-      overflow-y: auto;
+      grid-template-columns: 52px minmax(0, 1.45fr) minmax(0, 1fr) auto;
+      align-items: center;
+      gap: 16px;
+      padding: 13px 6px;
+      border-bottom: 1px solid var(--border);
+      cursor: pointer;
+      transition: background 0.12s;
+      border-radius: 8px;
     }
-    .alerts-body.collapsed { display: none; }
-    .alert-item {
-      border: 1px solid var(--border);
-      background: var(--surface-subtle);
+    .event-row:last-child { border-bottom: none; }
+    .event-row:hover { background: var(--surface-hover); }
+
+    .date-box {
+      width: 46px;
+      height: 46px;
       border-radius: 10px;
-      padding: 11px 13px;
       display: flex;
       flex-direction: column;
-      justify-content: space-between;
-      gap: 8px;
-      transition: border-color 0.15s;
-    }
-    .alert-item:hover { border-color: var(--border-strong); }
-    .alert-top {
-      display: flex;
-      justify-content: space-between;
       align-items: center;
-      gap: 8px;
-      font-size: 0.74rem;
-      color: var(--muted);
+      justify-content: center;
+      flex-shrink: 0;
+      line-height: 1.1;
     }
-    .alert-artist-pill {
-      font-weight: 700;
-      padding: 1px 8px;
-      border-radius: 99px;
-      font-size: 0.73rem;
-    }
-    .alert-headline {
-      font-size: 0.85rem;
-      font-weight: 600;
-      color: var(--text);
-      line-height: 1.4;
-      display: -webkit-box;
-      -webkit-line-clamp: 2;
-      -webkit-box-orient: vertical;
-      overflow: hidden;
-    }
-    .alert-footer {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-      margin-top: 2px;
-    }
-    .alert-source {
-      font-size: 0.73rem;
-      color: var(--muted);
-    }
-    .alert-actions { display: flex; gap: 6px; }
-    .mini-btn {
-      padding: 3px 9px;
-      font-size: 0.74rem;
-      border-radius: 6px;
-      text-decoration: none;
-      border: 1px solid var(--border);
-      background: var(--surface);
-      color: var(--text);
-      font-weight: 600;
-      cursor: pointer;
-    }
-    .mini-btn:hover { background: var(--surface-hover); }
+    .date-box .dm { font-size: 0.62rem; font-weight: 600; opacity: 0.82; }
+    .date-box .dd { font-size: 1.05rem; font-weight: 800; font-variant-numeric: tabular-nums; margin-top: 1px; }
 
-    /* Artist Filter Bar */
-    .artist-bar { padding: 13px 16px; }
-    .bar-meta {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
+    .row-main { min-width: 0; }
+    .row-artist {
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--text);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .row-tour {
       font-size: 0.78rem;
       color: var(--muted);
-      margin-bottom: 10px;
-      flex-wrap: wrap;
-      gap: 8px;
+      margin-top: 2px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
-    .artist-chips { display: flex; flex-wrap: wrap; gap: 7px; }
-    .chip {
+    .row-tags { display: flex; gap: 5px; flex-wrap: wrap; margin-top: 5px; }
+    .hol-tag {
+      font-size: 0.68rem;
+      padding: 1px 6px;
+      border-radius: 4px;
+      background: var(--surface-soft);
+      color: var(--text-sub);
+    }
+    .hol-tag.jp { background: var(--green-soft); color: var(--green); }
+
+    .row-venue { min-width: 0; }
+    .row-city { font-size: 0.84rem; font-weight: 600; color: var(--text); }
+    .row-hall {
+      font-size: 0.76rem;
+      color: var(--muted);
+      margin-top: 2px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .row-right {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      justify-content: flex-end;
+    }
+    .row-time {
+      font-size: 0.78rem;
+      color: var(--text-sub);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+    .star-btn {
+      border: none;
+      background: transparent;
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
       cursor: pointer;
-      border: 1px solid var(--border);
-      background: var(--surface-subtle);
-      color: var(--text);
-      padding: 5px 11px;
-      border-radius: 99px;
-      font-size: 0.8rem;
-      font-weight: 600;
+      color: var(--muted);
       display: inline-flex;
       align-items: center;
-      gap: 6px;
-      transition: all 0.15s ease;
+      justify-content: center;
+      transition: all 0.14s;
     }
-    .chip:hover { border-color: var(--border-strong); background: var(--surface-hover); }
-    .chip.active {
-      background: var(--accent);
-      color: var(--accent-text);
-      border-color: var(--accent);
-    }
-    .chip-dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
-    .chip-count { font-size: 0.72rem; opacity: 0.7; }
+    .star-btn:hover { background: var(--surface-soft); color: var(--coral); }
+    .star-btn.starred { color: #f59e0b; }
 
-    /* Controls Bar */
-    .controls {
-      padding: 12px 16px;
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-    }
-    .nav-group { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
-    .nav-group h2 {
-      font-size: 1.08rem;
-      min-width: 112px;
-      text-align: center;
-      font-weight: 800;
-      letter-spacing: -0.01em;
-    }
-    .filter-group { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
-
-    input[type="text"], input[type="url"], input[type="date"], select, textarea {
-      padding: 7px 11px;
-      border: 1px solid var(--border);
-      border-radius: 9px;
-      font-size: 0.84rem;
-      background: var(--surface);
-      color: var(--text);
-      outline: none;
-      font-family: inherit;
-      transition: border-color 0.15s;
-    }
-    input:focus, select:focus, textarea:focus { border-color: var(--border-strong); }
-
-    /* Calendar Grid */
-    .calendar-wrapper { overflow: hidden; }
-    .weekdays {
+    /* Month Grid View */
+    .cal-grid-wrap { display: none; }
+    .cal-weekdays {
       display: grid;
       grid-template-columns: repeat(7, 1fr);
-      background: var(--surface-subtle);
       border-bottom: 1px solid var(--border);
+      background: var(--surface-soft);
       text-align: center;
-      font-weight: 700;
-      font-size: 0.78rem;
-      padding: 10px 0;
+      font-size: 0.74rem;
+      font-weight: 600;
       color: var(--muted);
+      padding: 9px 0;
     }
-    .weekdays div:first-child { color: #e11d48; }
-    .weekdays div:last-child { color: #3b82f6; }
-
-    .days-grid { display: grid; grid-template-columns: repeat(7, 1fr); }
-    .day-cell {
-      min-height: 118px;
+    .cal-days { display: grid; grid-template-columns: repeat(7, 1fr); }
+    .cal-cell {
+      min-height: 112px;
       border-right: 1px solid var(--border);
       border-bottom: 1px solid var(--border);
       padding: 7px;
       display: flex;
       flex-direction: column;
       gap: 4px;
-      background: var(--surface);
       overflow: hidden;
     }
-    .day-cell:nth-child(7n) { border-right: none; }
-    .day-cell.other-month { background: var(--surface-subtle); opacity: 0.45; }
-    .day-cell.today {
-      background: var(--today-bg);
-      box-shadow: inset 0 2px 0 var(--today-border);
-    }
-
-    .day-number {
-      font-size: 0.8rem;
-      font-weight: 700;
-      color: var(--text-secondary);
-      margin-bottom: 2px;
+    .cal-cell:nth-child(7n) { border-right: none; }
+    .cal-cell.other { opacity: 0.36; background: var(--surface-soft); }
+    .cal-cell-top {
       display: flex;
       justify-content: space-between;
       align-items: center;
+      gap: 4px;
+      margin-bottom: 2px;
     }
-    .today-badge {
-      font-size: 0.65rem;
-      background: var(--today-border);
+    .cal-num {
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: var(--text-sub);
+      width: 22px;
+      height: 22px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+    }
+    .cal-cell.today .cal-num {
+      background: var(--coral);
       color: #fff;
-      padding: 1px 6px;
-      border-radius: 99px;
       font-weight: 700;
     }
-
-    .event-pill {
-      font-size: 0.73rem;
-      padding: 3px 6px;
-      border-radius: 6px;
-      cursor: pointer;
+    .cal-hol {
+      font-size: 0.64rem;
+      color: var(--muted);
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
-      font-weight: 600;
-      border-left: 3px solid transparent;
-      transition: opacity 0.15s, transform 0.1s;
     }
-    .event-pill:hover { opacity: 0.85; transform: translateY(-1px); }
+    .cal-pill {
+      font-size: 0.72rem;
+      padding: 3px 6px;
+      border-radius: 5px;
+      font-weight: 600;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      cursor: pointer;
+      transition: opacity 0.14s;
+    }
+    .cal-pill:hover { opacity: 0.82; }
 
-    /* Timeline List View */
-    .list-view { display: none; flex-direction: column; gap: 22px; }
-    .month-group-title {
-      font-size: 0.96rem;
-      font-weight: 800;
-      margin-bottom: 10px;
+    .card-foot {
+      padding: 12px 22px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.74rem;
+      color: var(--muted);
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    /* Alerts Panel (Sidebar Tab View) */
+    .alerts-view { display: none; }
+    .alerts-list { padding: 10px 22px 18px; }
+    .alert-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      padding: 14px 6px;
+      border-bottom: 1px solid var(--border);
+    }
+    .alert-row:last-child { border-bottom: none; }
+    .alert-main { min-width: 0; flex: 1; }
+    .alert-meta {
       display: flex;
       align-items: center;
       gap: 8px;
-      color: var(--text);
+      font-size: 0.74rem;
+      color: var(--muted);
+      margin-bottom: 4px;
     }
-    .month-group-count { font-size: 0.78rem; font-weight: 600; color: var(--muted); }
-    .month-cards { display: flex; flex-direction: column; gap: 9px; }
-    .list-card {
+    .alert-artist-badge {
+      padding: 1px 8px;
+      border-radius: 99px;
+      font-weight: 600;
+      font-size: 0.72rem;
+    }
+    .alert-title { font-size: 0.88rem; font-weight: 600; color: var(--text); line-height: 1.45; }
+    .alert-btns { display: flex; gap: 6px; flex-shrink: 0; }
+
+    /* Bottom Upcoming Section */
+    .upcoming-sec { margin-top: 28px; }
+    .upcoming-head {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .upcoming-head h3 { font-size: 0.96rem; font-weight: 700; }
+    .upcoming-head span { font-size: 0.78rem; color: var(--muted); }
+    .upcoming-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+    }
+    .up-card {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-left: 3px solid var(--accent);
       border-radius: 12px;
-      padding: 14px 18px;
+      padding: 14px;
       display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
       align-items: center;
-      gap: 14px;
+      gap: 12px;
       cursor: pointer;
-      transition: transform 0.12s, border-color 0.15s;
+      transition: border-color 0.14s, transform 0.14s;
+      box-shadow: var(--shadow-card);
+      min-width: 0;
     }
-    .list-card:hover { transform: translateY(-1px); border-color: var(--border-strong); }
-    .list-date { min-width: 122px; font-weight: 800; font-size: 0.95rem; font-variant-numeric: tabular-nums; }
-    .list-weekday { font-size: 0.76rem; font-weight: 600; color: var(--muted); margin-left: 4px; }
-    .list-info { flex: 1; min-width: 240px; }
-    .list-artist { font-size: 1rem; font-weight: 700; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-    .region-tag {
-      font-size: 0.72rem;
-      font-weight: 600;
-      padding: 2px 8px;
-      border-radius: 6px;
-      background: var(--surface-subtle);
-      color: var(--text-secondary);
+    .up-card:hover { border-color: var(--border-strong); transform: translateY(-1px); }
+    .up-info { min-width: 0; flex: 1; }
+    .up-artist { font-size: 0.86rem; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .up-venue { font-size: 0.74rem; color: var(--muted); margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .quote-card {
+      background: var(--surface-soft);
       border: 1px solid var(--border);
-    }
-    .list-tour { font-size: 0.84rem; color: var(--muted); margin-top: 2px; }
-    .list-meta { font-size: 0.82rem; color: var(--text-secondary); margin-top: 4px; }
-
-    .btn-link {
-      display: inline-flex;
-      align-items: center;
-      text-decoration: none;
-      background: var(--accent);
-      color: var(--accent-text);
-      padding: 7px 14px;
-      border-radius: 8px;
-      font-size: 0.82rem;
-      font-weight: 600;
-      white-space: nowrap;
-    }
-    .btn-link:hover { opacity: 0.88; }
-
-    /* TBA Artists Section */
-    .tba-section { padding: 18px 20px; margin-top: 22px; }
-    .tba-section h3 { font-size: 0.96rem; font-weight: 700; margin-bottom: 4px; }
-    .tba-desc { font-size: 0.82rem; color: var(--muted); margin-bottom: 14px; }
-    .tba-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 10px; }
-    .tba-card {
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 12px 14px;
-      background: var(--surface-subtle);
+      border-radius: 12px;
+      padding: 16px;
       display: flex;
       flex-direction: column;
-      gap: 6px;
+      justify-content: center;
+      cursor: default;
     }
-    .tba-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
-    .tba-note { font-size: 0.78rem; color: var(--muted); line-height: 1.45; }
+    .quote-card p { font-size: 0.82rem; font-weight: 600; color: var(--text-sub); line-height: 1.45; }
+    .quote-card small { font-size: 0.64rem; letter-spacing: 0.1em; color: var(--muted); margin-top: 8px; }
+
+    /* Empty State */
+    .empty {
+      text-align: center;
+      padding: 56px 20px;
+      color: var(--muted);
+      font-size: 0.86rem;
+    }
 
     /* Modals */
     .modal-overlay {
       position: fixed;
       inset: 0;
-      background: rgba(0, 0, 0, 0.52);
-      backdrop-filter: blur(4px);
+      background: rgba(0, 0, 0, 0.42);
+      backdrop-filter: blur(3px);
       display: none;
-      justify-content: center;
       align-items: center;
+      justify-content: center;
       padding: 16px;
-      z-index: 1000;
+      z-index: 100;
     }
     .modal-overlay.open { display: flex; }
     .modal {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 16px;
-      max-width: 520px;
+      max-width: 480px;
       width: 100%;
       max-height: 90vh;
       overflow-y: auto;
@@ -534,311 +1002,469 @@
       position: absolute;
       top: 16px;
       right: 16px;
-      border: none;
-      background: var(--surface-subtle);
-      width: 32px;
-      height: 32px;
+      width: 30px;
+      height: 30px;
       border-radius: 50%;
-      font-size: 1.1rem;
+      border: none;
+      background: var(--surface-soft);
+      color: var(--text-sub);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
       justify-content: center;
-      padding: 0;
+      font-size: 1.05rem;
     }
-    .modal h3 { font-size: 1.2rem; font-weight: 800; margin-bottom: 4px; padding-right: 36px; }
-    .modal-sub { color: var(--muted); font-size: 0.84rem; margin-bottom: 16px; }
-    .modal-tag {
-      display: inline-block;
-      font-size: 0.76rem;
-      font-weight: 700;
-      padding: 3px 10px;
-      border-radius: 99px;
-      margin-bottom: 10px;
-    }
-    .modal-details {
-      background: var(--surface-subtle);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 14px;
-      font-size: 0.88rem;
+    .modal-close:hover { color: var(--text); }
+    .modal h3 { font-size: 1.15rem; font-weight: 700; margin-bottom: 4px; padding-right: 32px; }
+    .modal-sub { font-size: 0.82rem; color: var(--muted); margin-bottom: 16px; }
+    .detail-box {
+      background: var(--surface-soft);
+      border-radius: 11px;
+      padding: 14px 16px;
       display: flex;
       flex-direction: column;
-      gap: 8px;
+      gap: 9px;
+      font-size: 0.85rem;
       margin-bottom: 18px;
     }
-    .modal-details div { display: flex; gap: 10px; }
-    .modal-details div strong { min-width: 74px; color: var(--muted); flex-shrink: 0; font-weight: 600; }
+    .detail-row { display: flex; gap: 12px; }
+    .detail-row span:first-child { color: var(--muted); width: 64px; flex-shrink: 0; }
     .modal-actions { display: flex; justify-content: flex-end; gap: 8px; flex-wrap: wrap; margin-top: 16px; }
 
-    /* Form */
     .form-grid { display: flex; flex-direction: column; gap: 12px; }
-    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .form-2col { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
     .field { display: flex; flex-direction: column; gap: 5px; }
-    .field label { font-size: 0.8rem; font-weight: 700; color: var(--text-secondary); }
-    .field input, .field select, .field textarea { width: 100%; }
-    .hint-box {
-      background: var(--surface-subtle);
-      border: 1px dashed var(--border-strong);
-      border-radius: 10px;
-      padding: 10px 12px;
-      font-size: 0.78rem;
-      color: var(--muted);
-      line-height: 1.5;
+    .field label { font-size: 0.78rem; font-weight: 600; color: var(--text-sub); }
+    .field input, .field select, .field textarea {
+      width: 100%;
+      padding: 8px 11px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: var(--surface);
+      font-size: 0.84rem;
+      outline: none;
     }
-    .hint-box code {
-      background: var(--surface-hover);
-      padding: 1px 5px;
-      border-radius: 4px;
-      color: var(--text);
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-    }
+    .field input:focus, .field select:focus, .field textarea:focus { border-color: var(--border-strong); }
 
     .toast {
       position: fixed;
       bottom: 24px;
       right: 24px;
-      background: var(--accent);
-      color: var(--accent-text);
-      padding: 10px 16px;
-      border-radius: 10px;
-      font-size: 0.84rem;
-      font-weight: 600;
-      box-shadow: var(--shadow-md);
+      background: var(--text);
+      color: var(--surface);
+      padding: 9px 15px;
+      border-radius: 9px;
+      font-size: 0.82rem;
+      font-weight: 500;
       opacity: 0;
-      transform: translateY(10px);
+      transform: translateY(8px);
       pointer-events: none;
-      transition: all 0.22s ease;
-      z-index: 2000;
+      transition: all 0.2s ease;
+      z-index: 200;
     }
     .toast.show { opacity: 1; transform: translateY(0); }
 
-    .empty-state {
-      text-align: center;
-      padding: 48px 16px;
-      color: var(--muted);
-      background: var(--surface);
-      border-radius: 14px;
-      border: 1px solid var(--border);
+    .sidebar-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.35);
+      z-index: 35;
     }
+    .sidebar-backdrop.open { display: block; }
 
-    @media (max-width: 768px) {
-      body { padding: 16px 12px 60px; }
-      .day-cell { min-height: 82px; padding: 4px; }
-      .event-pill { font-size: 0.67rem; padding: 2px 4px; }
-      .form-row { grid-template-columns: 1fr; }
-      .alerts-body { grid-template-columns: 1fr; }
+    @media (max-width: 1024px) {
+      .upcoming-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 860px) {
+      .sidebar {
+        position: fixed;
+        left: 0;
+        top: 0;
+        transform: translateX(-100%);
+      }
+      .sidebar.open { transform: translateX(0); }
+      .mobile-menu-btn { display: inline-flex; }
+      .topbar { padding: 0 16px; }
+      .content { padding: 20px 16px 56px; }
+      .event-row { grid-template-columns: 46px 1fr auto; gap: 12px; }
+      .row-venue { grid-column: 2 / 3; margin-top: -6px; }
+      .upcoming-grid { grid-template-columns: 1fr; }
+      .form-2col { grid-template-columns: 1fr; }
     }
   </style>
 </head>
 <body>
-  <div class="container">
-    <header>
-      <div class="title-group">
-        <div class="brand-eyebrow">Japan Live Schedule · Auto-Search</div>
-        <div class="title-row">
-          <h1>日本艺人演出日历</h1>
-          <span class="count-pill" id="totalCountBadge">加载中...</span>
-        </div>
-        <div class="sync-line">
-          <span class="status-dot" id="statusDot"></span>
-          <span id="lastUpdatedLabel">内置基准排期（2026-12-19）</span>
-        </div>
-      </div>
+  <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
 
-      <div class="header-actions">
-        <button id="btnThemeToggle" class="icon-btn" title="切换白天/黑夜模式">🌙 黑夜</button>
-        <button id="btnRefresh" title="重新拉取云端 concerts.json">🔄 刷新</button>
-        <button id="btnAddArtist">＋ 追踪新艺人</button>
-        <button id="btnAddEvent" class="primary">＋ 新增演出</button>
-        <button id="btnImportExport">📥 导入 / 导出</button>
-        <div class="segmented">
-          <button id="btnCalendarView" class="active">月历</button>
-          <button id="btnListView">时间轴</button>
+  <div class="app">
+    <!-- 左侧边栏 -->
+    <aside class="sidebar" id="sidebar">
+      <div class="brand">
+        <div class="brand-icon">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="3"/><path d="M16 2v4M8 2v4M3 10h18"/><path d="M12 14v4M10 16h4"/></svg>
+        </div>
+        <div class="brand-text">
+          <h1>音历</h1>
+          <span>J-POP LIVE</span>
         </div>
       </div>
-    </header>
+      <div class="brand-kicker">YOUR NEXT LIVE, HERE.</div>
 
-    <!-- 🔔 刚搜到的新巡演情报栏 -->
-    <section class="panel alerts-panel" id="alertsPanel">
-      <div class="alerts-header" id="alertsToggle">
-        <div class="alerts-title-wrap">
-          <span class="alerts-title">🔔 刚搜到的新巡演情报</span>
-          <span class="alerts-badge" id="alertsCountBadge">0 条</span>
+      <nav class="side-nav">
+        <button class="nav-item active" data-nav="calendar">
+          <span class="nav-left">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+            演出日历
+          </span>
+          <span class="nav-badge">LIVE</span>
+        </button>
+        <button class="nav-item" data-nav="favorites">
+          <span class="nav-left">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            我的收藏
+          </span>
+          <span class="nav-badge" id="navFavCount">0</span>
+        </button>
+        <button class="nav-item" data-nav="alerts">
+          <span class="nav-left">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+            演出情报
+          </span>
+          <span class="nav-badge" id="navAlertCount">0</span>
+        </button>
+        <button class="nav-item" data-nav="custom">
+          <span class="nav-left">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg>
+            我的 Live
+          </span>
+          <span class="nav-badge" id="navCustomCount">0</span>
+        </button>
+      </nav>
+
+      <!-- 迷你月历 -->
+      <div class="mini-cal">
+        <div class="mini-cal-head">
+          <span class="mini-cal-title" id="miniCalTitle">2026 年 12 月</span>
+          <div class="mini-cal-nav">
+            <button id="miniPrev" aria-label="上月"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m15 18-6-6 6-6"/></svg></button>
+            <button id="miniNext" aria-label="下月"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 18 6-6-6-6"/></svg></button>
+          </div>
         </div>
-        <span style="font-size:0.78rem; color:var(--alert-text); font-weight:600;" id="alertsToggleHint">收起 ▲</span>
-      </div>
-      <div class="alerts-body" id="alertsBody"></div>
-    </section>
-
-    <!-- 艺人快捷筛选栏 -->
-    <section class="panel artist-bar">
-      <div class="bar-meta">
-        <span>按追踪艺人筛选（点击切换）</span>
-        <span id="filteredHint"></span>
-      </div>
-      <div class="artist-chips" id="artistChips"></div>
-    </section>
-
-    <!-- 控制与搜索栏 -->
-    <section class="panel controls">
-      <div class="nav-group" id="monthNav">
-        <button id="prevMonth">◀</button>
-        <h2 id="currentMonthLabel">2027年 1月</h2>
-        <button id="nextMonth">▶</button>
-        <select id="monthJump" title="快速跳转月份"></select>
+        <div class="mini-weekdays">
+          <div>一</div><div>二</div><div>三</div><div>四</div><div>五</div><div>六</div><div>日</div>
+        </div>
+        <div class="mini-days" id="miniDays"></div>
       </div>
 
-      <div class="filter-group">
-        <select id="regionFilter">
-          <option value="ALL">全部地区</option>
-        </select>
-        <input type="text" id="searchInput" placeholder="搜索艺人、场馆、巡演名..." />
-        <button id="resetBtn">重置</button>
+      <!-- 艺人复选列表 -->
+      <div class="side-artists">
+        <div class="side-sec-head">
+          <span class="side-sec-title">我的艺人 <span class="side-sec-count" id="sideArtistCount">0</span></span>
+          <div class="side-sec-actions">
+            <button class="text-btn" id="btnAddArtistSide">+ 添加</button>
+            <button class="text-btn" id="btnToggleAllArtists">取消全选</button>
+          </div>
+        </div>
+        <div class="artist-list" id="artistChecklist"></div>
       </div>
-    </section>
 
-    <!-- 月历视图 -->
-    <div class="panel calendar-wrapper" id="calendarView">
-      <div class="weekdays">
-        <div>日</div><div>一</div><div>二</div><div>三</div><div>四</div><div>五</div><div>六</div>
+      <div class="side-footer">
+        <div class="side-footer-icon">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+        </div>
+        <div>
+          <p>生活需要一点现场。</p>
+          <small>Made for the music you love.</small>
+        </div>
       </div>
-      <div class="days-grid" id="daysGrid"></div>
+    </aside>
+
+    <!-- 右侧主内容区 -->
+    <div class="main">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="菜单">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+          </button>
+          <span>发现现场</span>
+          <span>/</span>
+          <strong id="breadcrumbCurrent">演出日历</strong>
+        </div>
+
+        <div class="topbar-right">
+          <button class="sync-pill" id="btnRefresh" title="点击刷新最新数据">
+            <span class="dot-live" id="statusDot"></span>
+            <span id="syncText">演出当地时间 (JST)</span>
+          </button>
+          <button class="icon-circle" id="btnImportExport" title="导入与导出数据">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          </button>
+          <button class="icon-circle" id="btnThemeToggle" title="切换白天/黑夜模式">
+            <svg id="themeIcon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          </button>
+        </div>
+      </header>
+
+      <div class="content">
+        <!-- Hero -->
+        <section class="hero">
+          <div>
+            <div class="hero-kicker">J-POP LIVE CALENDAR</div>
+            <h2 id="heroTitle">把期待，变成一个日期。</h2>
+            <p id="heroSub">喜欢的音乐，值得在现场相遇。</p>
+          </div>
+          <div class="hero-actions">
+            <button class="btn btn-coral" id="btnAddEvent">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>
+              我的 Live
+            </button>
+            <button class="btn" id="btnExportIcsTop">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              导出日历
+            </button>
+          </div>
+        </section>
+
+        <!-- 搜索与筛选栏 -->
+        <div class="filter-row" id="filterBar">
+          <div class="search-box">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+            <input type="text" id="searchInput" placeholder="搜索艺人、城市或场馆…" />
+            <span class="kbd-hint">/</span>
+          </div>
+          <select class="select-pill" id="yearFilter">
+            <option value="ALL">全部年份</option>
+            <option value="2026">2026 年</option>
+            <option value="2027">2027 年</option>
+          </select>
+          <select class="select-pill" id="areaFilter">
+            <option value="ALL">日本全区域</option>
+            <option value="关东">关东</option>
+            <option value="关西">关西</option>
+            <option value="中部">中部</option>
+            <option value="九州・冲绳">九州・冲绳</option>
+            <option value="北海道・东北">北海道・东北</option>
+            <option value="中国・四国">中国・四国</option>
+          </select>
+          <select class="select-pill" id="cityFilter">
+            <option value="ALL">全部城市</option>
+          </select>
+        </div>
+
+        <!-- 节假日叠加条 -->
+        <div class="options-strip" id="optionsStrip">
+          <div class="holiday-toggles">
+            <span style="color:var(--muted);">节假日叠加</span>
+            <label class="chk-label">
+              <input type="checkbox" id="chkCnHol" checked />
+              中国大陆节假日
+            </label>
+            <label class="chk-label jp">
+              <input type="checkbox" id="chkJpHol" checked />
+              日本国民祝日
+            </label>
+          </div>
+          <span id="lastSyncNote" style="font-size:0.75rem;color:var(--muted);"></span>
+        </div>
+
+        <!-- 主日历 / 列表卡片 -->
+        <section class="schedule-card" id="scheduleCard">
+          <div class="card-head">
+            <div class="card-head-left">
+              <div class="month-bar">
+                <h3 id="mainMonthTitle">2027 <span>年</span> 1 <span>月</span></h3>
+                <button class="nav-arrow" id="prevMonth" aria-label="上月"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m15 18-6-6 6-6"/></svg></button>
+                <button class="nav-arrow" id="nextMonth" aria-label="下月"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 18 6-6-6-6"/></svg></button>
+                <button class="today-btn" id="todayBtn">今天</button>
+              </div>
+              <div class="card-submeta" id="cardSubmeta">加载中…</div>
+            </div>
+
+            <div class="card-head-right">
+              <div class="view-switch">
+                <button id="btnMonthView">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+                  月历
+                </button>
+                <button id="btnListView" class="active">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg>
+                  列表
+                </button>
+              </div>
+              <div class="verified-note">
+                <span class="dot-live"></span>
+                <span id="verifiedText">官方巡演与媒体源同步</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- 列表视图 -->
+          <div class="list-container" id="listView"></div>
+
+          <!-- 月历网格视图 -->
+          <div class="cal-grid-wrap" id="monthView">
+            <div class="cal-weekdays">
+              <div>一</div><div>二</div><div>三</div><div>四</div><div>五</div><div>六</div><div>日</div>
+            </div>
+            <div class="cal-days" id="calDays"></div>
+          </div>
+
+          <div class="card-foot">
+            <span>· 每种颜色，代表一位喜欢的艺人</span>
+            <span>点击演出查看场馆与特设网站 ↗</span>
+          </div>
+        </section>
+
+        <!-- 演出情报视图（点击左侧“演出情报”切换展示） -->
+        <section class="schedule-card alerts-view" id="alertsCard">
+          <div class="card-head">
+            <div class="card-head-left">
+              <div class="month-bar">
+                <h3>演出情报</h3>
+              </div>
+              <div class="card-submeta" id="alertsSubmeta">最近收录的新巡演动态</div>
+            </div>
+            <button class="btn" id="btnRefreshAlerts">刷新情报</button>
+          </div>
+          <div class="alerts-list" id="alertsList"></div>
+        </section>
+
+        <!-- 底部：接下来，去现场 -->
+        <section class="upcoming-sec" id="upcomingSec">
+          <div class="upcoming-head">
+            <h3>接下来，去现场</h3>
+            <span>让喜欢的声音离你更近一点</span>
+          </div>
+          <div class="upcoming-grid" id="upcomingGrid"></div>
+        </section>
+      </div>
     </div>
-
-    <!-- 全年时间轴视图 -->
-    <div class="list-view" id="listView"></div>
-
-    <!-- 暂未收录演出的追踪艺人 -->
-    <section class="panel tba-section" id="tbaSection">
-      <h3 id="tbaTitle">⏳ 持续自动监控中（暂未搜到新场次）</h3>
-      <p class="tba-desc">这些艺人已列入云端每日自动搜索名单，一旦日本音乐媒体或通稿发布新巡演，会自动出现在顶部「新巡演情报」中：</p>
-      <div class="tba-grid" id="tbaGrid"></div>
-    </section>
   </div>
 
   <!-- 1. 演出详情弹窗 -->
   <div class="modal-overlay" id="detailModal">
     <div class="modal">
       <button class="modal-close" data-close="detailModal">×</button>
-      <span class="modal-tag" id="modalRegion">東京</span>
-      <h3 id="modalArtist">艺人名称</h3>
-      <div class="modal-sub" id="modalTour">巡演名称</div>
-      <div class="modal-details">
-        <div><strong>演出日期</strong><span id="modalDate"></span></div>
-        <div><strong>时间安排</strong><span id="modalTime"></span></div>
-        <div><strong>演出场馆</strong><span id="modalVenue"></span></div>
-        <div><strong>演出地区</strong><span id="modalRegionText"></span></div>
+      <h3 id="mdArtist">艺人</h3>
+      <div class="modal-sub" id="mdTour">巡演名称</div>
+      <div class="detail-box">
+        <div class="detail-row"><span>日期</span><strong id="mdDate"></strong></div>
+        <div class="detail-row"><span>时间</span><span id="mdTime"></span></div>
+        <div class="detail-row"><span>场馆</span><span id="mdVenue"></span></div>
+        <div class="detail-row"><span>城市</span><span id="mdCity"></span></div>
       </div>
       <div class="modal-actions">
-        <button id="modalDeleteBtn" class="danger" style="display:none; margin-right:auto;">删除此条</button>
-        <button id="modalExportIcs">导出 .ics</button>
-        <a id="modalUrl" href="#" target="_blank" rel="noopener noreferrer" class="btn-link">前往特设网站 / 情报源 ↗</a>
+        <button class="btn btn-danger" id="mdDelete" style="display:none;margin-right:auto;">删除</button>
+        <button class="btn" id="mdStar">收藏</button>
+        <button class="btn" id="mdIcs">导出 .ics</button>
+        <a class="btn btn-solid" id="mdUrl" href="#" target="_blank" rel="noopener noreferrer">特设网站 ↗</a>
       </div>
     </div>
   </div>
 
-  <!-- 2. 追踪新艺人弹窗（只需输名字，不再需要官网/特设网址） -->
-  <div class="modal-overlay" id="addArtistModal">
-    <div class="modal">
-      <button class="modal-close" data-close="addArtistModal">×</button>
-      <h3>＋ 追踪新艺人（仅需名称）</h3>
-      <p class="modal-sub">无需手动查找官网或特设网站。添加后点「导出 artists.json」替换到 GitHub 仓库，云端会自动立刻开搜。</p>
-      <form id="addArtistForm" class="form-grid">
-        <div class="form-row">
-          <div class="field">
-            <label>艺人名称 *</label>
-            <input type="text" id="arName" placeholder="如 ヨルシカ / BUMP OF CHICKEN" required />
-          </div>
-          <div class="field">
-            <label>标签配色</label>
-            <input type="color" id="arColor" value="#4f46e5" style="height:37px; padding:2px;" />
-          </div>
-        </div>
-        <div class="field">
-          <label>搜索别名（可选，逗号分隔）</label>
-          <input type="text" id="arAliases" placeholder="如 Yorushika（方便中英日文同时检索）" />
-        </div>
-        <div class="modal-actions">
-          <button type="button" data-close="addArtistModal">取消</button>
-          <button type="submit" class="primary">加入追踪名单</button>
-        </div>
-      </form>
-    </div>
-  </div>
-
-  <!-- 3. 新增演出弹窗 -->
+  <!-- 2. 新增演出弹窗 -->
   <div class="modal-overlay" id="addEventModal">
     <div class="modal">
       <button class="modal-close" data-close="addEventModal">×</button>
-      <h3>＋ 新增演出排期</h3>
-      <p class="modal-sub">支持从顶部新情报一键带入，保存到本地后可随时导出合并进 concerts.json。</p>
+      <h3>添加我的 Live</h3>
+      <div class="modal-sub">记录新场次或个人行程</div>
       <form id="addEventForm" class="form-grid">
-        <div class="form-row">
+        <div class="form-2col">
           <div class="field">
-            <label>艺人 *</label>
+            <label>艺人</label>
             <select id="evArtistSelect" required></select>
           </div>
           <div class="field">
-            <label>演出日期 *</label>
+            <label>日期</label>
             <input type="date" id="evDate" required />
           </div>
         </div>
         <div class="field">
-          <label>巡演 / 公演名称 *</label>
-          <input type="text" id="evTour" placeholder="如 SAKANAQUARIUM 20th Anniversary" required />
+          <label>巡演 / 公演名</label>
+          <input type="text" id="evTour" placeholder="如 SAKANAQUARIUM 20th" required />
         </div>
-        <div class="form-row">
+        <div class="form-2col">
           <div class="field">
-            <label>演出地区 *</label>
-            <input type="text" id="evRegion" placeholder="如 東京、大阪、神奈川" required />
+            <label>城市 / 都道府县</label>
+            <input type="text" id="evRegion" placeholder="如 東京、大阪" required />
           </div>
           <div class="field">
-            <label>时间安排</label>
+            <label>时间</label>
             <input type="text" id="evTime" placeholder="開場 17:00 / 開演 18:00" />
           </div>
         </div>
         <div class="field">
-          <label>演出场馆 *</label>
-          <input type="text" id="evVenue" placeholder="如 東京ドーム / 横浜アリーナ" required />
+          <label>场馆</label>
+          <input type="text" id="evVenue" placeholder="如 東京ドーム" required />
         </div>
         <div class="field">
-          <label>巡演特设网站 / 情报链接</label>
+          <label>特设网站（可选）</label>
           <input type="url" id="evUrl" placeholder="https://..." />
         </div>
         <div class="modal-actions">
-          <button type="button" data-close="addEventModal">取消</button>
-          <button type="submit" class="primary">保存演出</button>
+          <button type="button" class="btn" data-close="addEventModal">取消</button>
+          <button type="submit" class="btn btn-solid">保存</button>
         </div>
       </form>
     </div>
   </div>
 
-  <!-- 4. 导入 / 导出弹窗 -->
-  <div class="modal-overlay" id="importExportModal">
+  <!-- 3. 添加艺人弹窗 -->
+  <div class="modal-overlay" id="addArtistModal">
     <div class="modal">
-      <button class="modal-close" data-close="importExportModal">×</button>
-      <h3>📥 批量导入 / 导出文件</h3>
-      <p class="modal-sub">导入支持 JSON / CSV（自动去重）；导出提供同步到 GitHub 所需的全部文件。</p>
+      <button class="modal-close" data-close="addArtistModal">×</button>
+      <h3>添加艺人</h3>
+      <div class="modal-sub">输入名称即可加入列表，导出 artists.json 后可同步更新</div>
+      <form id="addArtistForm" class="form-grid">
+        <div class="form-2col">
+          <div class="field">
+            <label>艺人名称</label>
+            <input type="text" id="arName" placeholder="如 ヨルシカ" required />
+          </div>
+          <div class="field">
+            <label>代表色</label>
+            <input type="color" id="arColor" value="#5b7ea6" style="height:37px;padding:2px;" />
+          </div>
+        </div>
+        <div class="field">
+          <label>别名（可选，逗号分隔）</label>
+          <input type="text" id="arAliases" placeholder="如 Yorushika" />
+        </div>
+        <div class="modal-actions">
+          <button type="button" class="btn" data-close="addArtistModal">取消</button>
+          <button type="submit" class="btn btn-solid">添加</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- 4. 导入导出弹窗 -->
+  <div class="modal-overlay" id="ioModal">
+    <div class="modal">
+      <button class="modal-close" data-close="ioModal">×</button>
+      <h3>数据管理</h3>
+      <div class="modal-sub">导入排期或导出用于备份与日历订阅的文件</div>
       <div class="form-grid">
         <div class="field">
-          <label>上传本地文件（.json / .csv）</label>
-          <input type="file" id="importFileInput" accept=".json,.csv,.txt" />
+          <label>导入 JSON / CSV 文件</label>
+          <input type="file" id="importFile" accept=".json,.csv,.txt" />
         </div>
         <div class="field">
-          <label>或直接粘贴 JSON / CSV 排期文本</label>
-          <textarea id="importTextArea" rows="4" placeholder="CSV 格式：艺人,巡演名,YYYY-MM-DD,地区,场馆,时间,网址"></textarea>
+          <label>或直接粘贴 JSON / CSV 文本</label>
+          <textarea id="importText" rows="4" placeholder="艺人,巡演名,YYYY-MM-DD,城市,场馆,时间,网址"></textarea>
         </div>
-        <div class="modal-actions" style="justify-content:space-between; margin-top:4px;">
-          <button type="button" id="btnClearLocal" class="danger">清空本地修改</button>
-          <button type="button" id="btnDoImport" class="primary">执行批量导入</button>
+        <div class="modal-actions" style="justify-content:space-between;margin-top:4px;">
+          <button type="button" class="btn btn-danger" id="btnClearLocal">重置本地改动</button>
+          <button type="button" class="btn btn-solid" id="btnDoImport">导入</button>
         </div>
-
-        <hr style="border:none; border-top:1px solid var(--border); margin:6px 0;" />
-
+        <hr style="border:none;border-top:1px solid var(--border);margin:4px 0;" />
         <div class="field">
-          <label>导出供 GitHub 云端同步或手机日历使用</label>
-          <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:4px;">
-            <button type="button" id="btnExportArtists">👥 导出 artists.json（触发云端搜索）</button>
-            <button type="button" id="btnExportJson">💾 导出 concerts.json</button>
-            <button type="button" id="btnExportFilteredIcs">📅 导出当前筛选 (.ics)</button>
+          <label>导出文件</label>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button type="button" class="btn" id="btnExportArtists">artists.json</button>
+            <button type="button" class="btn" id="btnExportConcerts">concerts.json</button>
+            <button type="button" class="btn" id="btnExportIcsModal">当前筛选 .ics</button>
           </div>
         </div>
       </div>
@@ -848,46 +1474,28 @@
   <div class="toast" id="toast"></div>
 
   <script>
-    const STORAGE_KEY_EVENTS = "jp_live_v2_events";
-    const STORAGE_KEY_ARTISTS = "jp_live_v2_artists";
-    const STORAGE_KEY_THEME = "jp_live_v2_theme";
+    const K_EVENTS = "yinli_custom_events_v3";
+    const K_ARTISTS = "yinli_custom_artists_v3";
+    const K_FAVS = "yinli_favs_v3";
+    const K_THEME = "yinli_theme_v3";
 
+    // 低饱和莫兰迪配色，兼顾白天与黑夜视觉质感
     const DEFAULT_ARTISTS = [
-      { name: "SAKANACTION", aliases: ["サカナクション"], color: "#0d9488", note: "云端每日自动检索新巡演与 20 周年情报" },
-      { name: "King Gnu", aliases: ["キングヌー"], color: "#dc2626", note: "" },
-      { name: "椎名林檎", aliases: ["東京事変"], color: "#e11d48", note: "2026 全国巡演已收官，持续监控 2027 新动态" },
-      { name: "宇多田ヒカル", aliases: ["宇多田光"], color: "#4f46e5", note: "持续监控 2027 新巡演情报" },
-      { name: "ZUTOMAYO", aliases: ["ずっと真夜中でいいのに。"], color: "#7c3aed", note: "" },
-      { name: "ONE OK ROCK", aliases: ["ワンオクロック"], color: "#475569", note: "DETOX JAPAN 已收官，持续监控新日程" },
-      { name: "米津玄師", aliases: ["Kenshi Yonezu"], color: "#0891b2", note: "2026 国内巡演刚收官，监控 2027 新日本场次" },
-      { name: "toe", aliases: ["toe バンド"], color: "#52525b", note: "持续监控 2027 演出情报" },
-      { name: "Ado", aliases: [], color: "#2563eb", note: "" },
-      { name: "RADWIMPS", aliases: ["ラッドウィンプス"], color: "#9333ea", note: "持续监控 2027 全员巡演发表" },
-      { name: "Suchmos", aliases: ["サチモス"], color: "#0284c7", note: "" },
-      { name: "SPITZ", aliases: ["スピッツ"], color: "#16a34a", note: "" },
-      { name: "Vaundy", aliases: ["バウンディ"], color: "#d97706", note: "" },
-      { name: "藤井 風", aliases: ["藤井風", "Fujii Kaze"], color: "#0369a1", note: "" },
-      { name: "あいみょん", aliases: ["AIMYON"], color: "#db2777", note: "" }
-    ];
-
-    // 首次未连接云端时的提示型占位情报（接入 GitHub Actions 后会自动替换为每日真实搜索结果）
-    const DEFAULT_ALERTS = [
-      {
-        artist: "SAKANACTION",
-        title: "部署到 GitHub 并运行一次自动搜索后，这里会自动展示刚刚搜到的 15 组艺人最新巡演通稿与特设站",
-        source: "自动搜索待启动",
-        published_at: "提示",
-        url: "https://natalie.mu/music/search?query=%E3%82%B5%E3%82%AB%E3%83%8A%E3%82%AF%E3%82%B7%E3%83%A7%E3%83%B3+%E3%83%84%E3%82%A2%E3%83%BC",
-        extracted_count: 0
-      },
-      {
-        artist: "King Gnu",
-        title: "修改仓库里的 artists.json 增加任意艺人名，云端会在 1 分钟内自动搜出该艺人的最新巡演情报",
-        source: "自动搜索待启动",
-        published_at: "提示",
-        url: "https://clubgnu.com/10th_KICKOFF/",
-        extracted_count: 4
-      }
+      { name: "SAKANACTION", aliases: ["サカナクション"], color: "#2d8a8a" },
+      { name: "King Gnu", aliases: ["キングヌー"], color: "#b85042" },
+      { name: "椎名林檎", aliases: ["東京事変"], color: "#a64d68" },
+      { name: "宇多田ヒカル", aliases: ["宇多田光"], color: "#5e68a8" },
+      { name: "ZUTOMAYO", aliases: ["ずっと真夜中でいいのに。"], color: "#7b62a8" },
+      { name: "ONE OK ROCK", aliases: ["ワンオクロック"], color: "#5c6773" },
+      { name: "米津玄師", aliases: ["Kenshi Yonezu"], color: "#3d7ea6" },
+      { name: "toe", aliases: ["toe バンド"], color: "#78756e" },
+      { name: "Ado", aliases: [], color: "#436eb5" },
+      { name: "RADWIMPS", aliases: ["ラッドウィンプス"], color: "#8c5ca3" },
+      { name: "Suchmos", aliases: ["サチモス"], color: "#4582a3" },
+      { name: "SPITZ", aliases: ["スピッツ"], color: "#558b6e" },
+      { name: "Vaundy", aliases: ["バウンディ"], color: "#c28538" },
+      { name: "藤井 風", aliases: ["藤井風", "Fujii Kaze"], color: "#4d869c" },
+      { name: "あいみょん", aliases: ["AIMYON"], color: "#c4637e" }
     ];
 
     const DEFAULT_TOURS = [
@@ -912,7 +1520,7 @@
       {
         artist: "ZUTOMAYO", tour: "ZUTOMAYO Hall Tour 2027「アピクラ電機」LÚ.NIM.LÀL", url: "https://zutomayo.net/apicula/",
         dates: [
-          ["2027-01-15", "広島", "広島文化学園HBGホール", "開演 18:00（開場は特設サイト参照）"],
+          ["2027-01-15", "広島", "広島文化学園HBGホール", "開演 18:00"],
           ["2027-01-18", "千葉", "市川市文化会館 大ホール", "開場 17:30 / 開演 18:30"],
           ["2027-01-19", "千葉", "市川市文化会館 大ホール", "開場 17:30 / 開演 18:30"],
           ["2027-01-21", "東京", "J:COMホール八王子", "開場 18:00 / 開演 19:00"],
@@ -924,7 +1532,7 @@
           ["2027-02-21", "大分", "iichikoグランシアタ", "详见特設サイト"],
           ["2027-02-23", "熊本", "熊本城ホール メインホール", "详见特設サイト"],
           ["2027-02-27", "福島", "いわき芸術文化交流会館アリオス アルパイン大ホール", "详见特設サイト"],
-          ["2027-03-04", "東京", "東京ガーデンシアター", "開演 19:00（開場は特設サイト参照）"],
+          ["2027-03-04", "東京", "東京ガーデンシアター", "開演 19:00"],
           ["2027-03-05", "東京", "東京ガーデンシアター", "详见特設サイト"],
           ["2027-03-13", "愛媛", "松山市民会館 大ホール", "详见特設サイト"],
           ["2027-03-15", "福岡", "福岡サンパレス", "详见特設サイト"],
@@ -940,14 +1548,14 @@
           ["2027-04-21", "北海道", "札幌文化芸術劇場 hitaru", "详见特設サイト"],
           ["2027-04-27", "大阪", "フェスティバルホール", "详见特設サイト"],
           ["2027-04-28", "大阪", "フェスティバルホール", "详见特設サイト"],
-          ["2027-05-01", "東京", "立川ステージガーデン", "開演 18:00（開場は特設サイト参照）"],
-          ["2027-05-02", "東京", "立川ステージガーデン", "開演 18:00（開場は特設サイト参照）"],
-          ["2027-05-11", "宮城", "仙台サンプラザホール", "開演 19:00（開場は特設サイト参照）"],
+          ["2027-05-01", "東京", "立川ステージガーデン", "開演 18:00"],
+          ["2027-05-02", "東京", "立川ステージガーデン", "開演 18:00"],
+          ["2027-05-11", "宮城", "仙台サンプラザホール", "開演 19:00"],
           ["2027-05-12", "宮城", "仙台サンプラザホール", "详见特設サイト"],
           ["2027-05-17", "神奈川", "カルッツかわさき ホール", "详见特設サイト"],
           ["2027-05-18", "神奈川", "カルッツかわさき ホール", "详见特設サイト"],
           ["2027-05-22", "和歌山", "和歌山県民文化会館", "详见特設サイト"],
-          ["2027-05-23", "和歌山", "和歌山県民文化会館", "開演 18:00（開場は特設サイト参照）"]
+          ["2027-05-23", "和歌山", "和歌山県民文化会館", "開演 18:00"]
         ]
       },
       {
@@ -1075,8 +1683,8 @@
       {
         artist: "Suchmos", tour: "フェス出演（CDJ / FUKUOKA MUSIC FES / BE FES）", url: "https://www.suchmos.com/live/",
         dates: [
-          ["2026-12-29", "千葉", "幕張メッセ国際展示場（COUNTDOWN JAPAN）", "フェス出演（详见官网）"],
-          ["2027-01-30", "福岡", "みずほPayPayドーム福岡（FUKUOKA MUSIC FES.2027）", "フェス出演（详见官网）"],
+          ["2026-12-29", "千葉", "幕張メッセ国際展示場（COUNTDOWN JAPAN）", "フェス出演"],
+          ["2027-01-30", "福岡", "みずほPayPayドーム福岡（FUKUOKA MUSIC FES.2027）", "フェス出演"],
           ["2027-02-06", "東京", "国立代々木競技場 第一体育館（BE FES）", "開場 10:00 / 開演 11:00"]
         ]
       },
@@ -1109,466 +1717,581 @@
       }
     ];
 
+    // 日本区域归类
+    const AREA_MAP = {
+      "关东": ["東京", "神奈川", "千葉", "埼玉", "茨城", "栃木", "群馬"],
+      "关西": ["大阪", "兵庫", "京都", "奈良", "滋賀", "和歌山"],
+      "中部": ["愛知", "静岡", "新潟", "長野", "福井", "石川", "富山", "岐阜", "山梨"],
+      "九州・冲绳": ["福岡", "熊本", "大分", "長崎", "佐賀", "宮崎", "鹿児島", "沖縄"],
+      "北海道・东北": ["北海道", "宮城", "岩手", "福島", "青森", "秋田", "山形"],
+      "中国・四国": ["広島", "岡山", "山口", "島根", "鳥取", "香川", "愛媛", "徳島", "高知"]
+    };
+
+    // 2027 日本国民祝日 & 中国主要法定节假日
+    const JP_HOLIDAYS = {
+      "2027-01-01": "元日", "2027-01-11": "成人の日", "2027-02-11": "建国記念の日",
+      "2027-02-23": "天皇誕生日", "2027-03-21": "春分の日", "2027-03-22": "振替休日",
+      "2027-04-29": "昭和の日", "2027-05-03": "憲法記念日", "2027-05-04": "みどりの日",
+      "2027-05-05": "こどもの日", "2027-07-19": "海の日", "2027-08-11": "山の日",
+      "2027-09-20": "敬老の日", "2027-09-23": "秋分の日", "2027-10-11": "スポーツの日",
+      "2027-11-03": "文化の日", "2027-11-23": "勤労感謝の日"
+    };
+    const CN_HOLIDAYS = {
+      "2027-01-01": "元旦", "2027-01-02": "元旦", "2027-01-03": "元旦",
+      "2027-02-05": "除夕", "2027-02-06": "春节", "2027-02-07": "春节", "2027-02-08": "春节",
+      "2027-02-09": "春节", "2027-02-10": "春节", "2027-02-11": "春节",
+      "2027-04-04": "清明", "2027-04-05": "清明", "2027-04-06": "清明",
+      "2027-05-01": "劳动节", "2027-05-02": "劳动节", "2027-05-03": "劳动节", "2027-05-04": "劳动节", "2027-05-05": "劳动节",
+      "2027-06-09": "端午", "2027-09-15": "中秋",
+      "2027-10-01": "国庆", "2027-10-02": "国庆", "2027-10-03": "国庆", "2027-10-04": "国庆",
+      "2027-10-05": "国庆", "2027-10-06": "国庆", "2027-10-07": "国庆"
+    };
+
+    const WEEKDAYS = ["日", "一", "二", "三", "四", "五", "六"];
+    const today = new Date();
+    const todayStr = `${today.getFullYear()}-${String(today.getMonth() + 1).padStart(2, "0")}-${String(today.getDate()).padStart(2, "0")}`;
+
     function flattenDefaultEvents() {
-      const list = [];
+      const arr = [];
       DEFAULT_TOURS.forEach(t => {
         t.dates.forEach(([date, region, venue, time]) => {
-          list.push({ artist: t.artist, tour: t.tour, date, region, venue, time, url: t.url });
+          arr.push({ artist: t.artist, tour: t.tour, date, region, venue, time, url: t.url });
         });
       });
-      return list;
-    }
-
-    // 色彩辅助：黑夜模式下自动提亮过深的颜色，确保文字清晰
-    function adjustColorForTheme(hex, isDark) {
-      const clean = (hex || "#4f46e5").replace("#", "");
-      if (clean.length !== 6) return hex || "#4f46e5";
-      let r = parseInt(clean.slice(0, 2), 16);
-      let g = parseInt(clean.slice(2, 4), 16);
-      let b = parseInt(clean.slice(4, 6), 16);
-      if (isDark) {
-        r = Math.round(r + (255 - r) * 0.38);
-        g = Math.round(g + (255 - g) * 0.38);
-        b = Math.round(b + (255 - b) * 0.38);
-      }
-      return `rgb(${r}, ${g}, ${b})`;
-    }
-
-    function hexToRgba(hex, alpha) {
-      const clean = (hex || "#4f46e5").replace("#", "");
-      if (clean.length !== 6) return `rgba(79,70,229,${alpha})`;
-      const r = parseInt(clean.slice(0, 2), 16);
-      const g = parseInt(clean.slice(2, 4), 16);
-      const b = parseInt(clean.slice(4, 6), 16);
-      return `rgba(${r},${g},${b},${alpha})`;
+      return arr;
     }
 
     function eventKey(ev) { return `${ev.artist}|${ev.date}|${ev.venue}`; }
 
-    // 主题控制
-    function getInitialTheme() {
-      const saved = localStorage.getItem(STORAGE_KEY_THEME);
-      if (saved === "light" || saved === "dark") return saved;
-      return window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+    function adjustColor(hex, isDark) {
+      const c = (hex || "#5b7ea6").replace("#", "");
+      if (c.length !== 6) return hex;
+      let r = parseInt(c.slice(0, 2), 16), g = parseInt(c.slice(2, 4), 16), b = parseInt(c.slice(4, 6), 16);
+      if (isDark) {
+        r = Math.round(r + (255 - r) * 0.36);
+        g = Math.round(g + (255 - g) * 0.36);
+        b = Math.round(b + (255 - b) * 0.36);
+      }
+      return `rgb(${r},${g},${b})`;
     }
 
-    let currentTheme = getInitialTheme();
-    function applyTheme(theme) {
-      currentTheme = theme;
-      document.documentElement.setAttribute("data-theme", theme);
-      localStorage.setItem(STORAGE_KEY_THEME, theme);
-      document.getElementById("btnThemeToggle").textContent = theme === "dark" ? "☀️ 白天" : "🌙 黑夜";
+    function hexAlpha(hex, alpha) {
+      const c = (hex || "#5b7ea6").replace("#", "");
+      if (c.length !== 6) return `rgba(91,126,166,${alpha})`;
+      return `rgba(${parseInt(c.slice(0, 2), 16)},${parseInt(c.slice(2, 4), 16)},${parseInt(c.slice(4, 6), 16)},${alpha})`;
     }
 
     // 状态
     let remoteArtists = [...DEFAULT_ARTISTS];
     let remoteEvents = flattenDefaultEvents();
-    let remoteAlerts = [...DEFAULT_ALERTS];
-    let localArtists = JSON.parse(localStorage.getItem(STORAGE_KEY_ARTISTS) || "[]");
-    let localEvents = JSON.parse(localStorage.getItem(STORAGE_KEY_EVENTS) || "[]");
-    let remoteUpdatedAt = "内置基准排期（2026-12-19）";
+    let remoteAlerts = [];
+    let localArtists = JSON.parse(localStorage.getItem(K_ARTISTS) || "[]");
+    let localEvents = JSON.parse(localStorage.getItem(K_EVENTS) || "[]");
+    let favKeys = new Set(JSON.parse(localStorage.getItem(K_FAVS) || "[]"));
+    let hiddenArtists = new Set();
 
-    const WEEKDAYS_CN = ["日", "一", "二", "三", "四", "五", "六"];
-    const today = new Date();
-    let currentYear = today.getFullYear() === 2026 && today.getMonth() === 11 ? 2026 : 2027;
-    let currentMonth = currentYear === 2026 ? 11 : 0;
-    let currentView = "calendar";
-    let selectedArtist = "ALL";
-    let alertsCollapsed = false;
+    let activeNav = "calendar"; // calendar | favorites | alerts | custom
+    let viewMode = "list";      // list | month
+    let currentYear = today.getFullYear();
+    let currentMonth = today.getMonth();
+    let miniYear = today.getFullYear();
+    let miniMonth = today.getMonth();
+    let currentTheme = localStorage.getItem(K_THEME) || (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+    let lastUpdatedStr = "";
     let activeModalEvent = null;
+
+    function applyTheme(t) {
+      currentTheme = t;
+      document.documentElement.setAttribute("data-theme", t);
+      localStorage.setItem(K_THEME, t);
+      document.getElementById("themeIcon").innerHTML = t === "dark"
+        ? `<circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/>`
+        : `<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>`;
+    }
 
     function showToast(msg) {
       const el = document.getElementById("toast");
       el.textContent = msg;
       el.classList.add("show");
-      clearTimeout(el._timer);
-      el._timer = setTimeout(() => el.classList.remove("show"), 2800);
+      clearTimeout(el._t);
+      el._t = setTimeout(() => el.classList.remove("show"), 2600);
     }
 
-    function getAllArtistsMap() {
+    function saveLocal() {
+      localStorage.setItem(K_ARTISTS, JSON.stringify(localArtists));
+      localStorage.setItem(K_EVENTS, JSON.stringify(localEvents));
+      localStorage.setItem(K_FAVS, JSON.stringify(Array.from(favKeys)));
+    }
+
+    function getArtistsMap() {
       const map = new Map();
+      // 用默认低饱和颜色优先兜底，避免远程旧颜色过刺眼
+      const defaultColorMap = new Map(DEFAULT_ARTISTS.map(a => [a.name, a.color]));
       [...remoteArtists, ...localArtists].forEach(a => {
         map.set(a.name, {
           name: a.name,
           aliases: a.aliases || [],
-          color: a.color || "#4f46e5",
-          note: a.note || ""
+          color: defaultColorMap.get(a.name) || a.color || "#5b7ea6"
         });
       });
       [...remoteEvents, ...localEvents].forEach(ev => {
         if (!map.has(ev.artist)) {
-          map.set(ev.artist, { name: ev.artist, aliases: [], color: "#4f46e5", note: "" });
+          map.set(ev.artist, { name: ev.artist, aliases: [], color: "#5b7ea6" });
         }
       });
       return map;
     }
 
-    function getMergedEvents() {
-      const artistMap = getAllArtistsMap();
+    function getAllEvents() {
+      const aMap = getArtistsMap();
       const map = new Map();
       remoteEvents.forEach(ev => {
-        const meta = artistMap.get(ev.artist) || { color: "#4f46e5" };
+        const meta = aMap.get(ev.artist) || { color: "#5b7ea6" };
         map.set(eventKey(ev), { ...ev, baseColor: meta.color, isCustom: false });
       });
       localEvents.forEach(ev => {
-        const meta = artistMap.get(ev.artist) || { color: "#4f46e5" };
+        const meta = aMap.get(ev.artist) || { color: "#5b7ea6" };
         map.set(eventKey(ev), { ...ev, baseColor: meta.color, isCustom: true });
       });
       return Array.from(map.values()).sort((a, b) => a.date.localeCompare(b.date));
     }
 
-    function saveLocalState() {
-      localStorage.setItem(STORAGE_KEY_ARTISTS, JSON.stringify(localArtists));
-      localStorage.setItem(STORAGE_KEY_EVENTS, JSON.stringify(localEvents));
-    }
-
     function getWeekday(dateStr) {
       const [y, m, d] = dateStr.split("-").map(Number);
-      return WEEKDAYS_CN[new Date(y, m - 1, d).getDay()];
+      return WEEKDAYS[new Date(y, m - 1, d).getDay()];
     }
 
-    function formatDate(y, m, d) {
-      return `${y}-${String(m + 1).padStart(2, "0")}-${String(d).padStart(2, "0")}`;
+    function shortStartTime(t) {
+      if (!t) return "待定";
+      const m = t.match(/開演\s*(\d{1,2}:\d{2})/);
+      if (m) return `${m[1]} 开演`;
+      if (t.includes("特設")) return "见官网";
+      return t;
     }
 
-    // 拉取云端 concerts.json
-    async function syncRemoteJson(manual = false) {
-      const label = document.getElementById("lastUpdatedLabel");
-      const dot = document.getElementById("statusDot");
+    function getAreaOfCity(city) {
+      for (const [area, list] of Object.entries(AREA_MAP)) {
+        if (list.includes(city)) return area;
+      }
+      return "其他";
+    }
+
+    function getFilteredEvents() {
+      const year = document.getElementById("yearFilter").value;
+      const area = document.getElementById("areaFilter").value;
+      const city = document.getElementById("cityFilter").value;
+      const kw = document.getElementById("searchInput").value.trim().toLowerCase();
+
+      return getAllEvents().filter(ev => {
+        if (activeNav === "favorites" && !favKeys.has(eventKey(ev))) return false;
+        if (activeNav === "custom" && !ev.isCustom) return false;
+        if (hiddenArtists.has(ev.artist)) return false;
+        if (year !== "ALL" && !ev.date.startsWith(year)) return false;
+        if (area !== "ALL" && getAreaOfCity(ev.region) !== area) return false;
+        if (city !== "ALL" && ev.region !== city) return false;
+        if (kw) {
+          const hay = `${ev.artist} ${ev.tour} ${ev.region} ${ev.venue}`.toLowerCase();
+          if (!hay.includes(kw)) return false;
+        }
+        return true;
+      });
+    }
+
+    // 同步远程 concerts.json
+    async function syncRemote(manual = false) {
       try {
-        const resp = await fetch(`./concerts.json?t=${Date.now()}`, { cache: "no-store" });
-        if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
-        const json = await resp.json();
+        const res = await fetch(`./concerts.json?t=${Date.now()}`, { cache: "no-store" });
+        if (!res.ok) throw new Error(res.status);
+        const json = await res.json();
         if (Array.isArray(json.artists) && json.artists.length) remoteArtists = json.artists;
-        if (Array.isArray(json.events)) remoteEvents = json.events;
-        if (Array.isArray(json.news_alerts) && json.news_alerts.length) remoteAlerts = json.news_alerts;
-        remoteUpdatedAt = json.updated_at || new Date().toLocaleString("zh-CN");
-        label.textContent = `云端已同步 · 最近自动搜索：${remoteUpdatedAt}`;
-        dot.style.background = "#10b981";
-        rebuildAll();
-        if (manual) showToast(`已同步云端数据：${getMergedEvents().length} 场演出，${remoteAlerts.length} 条情报`);
-      } catch (err) {
-        dot.style.background = "#f59e0b";
-        label.textContent = `${remoteUpdatedAt}（部署到 GitHub Pages 后自动每日同步）`;
-        if (manual) showToast("当前为本地模式，尚未检测到云端 concerts.json");
+        if (Array.isArray(json.events) && json.events.length) remoteEvents = json.events;
+        if (Array.isArray(json.news_alerts)) remoteAlerts = json.news_alerts;
+        lastUpdatedStr = json.updated_at || "";
+        document.getElementById("lastSyncNote").textContent = lastUpdatedStr ? `更新于 ${lastUpdatedStr}` : "";
+        document.getElementById("statusDot").style.background = "var(--green)";
+        renderAll();
+        if (manual) showToast("已更新至最新排期");
+      } catch {
+        document.getElementById("lastSyncNote").textContent = "本地基准数据";
+        if (manual) showToast("当前为本地离线模式");
       }
     }
 
-    // 渲染 🔔 新巡演情报栏
-    function renderAlerts() {
+    // 渲染迷你月历
+    function renderMiniCalendar() {
+      const all = getAllEvents().filter(e => !hiddenArtists.has(e.artist));
+      const eventDates = new Set(all.map(e => e.date));
+
+      document.getElementById("miniCalTitle").textContent = `${miniYear} 年 ${miniMonth + 1} 月`;
+      const container = document.getElementById("miniDays");
+      container.innerHTML = "";
+
+      const firstDow = (new Date(miniYear, miniMonth, 1).getDay() + 6) % 7; // 周一为 0
+      const daysInMonth = new Date(miniYear, miniMonth + 1, 0).getDate();
+      const prevDays = new Date(miniYear, miniMonth, 0).getDate();
+
+      for (let i = firstDow - 1; i >= 0; i--) {
+        const btn = document.createElement("button");
+        btn.className = "mini-day other";
+        btn.textContent = prevDays - i;
+        container.appendChild(btn);
+      }
+
+      for (let d = 1; d <= daysInMonth; d++) {
+        const ds = `${miniYear}-${String(miniMonth + 1).padStart(2, "0")}-${String(d).padStart(2, "0")}`;
+        const btn = document.createElement("button");
+        btn.className = "mini-day"
+          + (ds === todayStr ? " today" : "")
+          + (eventDates.has(ds) ? " has-event" : "");
+        btn.textContent = d;
+        btn.addEventListener("click", () => {
+          currentYear = miniYear;
+          currentMonth = miniMonth;
+          if (activeNav === "alerts") switchNav("calendar");
+          if (viewMode === "list") {
+            const target = document.querySelector(`[data-month="${ds.slice(0, 7)}"]`);
+            if (target) target.scrollIntoView({ behavior: "smooth", block: "start" });
+          } else {
+            renderMainCard();
+          }
+          closeMobileSidebar();
+        });
+        container.appendChild(btn);
+      }
+
+      const rem = (7 - ((firstDow + daysInMonth) % 7)) % 7;
+      for (let i = 1; i <= rem; i++) {
+        const btn = document.createElement("button");
+        btn.className = "mini-day other";
+        btn.textContent = i;
+        container.appendChild(btn);
+      }
+    }
+
+    // 渲染左侧艺人复选列表
+    function renderArtistChecklist() {
+      const aMap = getArtistsMap();
+      const events = getAllEvents();
+      const countMap = new Map();
+      events.forEach(e => countMap.set(e.artist, (countMap.get(e.artist) || 0) + 1));
+
+      document.getElementById("sideArtistCount").textContent = aMap.size;
+      document.getElementById("btnToggleAllArtists").textContent = hiddenArtists.size === 0 ? "取消全选" : "全选";
+
+      const list = document.getElementById("artistChecklist");
+      list.innerHTML = "";
+
+      const sortedArtists = Array.from(aMap.values()).sort((a, b) => (countMap.get(b.name) || 0) - (countMap.get(a.name) || 0));
+      sortedArtists.forEach(ar => {
+        const checked = !hiddenArtists.has(ar.name);
+        const cnt = countMap.get(ar.name) || 0;
+        const row = document.createElement("div");
+        row.className = "artist-row" + (checked ? " checked" : "");
+        row.innerHTML = `
+          <div class="artist-row-left">
+            <span class="artist-check" style="${checked ? `background:${ar.color}` : ""}">
+              ${checked ? `<svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>` : ""}
+            </span>
+            <span class="artist-name">${ar.name}</span>
+          </div>
+          <span class="artist-row-right">${cnt}</span>
+        `;
+        row.addEventListener("click", () => {
+          if (hiddenArtists.has(ar.name)) hiddenArtists.delete(ar.name);
+          else hiddenArtists.add(ar.name);
+          renderAll();
+        });
+        list.appendChild(row);
+      });
+
+      // 同步弹窗艺人下拉
+      const sel = document.getElementById("evArtistSelect");
+      const prev = sel.value;
+      sel.innerHTML = "";
+      aMap.forEach((_, name) => {
+        const opt = document.createElement("option");
+        opt.value = name;
+        opt.textContent = name;
+        sel.appendChild(opt);
+      });
+      if (prev && aMap.has(prev)) sel.value = prev;
+    }
+
+    // 渲染城市下拉
+    function renderCityDropdown() {
+      const area = document.getElementById("areaFilter").value;
+      const sel = document.getElementById("cityFilter");
+      const prev = sel.value;
+      const cities = [...new Set(getAllEvents().map(e => e.region).filter(Boolean))]
+        .filter(c => area === "ALL" || getAreaOfCity(c) === area);
+      sel.innerHTML = `<option value="ALL">全部城市</option>`;
+      cities.forEach(c => {
+        const opt = document.createElement("option");
+        opt.value = c;
+        opt.textContent = c;
+        sel.appendChild(opt);
+      });
+      sel.value = cities.includes(prev) ? prev : "ALL";
+    }
+
+    // 渲染主卡片（列表或月历）
+    function renderMainCard() {
       const isDark = currentTheme === "dark";
-      const artistMap = getAllArtistsMap();
-      const body = document.getElementById("alertsBody");
-      const filtered = remoteAlerts.filter(a => selectedArtist === "ALL" || a.artist === selectedArtist);
+      const showCn = document.getElementById("chkCnHol").checked;
+      const showJp = document.getElementById("chkJpHol").checked;
+      const filtered = getFilteredEvents();
 
-      document.getElementById("alertsCountBadge").textContent = `${filtered.length} 条`;
-      body.innerHTML = "";
+      document.getElementById("mainMonthTitle").innerHTML = `${currentYear} <span>年</span> ${currentMonth + 1} <span>月</span>`;
+      const yearLabel = document.getElementById("yearFilter").value === "ALL" ? "2026–2027" : `${document.getElementById("yearFilter").value} 年`;
+      document.getElementById("cardSubmeta").textContent = `${yearLabel} · 共 ${filtered.length} 场演出`;
 
-      if (!filtered.length) {
-        body.innerHTML = `<div style="font-size:0.82rem;color:var(--muted);padding:4px 2px;">该艺人暂无最新搜到的巡演情报。</div>`;
+      const listEl = document.getElementById("listView");
+      const monthEl = document.getElementById("monthView");
+
+      if (viewMode === "list") {
+        listEl.style.display = "block";
+        monthEl.style.display = "none";
+        listEl.innerHTML = "";
+
+        if (!filtered.length) {
+          listEl.innerHTML = `<div class="empty">当前筛选条件下暂无演出记录</div>`;
+          return;
+        }
+
+        const groups = new Map();
+        filtered.forEach(ev => {
+          const ym = ev.date.slice(0, 7);
+          if (!groups.has(ym)) groups.set(ym, []);
+          groups.get(ym).push(ev);
+        });
+
+        groups.forEach((evs, ym) => {
+          const [y, m] = ym.split("-");
+          const sec = document.createElement("div");
+          sec.className = "month-group";
+          sec.dataset.month = ym;
+          sec.innerHTML = `<div class="month-group-head">${y} 年 ${Number(m)} 月 <span>${evs.length} 场</span></div>`;
+
+          evs.forEach(ev => {
+            const fg = adjustColor(ev.baseColor, isDark);
+            const bg = hexAlpha(ev.baseColor, isDark ? 0.18 : 0.11);
+            const key = eventKey(ev);
+            const starred = favKeys.has(key);
+            const [, mm, dd] = ev.date.split("-");
+
+            const tags = [];
+            if (showCn && CN_HOLIDAYS[ev.date]) tags.push(`<span class="hol-tag">中·休 ${CN_HOLIDAYS[ev.date]}</span>`);
+            if (showJp && JP_HOLIDAYS[ev.date]) tags.push(`<span class="hol-tag jp">日·祝 ${JP_HOLIDAYS[ev.date]}</span>`);
+            if (ev.isCustom) tags.push(`<span class="hol-tag">我的 Live</span>`);
+
+            const row = document.createElement("div");
+            row.className = "event-row";
+            row.innerHTML = `
+              <div class="date-box" style="background:${bg};color:${fg}">
+                <span class="dm">${Number(mm)}月 / ${getWeekday(ev.date)}</span>
+                <span class="dd">${Number(dd)}</span>
+              </div>
+              <div class="row-main">
+                <div class="row-artist">${ev.artist}</div>
+                <div class="row-tour">${ev.tour}</div>
+                ${tags.length ? `<div class="row-tags">${tags.join("")}</div>` : ""}
+              </div>
+              <div class="row-venue">
+                <div class="row-city">${ev.region}</div>
+                <div class="row-hall">${ev.venue}</div>
+              </div>
+              <div class="row-right">
+                <span class="row-time">${shortStartTime(ev.time)}</span>
+                <button class="star-btn ${starred ? "starred" : ""}" aria-label="收藏">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="${starred ? "currentColor" : "none"}" stroke="currentColor" stroke-width="1.8"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                </button>
+              </div>
+            `;
+            row.querySelector(".star-btn").addEventListener("click", e => {
+              e.stopPropagation();
+              toggleFavorite(key);
+            });
+            row.addEventListener("click", () => openDetailModal(ev));
+            sec.appendChild(row);
+          });
+
+          listEl.appendChild(sec);
+        });
+      } else {
+        listEl.style.display = "none";
+        monthEl.style.display = "block";
+        const grid = document.getElementById("calDays");
+        grid.innerHTML = "";
+
+        const firstDow = (new Date(currentYear, currentMonth, 1).getDay() + 6) % 7;
+        const daysInMonth = new Date(currentYear, currentMonth + 1, 0).getDate();
+        const prevDays = new Date(currentYear, currentMonth, 0).getDate();
+
+        for (let i = firstDow - 1; i >= 0; i--) {
+          const cell = document.createElement("div");
+          cell.className = "cal-cell other";
+          cell.innerHTML = `<div class="cal-cell-top"><span class="cal-num">${prevDays - i}</span></div>`;
+          grid.appendChild(cell);
+        }
+
+        for (let d = 1; d <= daysInMonth; d++) {
+          const ds = `${currentYear}-${String(currentMonth + 1).padStart(2, "0")}-${String(d).padStart(2, "0")}`;
+          const cell = document.createElement("div");
+          cell.className = "cal-cell" + (ds === todayStr ? " today" : "");
+
+          const hol = (showJp && JP_HOLIDAYS[ds]) || (showCn && CN_HOLIDAYS[ds]) || "";
+          cell.innerHTML = `<div class="cal-cell-top"><span class="cal-num">${d}</span>${hol ? `<span class="cal-hol">${hol}</span>` : ""}</div>`;
+
+          filtered.filter(e => e.date === ds).forEach(ev => {
+            const fg = adjustColor(ev.baseColor, isDark);
+            const bg = hexAlpha(ev.baseColor, isDark ? 0.2 : 0.12);
+            const pill = document.createElement("div");
+            pill.className = "cal-pill";
+            pill.style.background = bg;
+            pill.style.color = fg;
+            pill.textContent = `${ev.artist} · ${ev.region}`;
+            pill.addEventListener("click", () => openDetailModal(ev));
+            cell.appendChild(pill);
+          });
+
+          grid.appendChild(cell);
+        }
+
+        const rem = (7 - ((firstDow + daysInMonth) % 7)) % 7;
+        for (let i = 1; i <= rem; i++) {
+          const cell = document.createElement("div");
+          cell.className = "cal-cell other";
+          cell.innerHTML = `<div class="cal-cell-top"><span class="cal-num">${i}</span></div>`;
+          grid.appendChild(cell);
+        }
+      }
+    }
+
+    // 渲染演出情报页
+    function renderAlertsView() {
+      const isDark = currentTheme === "dark";
+      const aMap = getArtistsMap();
+      const visible = remoteAlerts.filter(a => !hiddenArtists.has(a.artist));
+      document.getElementById("alertsSubmeta").textContent = `共 ${visible.length} 条近期巡演动态`;
+
+      const container = document.getElementById("alertsList");
+      container.innerHTML = "";
+      if (!visible.length) {
+        container.innerHTML = `<div class="empty">暂无新的演出情报</div>`;
         return;
       }
 
-      filtered.slice(0, 12).forEach(al => {
-        const meta = artistMap.get(al.artist) || { color: "#4f46e5" };
-        const fg = adjustColorForTheme(meta.color, isDark);
-        const bg = hexToRgba(meta.color, isDark ? 0.2 : 0.12);
-
-        const card = document.createElement("div");
-        card.className = "alert-item";
-        const parsedHint = al.extracted_count > 0 ? ` · 已自动提取 ${al.extracted_count} 场` : "";
-        card.innerHTML = `
-          <div>
-            <div class="alert-top">
-              <span class="alert-artist-pill" style="color:${fg};background:${bg}">${al.artist}</span>
+      visible.forEach(al => {
+        const meta = aMap.get(al.artist) || { color: "#5b7ea6" };
+        const fg = adjustColor(meta.color, isDark);
+        const bg = hexAlpha(meta.color, isDark ? 0.2 : 0.12);
+        const row = document.createElement("div");
+        row.className = "alert-row";
+        row.innerHTML = `
+          <div class="alert-main">
+            <div class="alert-meta">
+              <span class="alert-artist-badge" style="color:${fg};background:${bg}">${al.artist}</span>
+              <span>${al.source || ""}</span>
               <span>${al.published_at || ""}</span>
+              ${al.extracted_count > 0 ? `<span style="color:var(--green);">已同步 ${al.extracted_count} 场</span>` : ""}
             </div>
-            <div class="alert-headline" style="margin-top:6px;">${al.title}</div>
+            <div class="alert-title">${al.title}</div>
           </div>
-          <div class="alert-footer">
-            <span class="alert-source">${al.source || "情报"}${parsedHint}</span>
-            <div class="alert-actions">
-              <button class="mini-btn" data-quick-add="1">＋ 录入</button>
-              <a class="mini-btn" href="${al.url || "#"}" target="_blank" rel="noopener noreferrer">查看 ↗</a>
-            </div>
+          <div class="alert-btns">
+            <button class="btn" data-add="1">录入</button>
+            <a class="btn" href="${al.url || "#"}" target="_blank" rel="noopener noreferrer">原文 ↗</a>
           </div>
         `;
-        card.querySelector("[data-quick-add]").addEventListener("click", () => {
+        row.querySelector("[data-add]").addEventListener("click", () => {
           document.getElementById("evArtistSelect").value = al.artist;
           document.getElementById("evTour").value = al.title.slice(0, 50);
           document.getElementById("evUrl").value = al.url || "";
           openModal("addEventModal");
         });
-        body.appendChild(card);
+        container.appendChild(row);
       });
     }
 
-    function rebuildAll() {
-      const events = getMergedEvents();
-      const artistMap = getAllArtistsMap();
-      document.getElementById("totalCountBadge").textContent = `${events.length} 场公演`;
+    // 渲染底部“接下来，去现场”
+    function renderUpcoming() {
+      const isDark = currentTheme === "dark";
+      const grid = document.getElementById("upcomingGrid");
+      grid.innerHTML = "";
 
-      // 月份下拉
-      const monthJump = document.getElementById("monthJump");
-      const monthSet = new Set(["2026-11"]);
-      for (let m = 0; m < 12; m++) monthSet.add(`2027-${m}`);
-      events.forEach(e => {
-        const [y, m] = e.date.split("-").map(Number);
-        if (y && m) monthSet.add(`${y}-${m - 1}`);
-      });
-      monthJump.innerHTML = "";
-      Array.from(monthSet)
-        .map(s => s.split("-").map(Number))
-        .sort((a, b) => a[0] - b[0] || a[1] - b[1])
-        .forEach(([y, m]) => {
-          const opt = document.createElement("option");
-          opt.value = `${y}-${m}`;
-          opt.textContent = `${y}年${m + 1}月`;
-          monthJump.appendChild(opt);
-        });
+      const upcoming = getAllEvents()
+        .filter(e => e.date >= todayStr && !hiddenArtists.has(e.artist))
+        .slice(0, 3);
 
-      // 地区下拉
-      const regionSelect = document.getElementById("regionFilter");
-      const prevRegion = regionSelect.value || "ALL";
-      const regions = [...new Set(events.map(e => e.region).filter(Boolean))];
-      regionSelect.innerHTML = `<option value="ALL">全部地区</option>`;
-      regions.forEach(r => {
-        const opt = document.createElement("option");
-        opt.value = r;
-        opt.textContent = r;
-        regionSelect.appendChild(opt);
-      });
-      regionSelect.value = regions.includes(prevRegion) ? prevRegion : "ALL";
-
-      // 艺人标签
-      const artistChips = document.getElementById("artistChips");
-      artistChips.innerHTML = "";
-      const countMap = new Map();
-      events.forEach(e => countMap.set(e.artist, (countMap.get(e.artist) || 0) + 1));
-
-      const allChip = document.createElement("button");
-      allChip.className = "chip" + (selectedArtist === "ALL" ? " active" : "");
-      allChip.dataset.artist = "ALL";
-      allChip.innerHTML = `全部艺人 <span class="chip-count">${events.length}</span>`;
-      allChip.addEventListener("click", () => selectArtist("ALL"));
-      artistChips.appendChild(allChip);
-
-      artistMap.forEach((meta, name) => {
-        const cnt = countMap.get(name) || 0;
-        const btn = document.createElement("button");
-        btn.className = "chip" + (selectedArtist === name ? " active" : "");
-        btn.dataset.artist = name;
-        btn.innerHTML = `<span class="chip-dot" style="background:${meta.color}"></span>${name} <span class="chip-count">${cnt}</span>`;
-        btn.addEventListener("click", () => selectArtist(name));
-        artistChips.appendChild(btn);
-      });
-
-      // 新增演出艺人下拉
-      const evArtistSelect = document.getElementById("evArtistSelect");
-      evArtistSelect.innerHTML = "";
-      artistMap.forEach((_, name) => {
-        const opt = document.createElement("option");
-        opt.value = name;
-        opt.textContent = name;
-        evArtistSelect.appendChild(opt);
-      });
-
-      // 待搜出新场次的追踪艺人
-      const tbaGrid = document.getElementById("tbaGrid");
-      tbaGrid.innerHTML = "";
-      const tbaList = [];
-      artistMap.forEach((meta, name) => { if (!countMap.get(name)) tbaList.push(meta); });
-      document.getElementById("tbaTitle").textContent = `⏳ 持续自动监控中（${tbaList.length} 组暂未官宣新场次）`;
-      document.getElementById("tbaSection").style.display = tbaList.length ? "block" : "none";
-      tbaList.forEach(item => {
+      upcoming.forEach(ev => {
+        const fg = adjustColor(ev.baseColor, isDark);
+        const bg = hexAlpha(ev.baseColor, isDark ? 0.18 : 0.11);
+        const [, mm, dd] = ev.date.split("-");
         const card = document.createElement("div");
-        card.className = "tba-card";
-        const aliasText = item.aliases?.length ? `别名：${item.aliases.join(" / ")}` : "";
+        card.className = "up-card";
         card.innerHTML = `
-          <div class="tba-head">
-            <strong style="font-size:0.9rem;"><span class="chip-dot" style="display:inline-block;margin-right:7px;background:${item.color}"></span>${item.name}</strong>
-            <span style="font-size:0.72rem;color:var(--muted);">每日自动检索</span>
+          <div class="date-box" style="background:${bg};color:${fg}">
+            <span class="dm">${Number(mm)}月 / ${getWeekday(ev.date)}</span>
+            <span class="dd">${Number(dd)}</span>
           </div>
-          <p class="tba-note">${item.note || aliasText || "已加入自动搜索清单，新巡演公布后将自动推送至顶部情报栏。"}</p>
-        `;
-        tbaGrid.appendChild(card);
-      });
-
-      renderAlerts();
-      render();
-    }
-
-    function selectArtist(artist) {
-      selectedArtist = artist;
-      document.querySelectorAll("#artistChips .chip").forEach(el => {
-        el.classList.toggle("active", el.dataset.artist === artist);
-      });
-      if (artist !== "ALL" && currentView === "calendar") {
-        const filtered = getFilteredData();
-        const hasHere = filtered.some(e => {
-          const [y, m] = e.date.split("-").map(Number);
-          return y === currentYear && m - 1 === currentMonth;
-        });
-        if (!hasHere && filtered.length > 0) {
-          const [y, m] = filtered[0].date.split("-").map(Number);
-          currentYear = y;
-          currentMonth = m - 1;
-        }
-      }
-      renderAlerts();
-      render();
-    }
-
-    function getFilteredData() {
-      const region = document.getElementById("regionFilter").value;
-      const kw = document.getElementById("searchInput").value.trim().toLowerCase();
-      return getMergedEvents().filter(item => {
-        const matchArtist = selectedArtist === "ALL" || item.artist === selectedArtist;
-        const matchRegion = region === "ALL" || item.region === region;
-        const matchKw = !kw ||
-          item.artist.toLowerCase().includes(kw) ||
-          item.venue.toLowerCase().includes(kw) ||
-          item.region.toLowerCase().includes(kw) ||
-          item.tour.toLowerCase().includes(kw);
-        return matchArtist && matchRegion && matchKw;
-      });
-    }
-
-    function renderCalendar() {
-      const isDark = currentTheme === "dark";
-      document.getElementById("currentMonthLabel").textContent = `${currentYear}年 ${currentMonth + 1}月`;
-      document.getElementById("monthJump").value = `${currentYear}-${currentMonth}`;
-      const daysGrid = document.getElementById("daysGrid");
-      daysGrid.innerHTML = "";
-
-      const filtered = getFilteredData();
-      document.getElementById("filteredHint").textContent = `命中 ${filtered.length} 场`;
-
-      const firstDay = new Date(currentYear, currentMonth, 1).getDay();
-      const daysInMonth = new Date(currentYear, currentMonth + 1, 0).getDate();
-      const prevMonthDays = new Date(currentYear, currentMonth, 0).getDate();
-      const todayStr = formatDate(today.getFullYear(), today.getMonth(), today.getDate());
-
-      for (let i = firstDay - 1; i >= 0; i--) {
-        const cell = document.createElement("div");
-        cell.className = "day-cell other-month";
-        cell.innerHTML = `<div class="day-number">${prevMonthDays - i}</div>`;
-        daysGrid.appendChild(cell);
-      }
-
-      for (let day = 1; day <= daysInMonth; day++) {
-        const dateStr = formatDate(currentYear, currentMonth, day);
-        const cell = document.createElement("div");
-        cell.className = "day-cell" + (dateStr === todayStr ? " today" : "");
-
-        const header = document.createElement("div");
-        header.className = "day-number";
-        header.innerHTML = `<span>${day}</span>` + (dateStr === todayStr ? `<span class="today-badge">今日</span>` : "");
-        cell.appendChild(header);
-
-        filtered.filter(e => e.date === dateStr).forEach(ev => {
-          const fg = adjustColorForTheme(ev.baseColor, isDark);
-          const bg = hexToRgba(ev.baseColor, isDark ? 0.18 : 0.11);
-          const pill = document.createElement("div");
-          pill.className = "event-pill";
-          pill.style.background = bg;
-          pill.style.color = fg;
-          pill.style.borderLeftColor = fg;
-          pill.textContent = `${ev.artist} · ${ev.region}`;
-          pill.title = `${ev.artist}｜${ev.venue} (${ev.time})`;
-          pill.addEventListener("click", () => openDetailModal(ev));
-          cell.appendChild(pill);
-        });
-
-        daysGrid.appendChild(cell);
-      }
-
-      const remaining = (7 - ((firstDay + daysInMonth) % 7)) % 7;
-      for (let i = 1; i <= remaining; i++) {
-        const cell = document.createElement("div");
-        cell.className = "day-cell other-month";
-        cell.innerHTML = `<div class="day-number">${i}</div>`;
-        daysGrid.appendChild(cell);
-      }
-    }
-
-    function renderList() {
-      const isDark = currentTheme === "dark";
-      const filtered = getFilteredData();
-      document.getElementById("filteredHint").textContent = `命中 ${filtered.length} 场`;
-      const listView = document.getElementById("listView");
-      listView.innerHTML = "";
-
-      if (!filtered.length) {
-        listView.innerHTML = `<div class="empty-state">未找到符合条件的演出安排</div>`;
-        return;
-      }
-
-      const groups = new Map();
-      filtered.forEach(ev => {
-        const ym = ev.date.slice(0, 7);
-        if (!groups.has(ym)) groups.set(ym, []);
-        groups.get(ym).push(ev);
-      });
-
-      groups.forEach((events, ym) => {
-        const [y, m] = ym.split("-");
-        const section = document.createElement("div");
-        section.innerHTML = `
-          <div class="month-group-title">
-            <span>${y}年 ${Number(m)}月</span>
-            <span class="month-group-count">(${events.length} 场)</span>
+          <div class="up-info">
+            <div class="up-artist">${ev.artist}</div>
+            <div class="up-venue">${ev.region} · ${ev.venue}</div>
           </div>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--muted)" stroke-width="2"><path d="m9 18 6-6-6-6"/></svg>
         `;
-        const wrap = document.createElement("div");
-        wrap.className = "month-cards";
-
-        events.forEach(ev => {
-          const fg = adjustColorForTheme(ev.baseColor, isDark);
-          const card = document.createElement("div");
-          card.className = "list-card";
-          card.style.borderLeftColor = fg;
-          card.innerHTML = `
-            <div class="list-date" style="color:${fg}">
-              ${ev.date}<span class="list-weekday">(${getWeekday(ev.date)})</span>
-            </div>
-            <div class="list-info">
-              <div class="list-artist">
-                <span>${ev.artist}</span>
-                <span class="region-tag">${ev.region}</span>
-              </div>
-              <div class="list-tour">${ev.tour}</div>
-              <div class="list-meta">${ev.venue} &nbsp;·&nbsp; ${ev.time}</div>
-            </div>
-            <a href="${ev.url || "#"}" target="_blank" rel="noopener noreferrer" class="btn-link" onclick="event.stopPropagation()">特设网站 ↗</a>
-          `;
-          card.addEventListener("click", () => openDetailModal(ev));
-          wrap.appendChild(card);
-        });
-
-        section.appendChild(wrap);
-        listView.appendChild(section);
+        card.addEventListener("click", () => openDetailModal(ev));
+        grid.appendChild(card);
       });
+
+      const quote = document.createElement("div");
+      quote.className = "quote-card";
+      quote.innerHTML = `<p>不只是日历，<br>也是下一次见面的约定。</p><small>SEE YOU AT THE NEXT LIVE.</small>`;
+      grid.appendChild(quote);
     }
 
-    function render() {
-      const cal = document.getElementById("calendarView");
-      const list = document.getElementById("listView");
-      const nav = document.getElementById("monthNav");
-      if (currentView === "calendar") {
-        cal.style.display = "block";
-        nav.style.display = "flex";
-        list.style.display = "none";
-        renderCalendar();
-      } else {
-        cal.style.display = "none";
-        nav.style.display = "none";
-        list.style.display = "flex";
-        renderList();
-      }
+    function updateNavCounts() {
+      const all = getAllEvents();
+      document.getElementById("navFavCount").textContent = all.filter(e => favKeys.has(eventKey(e))).length;
+      document.getElementById("navAlertCount").textContent = remoteAlerts.length;
+      document.getElementById("navCustomCount").textContent = all.filter(e => e.isCustom).length;
     }
 
-    // 弹窗与导出
+    function switchNav(nav) {
+      activeNav = nav;
+      document.querySelectorAll(".nav-item").forEach(el => el.classList.toggle("active", el.dataset.nav === nav));
+
+      const labels = { calendar: "演出日历", favorites: "我的收藏", alerts: "演出情报", custom: "我的 Live" };
+      document.getElementById("breadcrumbCurrent").textContent = labels[nav];
+
+      const isAlerts = nav === "alerts";
+      document.getElementById("scheduleCard").style.display = isAlerts ? "none" : "block";
+      document.getElementById("alertsCard").style.display = isAlerts ? "block" : "none";
+      document.getElementById("filterBar").style.display = isAlerts ? "none" : "flex";
+      document.getElementById("optionsStrip").style.display = isAlerts ? "none" : "flex";
+      document.getElementById("upcomingSec").style.display = nav === "calendar" ? "block" : "none";
+
+      renderAll();
+      closeMobileSidebar();
+    }
+
+    function renderAll() {
+      updateNavCounts();
+      renderArtistChecklist();
+      renderCityDropdown();
+      renderMiniCalendar();
+      if (activeNav === "alerts") renderAlertsView();
+      else renderMainCard();
+      if (activeNav === "calendar") renderUpcoming();
+    }
+
+    function toggleFavorite(key) {
+      if (favKeys.has(key)) favKeys.delete(key);
+      else favKeys.add(key);
+      saveLocal();
+      renderAll();
+    }
+
+    // 弹窗
     function openModal(id) { document.getElementById(id).classList.add("open"); }
     function closeModal(id) { document.getElementById(id).classList.remove("open"); }
     document.querySelectorAll("[data-close]").forEach(b => b.addEventListener("click", () => closeModal(b.dataset.close)));
@@ -1578,36 +2301,40 @@
 
     function openDetailModal(ev) {
       activeModalEvent = ev;
-      const isDark = currentTheme === "dark";
-      const fg = adjustColorForTheme(ev.baseColor, isDark);
-      const tag = document.getElementById("modalRegion");
-      tag.textContent = ev.region;
-      tag.style.color = fg;
-      tag.style.background = hexToRgba(ev.baseColor, isDark ? 0.2 : 0.12);
-      document.getElementById("modalArtist").textContent = ev.artist;
-      document.getElementById("modalTour").textContent = ev.tour;
-      document.getElementById("modalDate").textContent = `${ev.date}（周${getWeekday(ev.date)}）`;
-      document.getElementById("modalTime").textContent = ev.time || "详见特設サイト";
-      document.getElementById("modalVenue").textContent = ev.venue;
-      document.getElementById("modalRegionText").textContent = ev.region;
-      document.getElementById("modalUrl").href = ev.url || "#";
-      document.getElementById("modalDeleteBtn").style.display = ev.isCustom ? "inline-flex" : "none";
+      const key = eventKey(ev);
+      document.getElementById("mdArtist").textContent = ev.artist;
+      document.getElementById("mdTour").textContent = ev.tour;
+      document.getElementById("mdDate").textContent = `${ev.date}（周${getWeekday(ev.date)}）`;
+      document.getElementById("mdTime").textContent = ev.time || "详见特设网站";
+      document.getElementById("mdVenue").textContent = ev.venue;
+      document.getElementById("mdCity").textContent = ev.region;
+      document.getElementById("mdUrl").href = ev.url || "#";
+      document.getElementById("mdStar").textContent = favKeys.has(key) ? "已收藏" : "收藏";
+      document.getElementById("mdDelete").style.display = ev.isCustom ? "inline-flex" : "none";
       openModal("detailModal");
     }
 
-    document.getElementById("modalDeleteBtn").addEventListener("click", () => {
+    document.getElementById("mdStar").addEventListener("click", () => {
+      if (!activeModalEvent) return;
+      const key = eventKey(activeModalEvent);
+      toggleFavorite(key);
+      document.getElementById("mdStar").textContent = favKeys.has(key) ? "已收藏" : "收藏";
+    });
+
+    document.getElementById("mdDelete").addEventListener("click", () => {
       if (!activeModalEvent) return;
       const key = eventKey(activeModalEvent);
       localEvents = localEvents.filter(e => eventKey(e) !== key);
-      saveLocalState();
+      saveLocal();
       closeModal("detailModal");
-      rebuildAll();
-      showToast("已删除该条自定义演出");
+      renderAll();
+      showToast("已删除");
     });
 
+    // ICS 导出
     function buildIcs(events) {
-      const lines = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Japan Live Calendar//ZH"];
-      events.forEach((ev, idx) => {
+      const lines = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//YinLi//ZH"];
+      events.forEach((ev, i) => {
         const ymd = ev.date.replace(/-/g, "");
         const m = (ev.time || "").match(/開演\s*(\d{2}):(\d{2})/);
         const dt = m
@@ -1615,11 +2342,11 @@
           : `DTSTART;VALUE=DATE:${ymd}\r\nDTEND;VALUE=DATE:${ymd}`;
         lines.push(
           "BEGIN:VEVENT",
-          `UID:jp-live-${ymd}-${idx}@calendar`,
+          `UID:yinli-${ymd}-${i}@live`,
           dt,
           `SUMMARY:${ev.artist} - ${ev.tour}`,
           `LOCATION:${ev.region} ${ev.venue}`,
-          `DESCRIPTION:${ev.time || ""}\\n特设网站: ${ev.url || ""}`,
+          `DESCRIPTION:${ev.time || ""}\\n${ev.url || ""}`,
           `URL:${ev.url || ""}`,
           "END:VEVENT"
         );
@@ -1628,43 +2355,35 @@
       return lines.join("\r\n");
     }
 
-    function downloadFile(content, filename, mime) {
+    function downloadFile(content, name, mime) {
       const blob = new Blob([content], { type: mime });
       const a = document.createElement("a");
       a.href = URL.createObjectURL(blob);
-      a.download = filename;
+      a.download = name;
       a.click();
       URL.revokeObjectURL(a.href);
     }
 
-    document.getElementById("modalExportIcs").addEventListener("click", () => {
-      if (!activeModalEvent) return;
-      downloadFile(buildIcs([activeModalEvent]), `${activeModalEvent.date}_${activeModalEvent.artist}.ics`, "text/calendar;charset=utf-8");
+    document.getElementById("mdIcs").addEventListener("click", () => {
+      if (activeModalEvent) downloadFile(buildIcs([activeModalEvent]), `${activeModalEvent.date}_${activeModalEvent.artist}.ics`, "text/calendar;charset=utf-8");
     });
 
-    // 新增艺人（仅需名称）
-    document.getElementById("btnAddArtist").addEventListener("click", () => openModal("addArtistModal"));
-    document.getElementById("addArtistForm").addEventListener("submit", e => {
-      e.preventDefault();
-      const name = document.getElementById("arName").value.trim();
-      if (!name) return;
-      const aliases = document.getElementById("arAliases").value
-        .split(/[,，]/).map(s => s.trim()).filter(Boolean);
-      const newAr = { name, aliases, color: document.getElementById("arColor").value, note: "" };
-      localArtists = localArtists.filter(a => a.name !== name);
-      localArtists.push(newAr);
-      saveLocalState();
-      e.target.reset();
-      closeModal("addArtistModal");
-      rebuildAll();
-      showToast(`已加入追踪：${name}（导出 artists.json 上传即可触发云端搜索）`);
-    });
+    function exportCurrentIcs() {
+      const evs = getFilteredEvents();
+      if (!evs.length) return showToast("暂无可导出的场次");
+      downloadFile(buildIcs(evs), `jpop-live-${evs.length}.ics`, "text/calendar;charset=utf-8");
+      showToast(`已导出 ${evs.length} 场演出`);
+    }
+    document.getElementById("btnExportIcsTop").addEventListener("click", exportCurrentIcs);
+    document.getElementById("btnExportIcsModal").addEventListener("click", exportCurrentIcs);
 
-    // 新增演出
+    // 新增演出与艺人
     document.getElementById("btnAddEvent").addEventListener("click", () => openModal("addEventModal"));
+    document.getElementById("btnAddArtistSide").addEventListener("click", () => openModal("addArtistModal"));
+
     document.getElementById("addEventForm").addEventListener("submit", e => {
       e.preventDefault();
-      const newEv = {
+      const ev = {
         artist: document.getElementById("evArtistSelect").value.trim(),
         tour: document.getElementById("evTour").value.trim(),
         date: document.getElementById("evDate").value,
@@ -1673,175 +2392,188 @@
         time: document.getElementById("evTime").value.trim() || "详见特設サイト",
         url: document.getElementById("evUrl").value.trim() || "#"
       };
-      if (new Set(getMergedEvents().map(eventKey)).has(eventKey(newEv))) {
-        showToast("已存在同艺人、同日期、同场馆的记录");
-        return;
-      }
-      localEvents.push(newEv);
-      saveLocalState();
+      if (new Set(getAllEvents().map(eventKey)).has(eventKey(ev))) return showToast("该场次已存在");
+      localEvents.push(ev);
+      saveLocal();
       e.target.reset();
       closeModal("addEventModal");
-      const [y, m] = newEv.date.split("-").map(Number);
-      currentYear = y;
-      currentMonth = m - 1;
-      rebuildAll();
-      showToast(`已新增：${newEv.artist} (${newEv.date})`);
+      renderAll();
+      showToast("已保存演出");
     });
 
-    // 导入 / 导出
-    document.getElementById("btnImportExport").addEventListener("click", () => openModal("importExportModal"));
+    document.getElementById("addArtistForm").addEventListener("submit", e => {
+      e.preventDefault();
+      const name = document.getElementById("arName").value.trim();
+      if (!name) return;
+      const aliases = document.getElementById("arAliases").value.split(/[,，]/).map(s => s.trim()).filter(Boolean);
+      const color = document.getElementById("arColor").value;
+      localArtists = localArtists.filter(a => a.name !== name);
+      localArtists.push({ name, aliases, color });
+      hiddenArtists.delete(name);
+      saveLocal();
+      e.target.reset();
+      closeModal("addArtistModal");
+      renderAll();
+      showToast(`已添加 ${name}`);
+    });
 
-    function parseImportPayload(raw) {
-      const text = raw.trim();
-      if (!text) return { artists: [], events: [] };
-      if (text.startsWith("{") || text.startsWith("[")) {
-        const parsed = JSON.parse(text);
-        if (Array.isArray(parsed)) return { artists: [], events: parsed };
-        return { artists: parsed.artists || [], events: parsed.events || [] };
-      }
-      const events = [];
-      text.split(/\r?\n/).map(l => l.trim()).filter(Boolean).forEach(line => {
-        if (/^(artist|艺人)/i.test(line)) return;
-        const cols = line.includes("\t") ? line.split("\t") : line.split(",");
-        if (cols.length < 5) return;
-        const [artist, tour, date, region, venue, time, url] = cols.map(c => c.trim().replace(/^"|"$/g, ""));
-        if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) return;
-        events.push({ artist, tour: tour || `${artist} Live`, date, region: region || "日本", venue, time: time || "详见特設サイト", url: url || "#" });
-      });
-      return { artists: [], events };
-    }
-
-    document.getElementById("importFileInput").addEventListener("change", e => {
-      const file = e.target.files[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = () => { document.getElementById("importTextArea").value = reader.result; };
-      reader.readAsText(file, "utf-8");
+    // 导入与导出弹窗
+    document.getElementById("btnImportExport").addEventListener("click", () => openModal("ioModal"));
+    document.getElementById("importFile").addEventListener("change", e => {
+      const f = e.target.files[0];
+      if (!f) return;
+      const r = new FileReader();
+      r.onload = () => { document.getElementById("importText").value = r.result; };
+      r.readAsText(f, "utf-8");
     });
 
     document.getElementById("btnDoImport").addEventListener("click", () => {
+      const raw = document.getElementById("importText").value.trim();
+      if (!raw) return;
       try {
-        const payload = parseImportPayload(document.getElementById("importTextArea").value);
-        const existingKeys = new Set(getMergedEvents().map(eventKey));
-        let added = 0, skipped = 0;
-        payload.artists.forEach(a => {
-          if (a.name && !getAllArtistsMap().has(a.name)) localArtists.push(a);
-        });
-        payload.events.forEach(ev => {
-          if (!ev.artist || !ev.date || !ev.venue) return;
-          const k = eventKey(ev);
-          if (existingKeys.has(k)) skipped++;
-          else {
-            localEvents.push({
-              artist: ev.artist, tour: ev.tour || `${ev.artist} Live`, date: ev.date,
-              region: ev.region || "日本", venue: ev.venue, time: ev.time || "详见特設サイト", url: ev.url || "#"
-            });
-            existingKeys.add(k);
+        let artists = [], events = [];
+        if (raw.startsWith("{") || raw.startsWith("[")) {
+          const p = JSON.parse(raw);
+          if (Array.isArray(p)) events = p;
+          else { artists = p.artists || []; events = p.events || []; }
+        } else {
+          raw.split(/\r?\n/).forEach(line => {
+            const cols = (line.includes("\t") ? line.split("\t") : line.split(",")).map(c => c.trim().replace(/^"|"$/g, ""));
+            if (cols.length >= 5 && /^\d{4}-\d{2}-\d{2}$/.test(cols[2])) {
+              events.push({ artist: cols[0], tour: cols[1] || `${cols[0]} Live`, date: cols[2], region: cols[3], venue: cols[4], time: cols[5] || "详见特設サイト", url: cols[6] || "#" });
+            }
+          });
+        }
+        const existing = new Set(getAllEvents().map(eventKey));
+        let added = 0;
+        artists.forEach(a => { if (a.name && !getArtistsMap().has(a.name)) localArtists.push(a); });
+        events.forEach(ev => {
+          if (ev.artist && ev.date && ev.venue && !existing.has(eventKey(ev))) {
+            localEvents.push(ev);
+            existing.add(eventKey(ev));
             added++;
           }
         });
-        saveLocalState();
-        document.getElementById("importTextArea").value = "";
-        closeModal("importExportModal");
-        rebuildAll();
-        showToast(`导入完成：新增 ${added} 场，跳过重复 ${skipped} 场`);
+        saveLocal();
+        document.getElementById("importText").value = "";
+        closeModal("ioModal");
+        renderAll();
+        showToast(`已导入 ${added} 场演出`);
       } catch {
-        showToast("解析失败，请检查 JSON 或 CSV 格式");
+        showToast("格式无法解析，请检查 JSON 或 CSV");
       }
     });
 
     document.getElementById("btnClearLocal").addEventListener("click", () => {
-      if (!confirm("确定清空所有本地新增/导入的数据吗？")) return;
+      if (!confirm("确定清空所有本地新增与导入记录？")) return;
       localArtists = [];
       localEvents = [];
-      saveLocalState();
-      selectedArtist = "ALL";
-      closeModal("importExportModal");
-      rebuildAll();
-      showToast("已恢复到云端/基准数据");
+      saveLocal();
+      closeModal("ioModal");
+      renderAll();
+      showToast("已恢复默认数据");
     });
 
     document.getElementById("btnExportArtists").addEventListener("click", () => {
-      const list = Array.from(getAllArtistsMap().values()).map(({ name, aliases, color }) => ({
-        name, aliases: aliases || [], color
-      }));
-      downloadFile(JSON.stringify(list, null, 2), "artists.json", "application/json;charset=utf-8");
-      showToast("已导出 artists.json（上传覆盖到仓库即可自动开搜）");
+      const data = Array.from(getArtistsMap().values()).map(({ name, aliases, color }) => ({ name, aliases: aliases || [], color }));
+      downloadFile(JSON.stringify(data, null, 2), "artists.json", "application/json;charset=utf-8");
     });
 
-    document.getElementById("btnExportJson").addEventListener("click", () => {
-      const exportObj = {
+    document.getElementById("btnExportConcerts").addEventListener("click", () => {
+      const obj = {
         updated_at: new Date().toISOString().slice(0, 16).replace("T", " "),
-        artists: Array.from(getAllArtistsMap().values()),
-        events: getMergedEvents().map(({ artist, tour, date, region, venue, time, url }) => ({
-          artist, tour, date, region, venue, time, url
-        })),
+        artists: Array.from(getArtistsMap().values()),
+        events: getAllEvents().map(({ artist, tour, date, region, venue, time, url }) => ({ artist, tour, date, region, venue, time, url })),
         news_alerts: remoteAlerts
       };
-      downloadFile(JSON.stringify(exportObj, null, 2), "concerts.json", "application/json;charset=utf-8");
-      showToast("已导出完整 concerts.json");
+      downloadFile(JSON.stringify(obj, null, 2), "concerts.json", "application/json;charset=utf-8");
     });
 
-    document.getElementById("btnExportFilteredIcs").addEventListener("click", () => {
-      const filtered = getFilteredData();
-      if (!filtered.length) return showToast("当前筛选为空");
-      downloadFile(buildIcs(filtered), `japan-live-${filtered.length}shows.ics`, "text/calendar;charset=utf-8");
-      showToast(`已导出 ${filtered.length} 场演出到 .ics`);
+    // 侧边栏与常规交互
+    function closeMobileSidebar() {
+      document.getElementById("sidebar").classList.remove("open");
+      document.getElementById("sidebarBackdrop").classList.remove("open");
+    }
+    document.getElementById("mobileMenuBtn").addEventListener("click", () => {
+      document.getElementById("sidebar").classList.add("open");
+      document.getElementById("sidebarBackdrop").classList.add("open");
+    });
+    document.getElementById("sidebarBackdrop").addEventListener("click", closeMobileSidebar);
+
+    document.querySelectorAll(".nav-item").forEach(el => el.addEventListener("click", () => switchNav(el.dataset.nav)));
+
+    document.getElementById("btnToggleAllArtists").addEventListener("click", () => {
+      const aMap = getArtistsMap();
+      if (hiddenArtists.size === 0) aMap.forEach((_, name) => hiddenArtists.add(name));
+      else hiddenArtists.clear();
+      renderAll();
     });
 
-    // 交互绑定
-    document.getElementById("btnThemeToggle").addEventListener("click", () => {
-      applyTheme(currentTheme === "dark" ? "light" : "dark");
-      renderAlerts();
-      render();
+    document.getElementById("miniPrev").addEventListener("click", () => {
+      miniMonth--; if (miniMonth < 0) { miniMonth = 11; miniYear--; }
+      renderMiniCalendar();
+    });
+    document.getElementById("miniNext").addEventListener("click", () => {
+      miniMonth++; if (miniMonth > 11) { miniMonth = 0; miniYear++; }
+      renderMiniCalendar();
     });
 
-    document.getElementById("alertsToggle").addEventListener("click", () => {
-      alertsCollapsed = !alertsCollapsed;
-      document.getElementById("alertsBody").classList.toggle("collapsed", alertsCollapsed);
-      document.getElementById("alertsToggleHint").textContent = alertsCollapsed ? "展开 ▼" : "收起 ▲";
-    });
-
-    document.getElementById("btnRefresh").addEventListener("click", () => syncRemoteJson(true));
     document.getElementById("prevMonth").addEventListener("click", () => {
-      currentMonth--;
-      if (currentMonth < 0) { currentMonth = 11; currentYear--; }
-      render();
+      currentMonth--; if (currentMonth < 0) { currentMonth = 11; currentYear--; }
+      miniYear = currentYear; miniMonth = currentMonth;
+      renderMiniCalendar(); renderMainCard();
     });
     document.getElementById("nextMonth").addEventListener("click", () => {
-      currentMonth++;
-      if (currentMonth > 11) { currentMonth = 0; currentYear++; }
-      render();
+      currentMonth++; if (currentMonth > 11) { currentMonth = 0; currentYear++; }
+      miniYear = currentYear; miniMonth = currentMonth;
+      renderMiniCalendar(); renderMainCard();
     });
-    document.getElementById("monthJump").addEventListener("change", e => {
-      const [y, m] = e.target.value.split("-").map(Number);
-      currentYear = y; currentMonth = m;
-      render();
-    });
-    document.getElementById("btnCalendarView").addEventListener("click", e => {
-      currentView = "calendar";
-      e.target.classList.add("active");
-      document.getElementById("btnListView").classList.remove("active");
-      render();
-    });
-    document.getElementById("btnListView").addEventListener("click", e => {
-      currentView = "list";
-      e.target.classList.add("active");
-      document.getElementById("btnCalendarView").classList.remove("active");
-      render();
-    });
-    document.getElementById("regionFilter").addEventListener("change", render);
-    document.getElementById("searchInput").addEventListener("input", render);
-    document.getElementById("resetBtn").addEventListener("click", () => {
-      document.getElementById("regionFilter").value = "ALL";
-      document.getElementById("searchInput").value = "";
-      selectArtist("ALL");
+    document.getElementById("todayBtn").addEventListener("click", () => {
+      currentYear = miniYear = today.getFullYear();
+      currentMonth = miniMonth = today.getMonth();
+      renderMiniCalendar(); renderMainCard();
     });
 
-    // 初始化
+    document.getElementById("btnMonthView").addEventListener("click", e => {
+      viewMode = "month";
+      e.currentTarget.classList.add("active");
+      document.getElementById("btnListView").classList.remove("active");
+      renderMainCard();
+    });
+    document.getElementById("btnListView").addEventListener("click", e => {
+      viewMode = "list";
+      e.currentTarget.classList.add("active");
+      document.getElementById("btnMonthView").classList.remove("active");
+      renderMainCard();
+    });
+
+    document.getElementById("btnThemeToggle").addEventListener("click", () => {
+      applyTheme(currentTheme === "dark" ? "light" : "dark");
+      renderAll();
+    });
+    document.getElementById("btnRefresh").addEventListener("click", () => syncRemote(true));
+    document.getElementById("btnRefreshAlerts").addEventListener("click", () => syncRemote(true));
+
+    ["yearFilter", "areaFilter", "cityFilter", "chkCnHol", "chkJpHol"].forEach(id => {
+      document.getElementById(id).addEventListener("change", () => {
+        if (id === "areaFilter") renderCityDropdown();
+        renderMainCard();
+      });
+    });
+    document.getElementById("searchInput").addEventListener("input", renderMainCard);
+
+    // 快捷键 `/` 聚焦搜索框
+    document.addEventListener("keydown", e => {
+      if (e.key === "/" && !/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)) {
+        e.preventDefault();
+        document.getElementById("searchInput").focus();
+      }
+    });
+
+    // 启动
     applyTheme(currentTheme);
-    rebuildAll();
-    syncRemoteJson(false);
+    renderAll();
+    syncRemote(false);
   </script>
 </body>
 </html>
