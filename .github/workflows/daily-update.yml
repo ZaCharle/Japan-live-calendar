@@ -21,7 +21,7 @@ jobs:
         with:
           python-version: "3.11"
       - name: Install dependencies
-        run: pip install requests beautifulsoup4
+        run: pip install requests beautifulsoup4 googlenewsdecoder
       - name: Run concert updater
         run: |
           if [ -f "scripts/auto_search.py" ]; then
@@ -39,5 +39,3 @@ jobs:
           git add -A concerts.json scripts/
           git diff --cached --quiet || git commit -m "chore: daily auto update concerts"
           git push
-      - name: Install dependencies
-        run: pip install requests beautifulsoup4 googlenewsdecoder
