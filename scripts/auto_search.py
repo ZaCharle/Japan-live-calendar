@@ -9,7 +9,10 @@ from urllib.parse import quote_plus, urlparse
 
 import requests
 from bs4 import BeautifulSoup
-from googlenewsdecoder import new_decoderv1
+try:
+    from googlenewsdecoder import gnewsdecoder as _decode_gnews
+except ImportError:
+    from googlenewsdecoder import new_decoderv1 as _decode_gnews
 
 ARTISTS_FILE = Path("artists.json")
 DATA_FILE = Path("concerts.json")
@@ -107,8 +110,8 @@ def decode_gnews_url(url: str) -> str:
     if "news.google.com" not in url:
         return url
     try:
-        res = new_decoderv1(url, interval=0.5)
-        if isinstance(res, dict) and res.get("status") and res.get("decoded_url"):
+        res = _decode_gnews(url, interval=0.5)
+        if isinstance(res, dict) and (res.get("success") or res.get("status")) and res.get("decoded_url"):
             return res["decoded_url"]
     except Exception as exc:
         print(f"  [WARN] 解码 Google News URL 失败: {exc}")
