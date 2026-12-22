@@ -2,6 +2,7 @@ import email.utils
 import json
 import re
 import time
+import unicodedata
 import xml.etree.ElementTree as ET
 from datetime import datetime, timezone, timedelta
 from pathlib import Path
@@ -40,21 +41,22 @@ LIVE_KEYWORDS = (
     "ドーム", "アリーナ", "武道館", "スタジアム", "ホール", "フェス", "周年", "20th", "10th"
 )
 
-# 标题含这些词的属于现场回顾、电影上映、访谈或周边，不进正文解析
+# 跳过回顾、榜单、映像发行、电影上映、电视播出、MV 等非新巡演官宣
 SKIP_TITLE_KEYWORDS = (
     "ライブレポート", "ライブレポ", "レポ】", "完走", "千秋楽", "振り返",
     "サプライズ登場", "映画館", "上映会", "限定上映", "ディレイビューイング",
-    "ライブビューイング", "blu-ray", "dvd", "最新号", "インタビュー", "軌跡", "対談", "ダイジェスト"
+    "ライブビューイング", "blu-ray", "dvd", "最新号", "インタビュー", "軌跡",
+    "対談", "ダイジェスト", "チャート", "放送決定", "映像作品", "ライブ映像",
+    "ライヴ映像", "過去ライヴ", "主題歌", "mv公開", "ミュージックビデオ", "グッズ"
 )
 
 ANNOUNCE_BOOST_KEYWORDS = (
-    "開催決定", "追加公演", "ツアー開催", "ツアー決定", "ワンマン", "日程", "スケジュール", "2days", "発表"
+    "追加公演", "開催決定", "ツアー開催", "ツアー決定", "ワンマン", "日程", "スケジュール", "2days", "発表"
 )
 
-# 仅在行本身是抽票/发专时间说明时跳过
 TICKET_ONLY_LINE = (
     "受付期間", "先行受付", "抽選受付", "一般発売", "販売開始", "申込期間",
-    "応募期間", "締切", "当落", "発売日", "リリース日", "配信開始", "放送日時"
+    "応募期間", "締切", "当落", "発売日", "リリース日", "配信開始", "放送日時", "オンエア"
 )
 
 OVERSEAS_VENUE_WORDS = (
@@ -62,18 +64,17 @@ OVERSEAS_VENUE_WORDS = (
     "シンガポール", "ジャカルタ", "マニラ", "ニューヨーク", "ロサンゼルス", "ロンドン", "パリ"
 )
 
-# 优先选择直接 HTTP 200 的日音媒体；natalie/rockinon 放次优并走 Playwright 兜底
 FAST_DOMAINS = (
     "oricon.co.jp", "mikiki.tokyo.jp", "barks.jp", "ototoy.jp",
     "spice.eplus.jp", "billboard-japan.com", "thefirsttimes.jp",
-    "realsound.jp", "skream.jp", "bezzy.jp", "prtimes.jp"
+    "realsound.jp", "skream.jp", "bezzy.jp", "prtimes.jp", "prtimes.com"
 )
 BROWSER_DOMAINS = ("natalie.mu", "rockinon.com")
 ALL_PARSE_DOMAINS = FAST_DOMAINS + BROWSER_DOMAINS
 
 FAST_SOURCES = (
     "オリコン", "oricon", "mikiki", "barks", "ototoy", "spice",
-    "billboard", "first times", "realsound", "リアルサウンド", "skream", "bezzy", "pr times"
+    "billboard", "first times", "realsound", "リアルサウンド", "skream", "bezzy"
 )
 BROWSER_SOURCES = ("ナタリー", "rockin", "ロッキン")
 
@@ -82,7 +83,7 @@ IGNORE_LINK_DOMAINS = (
     "youtube.com", "youtu.be", "tiktok.com", "line.me", "open.spotify.com",
     "music.apple.com", "amazon.co.jp", "tower.jp", "hmv.co.jp", "google.com",
     "yahoo.co.jp", "oricon.co.jp", "ototoy.jp", "barks.jp", "mikiki.tokyo.jp",
-    "realsound.jp", "thefirsttimes.jp", "barks.jp", "bezzy.jp"
+    "realsound.jp", "thefirsttimes.jp", "bezzy.jp", "skream.jp"
 )
 
 PREF_LIST = [
@@ -106,7 +107,7 @@ for s in PREF_SHORT:
 
 PREF_FULL_REGEX = re.compile(
     r"(?:" + "|".join(re.escape(full) for full, _ in PREF_LIST) + r"|"
-    + "|".join(re.escape(short) + r"(?=[・\s/ ])" for short in PREF_SHORT) + r")"
+    + "|".join(re.escape(short) + r"(?=[・\s/])" for short in PREF_SHORT) + r")"
 )
 
 KNOWN_VENUE_REGION = {
@@ -140,25 +141,25 @@ KNOWN_VENUE_REGION = {
 }
 KNOWN_VENUES_SORTED = sorted(KNOWN_VENUE_REGION.keys(), key=len, reverse=True)
 
-# 日期匹配（支持 2027年4月14、15日 / 2027年4月14日（水）と15日（木） / 4月14日（水）等）
+# 均针对 NFKC 归一化后的文本匹配（全角括号/数字已转为半角）
 DATE_FULL_RANGE_RE = re.compile(
-    r"(202[6-9])\s*[年./\-]\s*(\d{1,2})\s*[月./\-]\s*(\d{1,2})\s*[、・,/＆&と〜～\-]\s*(\d{1,2})\s*日?"
+    r"(202[6-9])\s*[年./\-]\s*(\d{1,2})\s*[月./\-]\s*(\d{1,2})\s*[、・,/&と~〜\-]\s*(\d{1,2})\s*日?"
 )
 DATE_FULL_RE = re.compile(r"(202[6-9])\s*[年./\-]\s*(\d{1,2})\s*[月./\-]\s*(\d{1,2})\s*日?")
 DATE_MD_RANGE_RE = re.compile(
-    r"(?<!\d)(\d{1,2})\s*月\s*(\d{1,2})\s*[、・,/＆&と〜～\-]\s*(\d{1,2})\s*日"
+    r"(?<!\d)(\d{1,2})\s*月\s*(\d{1,2})\s*[、・,/&と~〜\-]\s*(\d{1,2})\s*日"
 )
 DATE_MD_RE = re.compile(r"(?<!\d)(\d{1,2})\s*[月/]\s*(\d{1,2})\s*日?")
-WEEKDAY_LEAD_RE = re.compile(r"^\s*[（(\[【][月火水木金土日祝・/]+?[）)\]】]")
+WEEKDAY_LEAD_RE = re.compile(r"^\s*[(\[【][月火水木金土日祝・/]+?[)\]】]")
 EXTRA_DAY_RE = re.compile(
-    r"^\s*(?:[、・,/＆&と〜～\-－]|\s+)\s*(?:(\d{1,2})\s*[月/]\s*)?(\d{1,2})\s*日(?:\s*[（(\[【][月火水木金土日祝・/]+?[）)\]】])?"
+    r"^\s*[、・,/&と~〜\-]\s*(?:(\d{1,2})\s*[月/]\s*)?(\d{1,2})(?:\s*日|\s*[(\[【][月火水木金土日祝・/]+?[)\]】])(?:\s*[(\[【][月火水木金土日祝・/]+?[)\]】])?"
 )
 TIME_RE = re.compile(
-    r"(?:開場|OPEN)\s*[:：]?\s*(\d{1,2}:\d{2}).{0,18}?(?:開演|START)\s*[:：]?\s*(\d{1,2}:\d{2})",
+    r"(?:開場|OPEN)\s*:?\s*(\d{1,2}:\d{2}).{0,18}?(?:開演|START)\s*:?\s*(\d{1,2}:\d{2})",
     re.IGNORECASE,
 )
 VENUE_EXTRACT_RE = re.compile(
-    r"([^\s、。・「」\[\]【】()（）:：にでのをはが]{2,28}?(?:ドーム|アリーナ|ホール|スタジアム|メッセ|会館|劇場|体育館|"
+    r"([^\s、。・「」\[\]【】():にでのをはが]{2,28}?(?:ドーム|アリーナ|ホール|スタジアム|メッセ|会館|劇場|体育館|"
     r"ガーデン|Zepp[^\s、。]*|Billboard[^\s、。]*|QUATTRO|シアター|展示館|センター|きたえーる|"
     r"ビッグハット|ハレノワ|hitaru|サンパレス|歌劇座|グランシアタ|武道館|城ホール))",
     re.IGNORECASE,
@@ -166,7 +167,7 @@ VENUE_EXTRACT_RE = re.compile(
 
 
 class BrowserFetcher:
-    """仅在 requests 遭遇 403/405 时懒加载 Playwright Chromium"""
+    """仅在 requests 遭遇 403/405 时懒加载 Playwright Chromium，并等待 WAF 跳转完成"""
     def __init__(self):
         self._pw = None
         self._browser = None
@@ -177,16 +178,34 @@ class BrowserFetcher:
         try:
             if self._browser is None:
                 self._pw = sync_playwright().start()
-                self._browser = self._pw.chromium.launch(headless=True)
+                self._browser = self._pw.chromium.launch(
+                    headless=True,
+                    args=["--disable-blink-features=AutomationControlled"],
+                )
             context = self._browser.new_context(
                 user_agent=HEADERS["User-Agent"],
                 locale="ja-JP",
+                viewport={"width": 1280, "height": 800},
             )
             page = context.new_page()
-            page.goto(url, wait_until="domcontentloaded", timeout=22000)
-            page.wait_for_timeout(1200)
+            page.add_init_script("Object.defineProperty(navigator, 'webdriver', {get: () => undefined})")
+            page.goto(url, wait_until="domcontentloaded", timeout=25000)
+
+            selector = ".NA_article_body" if "natalie.mu" in url else "article, main"
+            try:
+                page.wait_for_selector(selector, timeout=14000)
+            except Exception:
+                try:
+                    page.wait_for_load_state("networkidle", timeout=6000)
+                except Exception:
+                    pass
+
             html = page.content()
+            title = (page.title() or "").strip()
             context.close()
+            if len(html) < 2500 or not title:
+                print(f"  [PW BLOCKED/EMPTY] ({url}) len={len(html)} title={title!r}")
+                return None
             return html
         except Exception as exc:
             print(f"  [PW ERR] ({url}): {exc}")
@@ -203,7 +222,8 @@ class BrowserFetcher:
 
 
 def norm_text(s: str) -> str:
-    return re.sub(r"[\s ・\-_!！?？「」『』()（）\[\]【】]+", "", s or "").lower()
+    s = unicodedata.normalize("NFKC", s or "")
+    return re.sub(r"[\s・\-_!?「」『』()\[\]【】]+", "", s).lower()
 
 
 def valid_future_date(y: int, m: int, d: int, today_str: str) -> str | None:
@@ -230,31 +250,28 @@ def decode_gnews_url(url: str) -> str:
 
 
 def clean_venue_tail(text: str) -> str:
-    s = re.sub(r"^[\s ・/：:－\-にでのをはが]+", "", text).strip()
+    s = re.sub(r"^[\s・/:\-にでのをはが]+", "", text).strip()
     cut_patterns = [
         r"この予定をカレンダーに登録する.*",
-        r"(?:開場|OPEN|開演|START)\s*[:：]?\s*\d{1,2}:\d{2}.*",
-        r"[※＊].*",
+        r"(?:開場|OPEN|開演|START)\s*:?\s*\d{1,2}:\d{2}.*",
+        r"[※*].*",
         r"(?:料金|チケット|前売|出演|ゲスト|詳細|問|INFO|登録|にて開催|で開催|公演を|を行う).*",
         r"https?://.*",
     ]
     for pat in cut_patterns:
         s = re.sub(pat, "", s, flags=re.IGNORECASE).strip()
     s = re.sub(r"\s{2,}.*$", "", s).strip()
-    return s.rstrip("・/、。-－:：にで ")
+    return s.rstrip("・/、。-:にで ")
 
 
 def find_venue_and_region(chunk: str) -> tuple[str, str]:
-    """从文本片段中提取日本场馆与都道府县（优先精准命中日本主流场馆词典）"""
     if not chunk:
         return "", ""
-
-    # 1) 精准匹配日本主流场馆名（不怕句子里顺带出现“バンコク”或助词）
+    low = chunk.lower()
     for vname in KNOWN_VENUES_SORTED:
-        if vname.lower() in chunk.lower():
+        if vname.lower() in low:
             return vname, KNOWN_VENUE_REGION[vname]
 
-    # 2) 按都道府县前缀提取（如 神奈川県・ぴあアリーナMM / 東京都 東京ドーム）
     pm = PREF_FULL_REGEX.search(chunk)
     if pm:
         region = PREF_TO_SHORT.get(pm.group(0), pm.group(0))
@@ -262,7 +279,6 @@ def find_venue_and_region(chunk: str) -> tuple[str, str]:
         if 2 <= len(venue) <= 40 and "。" not in venue and not any(o in venue for o in OVERSEAS_VENUE_WORDS):
             return venue, region
 
-    # 3) 兜底按常见场馆后缀正则提取
     vm = VENUE_EXTRACT_RE.search(chunk)
     if vm:
         venue = clean_venue_tail(vm.group(1))
@@ -296,19 +312,18 @@ def extract_block_lines(body: BeautifulSoup) -> list[str]:
             continue
         raw = el.get_text(" ", strip=False)
         for seg in raw.splitlines():
-            clean = re.sub(r"[ \t\r\f\v\u3000]+", " ", seg).strip()
+            clean = unicodedata.normalize("NFKC", seg)
+            clean = re.sub(r"[ \t\r\f\v]+", " ", clean).strip()
             if clean:
                 lines.append(clean)
     return lines
 
 
 def extract_dates_from_line(line: str, current_year: int, today_str: str, allow_rollover: bool) -> tuple[list[str], str, str, int]:
-    """返回 (dates_found, before_date_text, after_date_text, updated_year)"""
     dates = []
     before, after = "", ""
     new_year = current_year
 
-    # 1) 2027年4月14、15日
     m = DATE_FULL_RANGE_RE.search(line)
     if m:
         y, mo, d1, d2 = int(m.group(1)), int(m.group(2)), int(m.group(3)), int(m.group(4))
@@ -319,7 +334,6 @@ def extract_dates_from_line(line: str, current_year: int, today_str: str, allow_
                 dates.append(ds)
         return dates, line[:m.start()], line[m.end():], new_year
 
-    # 2) 2027年4月14日（水）...
     m = DATE_FULL_RE.search(line)
     if m:
         y, mo, d = int(m.group(1)), int(m.group(2)), int(m.group(3))
@@ -329,7 +343,6 @@ def extract_dates_from_line(line: str, current_year: int, today_str: str, allow_
             dates.append(ds)
         before, after = line[:m.start()], line[m.end():]
     else:
-        # 3) 4月14、15日（无年份）
         m = DATE_MD_RANGE_RE.search(line)
         if m:
             mo, d1, d2 = int(m.group(1)), int(m.group(2)), int(m.group(3))
@@ -342,7 +355,6 @@ def extract_dates_from_line(line: str, current_year: int, today_str: str, allow_
                     dates.append(ds)
             return dates, line[:m.start()], line[m.end():], use_y
 
-        # 4) 4月14日（水）或 4月14日（无年份）
         m = DATE_MD_RE.search(line)
         if m:
             mo, d = int(m.group(1)), int(m.group(2))
@@ -361,7 +373,6 @@ def extract_dates_from_line(line: str, current_year: int, today_str: str, allow_
     if not dates:
         return [], "", "", new_year
 
-    # 继续吞掉同一行紧随其后的连续日期（如 （水）、15日（木） / （水）と15日（木））
     after = WEEKDAY_LEAD_RE.sub("", after)
     base_y, base_m = int(dates[0][:4]), int(dates[0][5:7])
     while True:
@@ -419,6 +430,10 @@ def parse_article_events(
             tag.decompose()
 
         lines = extract_block_lines(body)
+        if len(lines) < 3:
+            print(f"  [EMPTY BODY] ({article_url}) lines={len(lines)}")
+            return [], special_site
+
         full_text = "\n".join(lines)
         base_year = int(today_str[:4])
         allow_rollover = any(tok in full_text for tok in (str(base_year + 1), str(base_year + 2), "来年"))
@@ -429,14 +444,12 @@ def parse_article_events(
         debug_date_lines = []
 
         for i, line in enumerate(lines):
-            # 捕捉段落中的年份提示（如 “2027年春” / “来年4月”）
             ym = re.search(r"(202[6-9])\s*年", line)
             if ym:
                 current_year = int(ym.group(1))
             elif "来年" in line and current_year == base_year:
                 current_year = base_year + 1
 
-            # 捕捉巡演名
             if len(line) <= 72 and any(k in line.lower() for k in ("tour", "ツアー", "live", "ライブ", "公演", "anniversary", "20th", "10th")):
                 if not DATE_FULL_RE.search(line) and "。" not in line and not line.startswith(("関連", "おすすめ", "人気")):
                     current_tour = line
@@ -459,7 +472,6 @@ def parse_article_events(
             if DATE_FULL_RE.search(prev_line) or DATE_MD_RE.search(prev_line) or len(prev_line) > 55:
                 prev_line = ""
 
-            # 按顺序查找场馆：日期后半句 -> 日期前半句 -> 下一行 -> 上一行
             venue, region = "", ""
             for chunk in (after, before, next_line, prev_line):
                 venue, region = find_venue_and_region(chunk)
@@ -474,10 +486,9 @@ def parse_article_events(
             time_str = f"開場 {tm.group(1)} / 開演 {tm.group(2)}" if tm else "详见特設サイト"
 
             for ds in dates_found:
-                key = (ds, venue)
-                if key in seen_local:
+                if ds in seen_local:
                     continue
-                seen_local.add(key)
+                seen_local.add(ds)
                 events.append({
                     "artist": artist_name,
                     "tour": current_tour,
@@ -489,14 +500,14 @@ def parse_article_events(
                 })
 
         if not events and debug_date_lines:
-            print(f"    [DEBUG-MISS] 有未来日期但未配对到日本场馆，示例行: {debug_date_lines[:2]}")
+            print(f"    [DEBUG-MISS] 未配对到日本场馆，示例行: {debug_date_lines[:2]}")
     except Exception as exc:
         print(f"  [PARSE ERR] ({article_url}): {exc}")
 
     return events, special_site
 
 
-def fetch_google_news_rss(query: str, limit: int = 8) -> list[dict]:
+def fetch_google_news_rss(query: str, limit: int = 10) -> list[dict]:
     url = f"https://news.google.com/rss/search?q={quote_plus(query)}&hl=ja&gl=JP&ceid=JP:ja"
     items = []
     try:
@@ -545,9 +556,9 @@ def build_artist_tokens(name: str, aliases: list[str]) -> list[str]:
 def source_priority(source: str, title: str) -> int:
     s = (source or "").lower()
     t = (title or "").lower()
-    boost = -1 if any(k in t for k in ANNOUNCE_BOOST_KEYWORDS) else 0
+    boost = -2 if any(k in t for k in ANNOUNCE_BOOST_KEYWORDS) else 0
     if any(k in s for k in FAST_SOURCES):
-        return 1 + boost
+        return 2 + boost
     if any(k in s for k in BROWSER_SOURCES):
         return 3 + boost
     return 6
@@ -566,8 +577,14 @@ def main():
     else:
         data = {"updated_at": "", "artists": [], "events": [], "news_alerts": []}
 
-    existing_events = data.get("events", [])
-    existing_keys = {(e["artist"], e["date"], e["venue"]) for e in existing_events}
+    # 按 (artist, date) 清理既有同日重复项，优先保留场馆名更完整的记录
+    dedup_map = {}
+    for ev in data.get("events", []):
+        k = (ev["artist"], ev["date"])
+        if k not in dedup_map or len(ev.get("venue", "")) > len(dedup_map[k].get("venue", "")):
+            dedup_map[k] = ev
+    existing_events = list(dedup_map.values())
+    existing_keys = set(dedup_map.keys())
 
     fetcher = BrowserFetcher()
     all_alerts = []
@@ -580,19 +597,11 @@ def main():
             tokens = build_artist_tokens(name, aliases)
             norm_tokens = [norm_text(t) for t in tokens if len(norm_text(t)) >= 2]
 
-            # 每艺人仅发 1 次带 60 天时间窗口的查询，彻底避免 429 与多年前旧闻
             name_expr = " OR ".join(f'"{t}"' for t in tokens[:2])
             query = f"({name_expr}) (ツアー OR ライブ OR ワンマン OR 追加公演 OR 公演) when:60d"
-            hits = fetch_google_news_rss(query, limit=8)
+            hits = fetch_google_news_rss(query, limit=10)
 
-            # 强制校验：标题必须包含当前艺人名或别名
-            filtered_hits = []
-            for h in hits:
-                nt = norm_text(h["title"])
-                if not any(tok in nt for tok in norm_tokens):
-                    continue
-                filtered_hits.append(h)
-
+            filtered_hits = [h for h in hits if any(tok in norm_text(h["title"]) for tok in norm_tokens)]
             filtered_hits.sort(key=lambda h: (
                 source_priority(h["source"], h["title"]),
                 -(int(h["published_at"].replace("-", "")) if re.match(r"\d{4}-\d{2}-\d{2}", h["published_at"]) else 0)
@@ -614,8 +623,7 @@ def main():
                 is_skip_title = any(k in art["title"].lower() for k in SKIP_TITLE_KEYWORDS)
                 prio = source_priority(art["source"], art["title"])
 
-                # 仅解码官宣类、可信日音媒体文章（每艺人最多解 2 篇）
-                if not is_skip_title and prio <= 4 and decoded_count < 2 and "news.google.com" in final_url:
+                if not is_skip_title and prio <= 4 and decoded_count < 3 and "news.google.com" in final_url:
                     decoded_count += 1
                     decoded = decode_gnews_url(final_url)
                     if decoded != final_url:
@@ -623,7 +631,7 @@ def main():
                         final_url = decoded
 
                 host = urlparse(final_url).netloc.lower()
-                if not is_skip_title and parsed_count < 2 and any(dom in host for dom in ALL_PARSE_DOMAINS):
+                if not is_skip_title and parsed_count < 3 and any(dom in host for dom in ALL_PARSE_DOMAINS):
                     parsed_count += 1
                     extracted, special_site = parse_article_events(
                         final_url, name, art["title"], today_str, fetcher
@@ -633,7 +641,7 @@ def main():
                         final_url = special_site
 
                     for ev in extracted:
-                        key = (ev["artist"], ev["date"], ev["venue"])
+                        key = (ev["artist"], ev["date"])
                         if key not in existing_keys:
                             existing_events.append(ev)
                             existing_keys.add(key)
@@ -651,7 +659,7 @@ def main():
                 })
 
             print(f"[OK] {name}: 情报 {len(seen_titles)} 条，解码 {decoded_count} 条，精析 {parsed_count} 篇，新增 {artist_added} 场")
-            time.sleep(1.2)
+            time.sleep(1.1)
     finally:
         fetcher.close()
 
@@ -670,7 +678,7 @@ def main():
         {
             "name": a["name"],
             "aliases": a.get("aliases", []),
-            "color": a.get("color", "#5b7ea6"),
+            "color": a.get("color", "#284b7a"),
             "note": a.get("note", ""),
         }
         for a in artists_cfg
