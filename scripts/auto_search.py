@@ -5,7 +5,7 @@ import time
 import xml.etree.ElementTree as ET
 from datetime import datetime, timezone, timedelta
 from pathlib import Path
-from urllib.parse import parse_qs, quote_plus, urljoin, urlparse
+from urllib.parse import quote_plus, urlparse
 
 import requests
 from bs4 import BeautifulSoup
@@ -46,6 +46,13 @@ OVERSEAS_NOISE = (
     "ロサンゼルス", "ロンドン", "パリ", "ベルリン", "アメリカ", "ヨーロッパ", "メキシコ"
 )
 
+# 仅对这些排期规范的日音媒体来源进行解码和正文解析
+TRUSTED_SOURCES = (
+    "ナタリー", "オリコン", "oricon", "ototoy", "mikiki", "barks",
+    "rockin", "skream", "spice", "billboard", "リアルサウンド", "realsound",
+    "bezzy", "first times", "the first times"
+)
+
 PREFERRED_DOMAINS = (
     "natalie.mu", "ototoy.jp", "mikiki.tokyo.jp", "barks.jp",
     "rockinon.com", "skream.jp", "spice.eplus.jp", "billboard-japan.com",
@@ -56,8 +63,7 @@ IGNORE_LINK_DOMAINS = (
     "natalie.mu", "twitter.com", "x.com", "instagram.com", "facebook.com",
     "youtube.com", "youtu.be", "tiktok.com", "line.me", "open.spotify.com",
     "music.apple.com", "amazon.co.jp", "tower.jp", "hmv.co.jp", "google.com",
-    "yahoo.co.jp", "oricon.co.jp", "ototoy.jp", "barks.jp", "mikiki.tokyo.jp",
-    "bing.com", "microsoft.com"
+    "yahoo.co.jp", "oricon.co.jp", "ototoy.jp", "barks.jp", "mikiki.tokyo.jp"
 )
 
 PREF_LIST = [
@@ -84,7 +90,6 @@ PREF_FULL_REGEX = re.compile(
     + "|".join(re.escape(short) + r"(?=[・\s/ ])" for short in PREF_SHORT) + r")"
 )
 
-# 省略都道府县时，根据日本主流场馆名反推地区
 KNOWN_VENUE_REGION = {
     "東京ドーム": "東京", "日本武道館": "東京", "有明アリーナ": "東京",
     "国立代々木競技場": "東京", "東京ガーデンシアター": "東京", "立川ステージガーデン": "東京",
@@ -129,6 +134,11 @@ def norm_text(s: str) -> str:
     return re.sub(r"[\s ]+", "", s or "").lower()
 
 
+def is_trusted_source(source: str) -> bool:
+    s = (source or "").lower()
+    return any(t in s for t in TRUSTED_SOURCES)
+
+
 def valid_future_date(y: int, m: int, d: int, today_str: str) -> str | None:
     try:
         dt = datetime(y, m, d)
@@ -138,6 +148,19 @@ def valid_future_date(y: int, m: int, d: int, today_str: str) -> str | None:
     if s < today_str or y > 2028:
         return None
     return s
+
+
+def decode_gnews_url(url: str) -> str:
+    if "news.google.com" not in url or _decode_gnews is None:
+        return url
+    try:
+        res = _decode_gnews(url, interval=1.2)
+        if isinstance(res, dict) and (res.get("success") or res.get("status")) and res.get("decoded_url"):
+            return res["decoded_url"]
+        print(f"  [DECODE FAIL] {res}")
+    except Exception as exc:
+        print(f"  [DECODE ERR] {exc}")
+    return url
 
 
 def infer_region_from_venue(venue: str) -> str:
@@ -177,6 +200,24 @@ def extract_special_site(soup: BeautifulSoup, fallback_url: str) -> str:
     return fallback_url
 
 
+def extract_block_lines(body: BeautifulSoup) -> list[str]:
+    """按块级标签提行，保留行内 <span>/<a> 在同一行，避免日期与场馆被拆散"""
+    for br in body.find_all("br"):
+        br.replace_with("\n")
+    lines = []
+    block_tags = ("p", "li", "tr", "dd", "dt", "h1", "h2", "h3", "h4", "div")
+    for el in body.find_all(block_tags):
+        # 跳过外层包裹容器，只取最内层块
+        if el.name == "div" and el.find(block_tags):
+            continue
+        raw = el.get_text(" ", strip=False)
+        for seg in raw.splitlines():
+            clean = re.sub(r"[ \t\r\f\v\u3000]+", " ", seg).strip()
+            if clean:
+                lines.append(clean)
+    return lines
+
+
 def parse_article_events(article_url: str, artist_name: str, fallback_title: str, today_str: str) -> tuple[list[dict], str]:
     events = []
     special_site = article_url
@@ -194,26 +235,22 @@ def parse_article_events(article_url: str, artist_name: str, fallback_title: str
             or soup.select_one("main")
             or soup
         )
-        for tag in body(["script", "style", "noscript", "aside", "nav"]):
+        for tag in body(["script", "style", "noscript", "aside", "nav", "footer"]):
             tag.decompose()
 
-        lines = [re.sub(r"\s+", " ", ln).strip() for ln in body.get_text("\n").splitlines()]
-        lines = [ln for ln in lines if ln]
-
+        lines = extract_block_lines(body)
         current_year = int(today_str[:4])
         current_tour = fallback_title[:60]
         seen_local = set()
 
         for i, line in enumerate(lines):
-            # 识别排期块上方的巡演标题
             if len(line) <= 70 and any(k in line.lower() for k in ("tour", "ツアー", "live", "ライブ", "公演", "anniversary", "20th", "10th")):
-                if not DATE_FULL_RE.search(line) and "。" not in line:
+                if not DATE_FULL_RE.search(line) and "。" not in line and not line.startswith(("関連", "おすすめ", "人気")):
                     current_tour = line
 
             if any(noise in line for noise in NON_CONCERT_NOISE):
                 continue
 
-            # 1) 提取日期（支持单行多日，如 2027年4月14日（水）、15日（木）：東京ドーム）
             dates_found = []
             rest = ""
             dm = DATE_FULL_RE.search(line)
@@ -236,7 +273,6 @@ def parse_article_events(article_url: str, artist_name: str, fallback_title: str
             if not dates_found:
                 continue
 
-            # 剥离首个日期后的星期，并解析紧随其后的连续日期（如 、15日（木））
             rest = WEEKDAY_LEAD_RE.sub("", rest)
             base_y, base_m = int(dates_found[0][:4]), int(dates_found[0][5:7])
             while True:
@@ -261,7 +297,6 @@ def parse_article_events(article_url: str, artist_name: str, fallback_title: str
             if any(ov in candidate for ov in OVERSEAS_NOISE):
                 continue
 
-            # 2) 提取地区与场馆（先按都道府县前缀，再按知名场馆名兜底）
             region = ""
             venue = ""
             pm = PREF_FULL_REGEX.search(candidate)
@@ -296,126 +331,56 @@ def parse_article_events(article_url: str, artist_name: str, fallback_title: str
                     "url": special_site,
                 })
     except Exception as exc:
-        print(f"  [WARN] 解析正文失败 ({article_url}): {exc}")
+        print(f"  [PARSE ERR] ({article_url}): {exc}")
 
     return events, special_site
 
 
-def fetch_natalie_recent_articles(pages: int = 3) -> list[dict]:
-    """直连音楽ナタリー最新 RSS + 列表前几页（覆盖近 2~3 天全部日音官宣，直出原文 URL）"""
+def fetch_natalie_feeds() -> list[dict]:
+    """拉取音楽ナタリー实时 RSS + DailyFeed 全天汇总 RSS（直出原文 URL）"""
+    feed_urls = [
+        "https://natalie.mu/music/feed/news",
+        "https://feeds.dailyfeed.jp/feed/5199.rss",
+    ]
     entries = []
     seen = set()
+    ns = {"atom": "http://www.w3.org/2005/Atom"}
 
-    # 1) 官方 RSS
-    try:
-        resp = requests.get("https://natalie.mu/music/feed/news", headers=HEADERS, timeout=15)
-        resp.raise_for_status()
-        root = ET.fromstring(resp.text)
-        ns = {"atom": "http://www.w3.org/2005/Atom"}
-        for item in root.findall(".//item"):
-            title = (item.findtext("title") or "").strip()
-            link = (item.findtext("link") or "").strip()
-            if title and link and link not in seen:
-                seen.add(link)
-                entries.append({"title": title, "url": link, "published_at": ""})
-        for entry in root.findall(".//atom:entry", ns):
-            title = (entry.findtext("atom:title", default="", namespaces=ns) or "").strip()
-            link_el = entry.find("atom:link", ns)
-            link = (link_el.attrib.get("href", "") if link_el is not None else "").strip()
-            pub = (entry.findtext("atom:updated", default="", namespaces=ns) or "")[:10]
-            if title and link and link not in seen:
-                seen.add(link)
-                entries.append({"title": title, "url": link, "published_at": pub})
-    except Exception as exc:
-        print(f"[WARN] Natalie RSS 失败: {exc}")
-
-    # 2) 列表页前 N 页
-    for p in range(1, pages + 1):
-        page_url = "https://natalie.mu/music/news" if p == 1 else f"https://natalie.mu/music/news/list/page/{p}"
+    for furl in feed_urls:
         try:
-            resp = requests.get(page_url, headers=HEADERS, timeout=15)
+            resp = requests.get(furl, headers=HEADERS, timeout=15)
             resp.raise_for_status()
-            soup = BeautifulSoup(resp.text, "html.parser")
-            for a in soup.select("a[href*='/music/news/']"):
-                href = urljoin("https://natalie.mu", a["href"]).split("?")[0]
-                if not re.search(r"/music/news/\d+$", href) or href in seen:
-                    continue
-                title = re.sub(r"\s+", " ", a.get_text(" ", strip=True))
-                if len(title) < 8:
-                    continue
-                seen.add(href)
-                entries.append({"title": title, "url": href, "published_at": ""})
-            time.sleep(0.3)
+            root = ET.fromstring(resp.text)
+
+            for item in root.findall(".//item"):
+                title = (item.findtext("title") or "").strip()
+                link = (item.findtext("link") or "").strip()
+                pub = (item.findtext("pubDate") or "").strip()
+                pub_date = ""
+                if pub:
+                    try:
+                        pub_date = email.utils.parsedate_to_datetime(pub).astimezone(JST).strftime("%Y-%m-%d")
+                    except Exception:
+                        pub_date = ""
+                if title and link and link not in seen:
+                    seen.add(link)
+                    entries.append({"title": title, "url": link, "published_at": pub_date})
+
+            for entry in root.findall(".//atom:entry", ns):
+                title = (entry.findtext("atom:title", default="", namespaces=ns) or "").strip()
+                link_el = entry.find("atom:link", ns)
+                link = (link_el.attrib.get("href", "") if link_el is not None else "").strip()
+                pub = (entry.findtext("atom:updated", default="", namespaces=ns) or "")[:10]
+                if title and link and link not in seen:
+                    seen.add(link)
+                    entries.append({"title": title, "url": link, "published_at": pub})
         except Exception as exc:
-            print(f"[WARN] Natalie 列表第 {p} 页失败: {exc}")
+            print(f"[WARN] 拉取 RSS 失败 ({furl}): {exc}")
+
     return entries
 
 
-def search_natalie_direct(keyword: str, limit: int = 5) -> list[dict]:
-    """直接站内搜索音楽ナタリー（只用艺人名，避免多词 AND 把结果筛空）"""
-    url = f"https://natalie.mu/music/search?query={quote_plus(keyword)}"
-    results = []
-    seen = set()
-    try:
-        resp = requests.get(url, headers=HEADERS, timeout=15)
-        resp.raise_for_status()
-        soup = BeautifulSoup(resp.text, "html.parser")
-        for a in soup.select("a[href*='/music/news/']"):
-            href = urljoin("https://natalie.mu", a["href"]).split("?")[0]
-            if not re.search(r"/music/news/\d+$", href) or href in seen:
-                continue
-            title = re.sub(r"\s+", " ", a.get_text(" ", strip=True))
-            if len(title) < 8 or not any(k in title.lower() for k in LIVE_KEYWORDS):
-                continue
-            seen.add(href)
-            results.append({"title": title, "source": "音楽ナタリー", "published_at": "", "url": href})
-            if len(results) >= limit:
-                break
-    except Exception as exc:
-        print(f"  [WARN] Natalie 站内搜 ({keyword}) 失败: {exc}")
-    return results
-
-
-def fetch_bing_news_rss(query: str, limit: int = 6) -> list[dict]:
-    """Bing News 日本区 RSS：直接返回明文原文 URL（无需解密，无 Google 429）"""
-    url = f"https://www.bing.com/news/search?q={quote_plus(query)}&format=rss&mkt=ja-JP&setlang=ja"
-    items = []
-    try:
-        resp = requests.get(url, headers=HEADERS, timeout=15)
-        resp.raise_for_status()
-        root = ET.fromstring(resp.text)
-        for item in root.findall("./channel/item")[:limit]:
-            title = (item.findtext("title") or "").strip()
-            raw_link = (item.findtext("link") or "").strip()
-            pub_raw = (item.findtext("pubDate") or "").strip()
-            if not any(k in title.lower() for k in LIVE_KEYWORDS):
-                continue
-
-            # 从 Bing 跳转链接的 url= 参数中直接提取真实媒体地址
-            qs = parse_qs(urlparse(raw_link).query)
-            real_url = qs.get("url", [raw_link])[0]
-
-            pub_date = ""
-            if pub_raw:
-                try:
-                    pub_date = email.utils.parsedate_to_datetime(pub_raw).astimezone(JST).strftime("%Y-%m-%d")
-                except Exception:
-                    pub_date = ""
-
-            host = urlparse(real_url).netloc.lower()
-            source = "音楽ナタリー" if "natalie.mu" in host else (host.replace("www.", "") or "Bing News JP")
-            items.append({
-                "title": title,
-                "source": source,
-                "published_at": pub_date,
-                "url": real_url,
-            })
-    except Exception as exc:
-        print(f"  [WARN] Bing News RSS 失败: {exc}")
-    return items
-
-
-def fetch_google_news_rss(query: str, limit: int = 5) -> list[dict]:
+def fetch_google_news_rss(query: str, limit: int = 6) -> list[dict]:
     url = f"https://news.google.com/rss/search?q={quote_plus(query)}&hl=ja&gl=JP&ceid=JP:ja"
     items = []
     try:
@@ -477,9 +442,8 @@ def main():
     existing_events = data.get("events", [])
     existing_keys = {(e["artist"], e["date"], e["venue"]) for e in existing_events}
 
-    # 通道 1：一次拉取音楽ナタリー最近 3 页 + RSS
-    natalie_recent = fetch_natalie_recent_articles(pages=3)
-    print(f"[INFO] 音楽ナタリー最新列表获取 {len(natalie_recent)} 篇直连文章")
+    natalie_feed = fetch_natalie_feeds()
+    print(f"[INFO] 音楽ナタリー RSS 汇总获取 {len(natalie_feed)} 篇直连文章")
 
     all_alerts = []
     added_total = 0
@@ -490,13 +454,10 @@ def main():
         tokens = build_artist_match_tokens(name, aliases)
         norm_tokens = [norm_text(t) for t in tokens if len(norm_text(t)) >= 2]
 
-        # 选择最适合日文站点搜索的主关键词（优先不带空格的日文名）
-        jp_term = next((t for t in tokens if re.search(r"[\u3040-\u30ff\u4e00-\u9fff]", t) and " " not in t), tokens[0])
-
         candidates = []
 
-        # 来源 A：匹配 Natalie 最新列表（直连 URL）
-        for entry in natalie_recent:
+        # 1) 直连 Natalie RSS
+        for entry in natalie_feed:
             if any(nt in norm_text(entry["title"]) for nt in norm_tokens) and any(k in entry["title"].lower() for k in LIVE_KEYWORDS):
                 candidates.append({
                     "title": entry["title"],
@@ -506,21 +467,21 @@ def main():
                     "priority": 0,
                 })
 
-        # 来源 B：直搜 Natalie 站内（直连 URL）
-        for hit in search_natalie_direct(jp_term, limit=4):
+        # 2) Google News RSS（先搜 Natalie 站内，再搜全网主流媒体）
+        name_expr = " OR ".join(f'"{t}"' for t in tokens[:2])
+        gn_nat = fetch_google_news_rss(f"site:natalie.mu/music/news ({name_expr}) (ツアー OR ライブ OR 公演 OR ドーム OR アリーナ)", limit=3)
+        gn_all = fetch_google_news_rss(f"({name_expr}) (ツアー OR ライブ OR ワンマン OR 追加公演) (2026 OR 2027)", limit=5)
+
+        for hit in gn_nat:
             candidates.append({
                 "title": hit["title"],
-                "source": "音楽ナタリー",
+                "source": hit["source"],
                 "published_at": hit["published_at"] or today_str,
                 "url": hit["url"],
                 "priority": 1,
             })
-
-        # 来源 C：Bing News 日本区 RSS（直出真实媒体 URL，无需解码）
-        bing_hits = fetch_bing_news_rss(f'"{jp_term}" (ツアー OR ライブ OR 追加公演 OR ドーム OR アリーナ)', limit=6)
-        for hit in bing_hits:
-            host = urlparse(hit["url"]).netloc.lower()
-            prio = 1 if "natalie.mu" in host else (2 if any(d in host for d in PREFERRED_DOMAINS) else 3)
+        for hit in gn_all:
+            prio = 2 if is_trusted_source(hit["source"]) else 4
             candidates.append({
                 "title": hit["title"],
                 "source": hit["source"],
@@ -529,24 +490,14 @@ def main():
                 "priority": prio,
             })
 
-        # 来源 D：Google News RSS（补充顶部情报展示）
-        name_expr = " OR ".join(f'"{t}"' for t in tokens[:2])
-        for hit in fetch_google_news_rss(f"({name_expr}) (ツアー OR ライブ OR ワンマン OR 追加公演) (2026 OR 2027)", limit=4):
-            candidates.append({
-                "title": hit["title"],
-                "source": hit["source"],
-                "published_at": hit["published_at"] or today_str,
-                "url": hit["url"],
-                "priority": 4,
-            })
-
         candidates.sort(key=lambda x: (
             x["priority"],
             -(int(x["published_at"].replace("-", "")) if re.match(r"\d{4}-\d{2}-\d{2}", x["published_at"]) else 0)
         ))
 
         seen_titles = set()
-        parsed_articles = 0
+        decoded_for_artist = 0
+        parsed_for_artist = 0
         artist_added = 0
 
         for art in candidates:
@@ -558,10 +509,17 @@ def main():
             final_url = art["url"]
             extracted = []
 
-            # 仅对直连的主流日音媒体正文进行排期提取（每个艺人最多精析 4 篇）
+            # 对高优先级来源执行真实 URL 解码（每艺人最多解 2 条防限流）
+            if "news.google.com" in final_url and art["priority"] <= 2 and decoded_for_artist < 2:
+                decoded_for_artist += 1
+                decoded = decode_gnews_url(final_url)
+                if decoded != final_url:
+                    print(f"  [DECODE OK] {name} -> {decoded}")
+                    final_url = decoded
+
             host = urlparse(final_url).netloc.lower()
-            if parsed_articles < 4 and any(dom in host for dom in PREFERRED_DOMAINS):
-                parsed_articles += 1
+            if parsed_for_artist < 3 and any(dom in host for dom in PREFERRED_DOMAINS):
+                parsed_for_artist += 1
                 extracted, special_site = parse_article_events(final_url, name, art["title"], today_str)
                 print(f"  [PARSE] {name} | {host} -> 提取 {len(extracted)} 场 | {art['title'][:36]}")
                 if special_site:
@@ -585,8 +543,8 @@ def main():
                 "extracted_count": len(extracted),
             })
 
-        print(f"[OK] {name}: 情报 {len(seen_titles)} 条，精析 {parsed_articles} 篇，自动写入新场次 {artist_added} 场")
-        time.sleep(0.25)
+        print(f"[OK] {name}: 情报 {len(seen_titles)} 条，解码 {decoded_for_artist} 条，精析 {parsed_for_artist} 篇，新增 {artist_added} 场")
+        time.sleep(0.2)
 
     dedup_alerts = []
     seen_alert_keys = set()
