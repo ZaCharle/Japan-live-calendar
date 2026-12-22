@@ -2,11 +2,12 @@ name: Daily Auto Search Concerts
 
 on:
   schedule:
-    - cron: "0 23 * * *"      # 每天 UTC 23:00 = 东京时间次日 08:00 自动搜索
+    - cron: "23 23 * * *"      # UTC 23:23 = 东京时间次日 08:23（避开整点高峰）
+    - cron: "47 11 * * *"      # UTC 11:47 = 东京时间当日 20:47（晚间补跑双保险）
   push:
     paths:
-      - "artists.json"        # 你在 GitHub 上一改艺人名单，立刻自动开搜
-  workflow_dispatch:          # 也支持随时手动点按钮立刻运行
+      - "artists.json"         # 修改艺人名单后立即触发
+  workflow_dispatch:           # 允许手动一键运行
 
 permissions:
   contents: write
@@ -19,13 +20,22 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
-      - run: pip install requests beautifulsoup4
-      - name: Search live schedules & news
-        run: python scripts/auto_search.py
-      - name: Commit updated concerts.json
+      - name: Install dependencies
+        run: pip install requests beautifulsoup4
+      - name: Run concert updater
+        run: |
+          if [ -f "scripts/auto_search.py" ]; then
+            python scripts/auto_search.py
+          elif [ -f "scripts/update_concerts.py" ]; then
+            python scripts/update_concerts.py
+          else
+            echo "未找到脚本：请确认 scripts/ 目录下存在 auto_search.py 或 update_concerts.py"
+            exit 1
+          fi
+      - name: Commit updated data
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add concerts.json
-          git diff --cached --quiet || git commit -m "chore: auto search live schedules & news"
+          git add -A concerts.json scripts/
+          git diff --cached --quiet || git commit -m "chore: daily auto update concerts"
           git push
