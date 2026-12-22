@@ -39,3 +39,5 @@ jobs:
           git add -A concerts.json scripts/
           git diff --cached --quiet || git commit -m "chore: daily auto update concerts"
           git push
+      - name: Install dependencies
+        run: pip install requests beautifulsoup4 googlenewsdecoder
