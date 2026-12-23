@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-23 03:19 JST",
+  "updated_at": "2026-12-23 12:26 JST",
   "artists": [
     {
       "name": "藤井 風",
@@ -1722,11 +1722,11 @@
   ],
   "news_alerts": [
     {
-      "artist": "藤井 風",
-      "title": "藤井風、“チャーミング”全開…東京公演ショート動画で舞台裏公開「金髪はウィッグだったの!?」など反響（WEBザテレビジョン）",
-      "source": "Yahoo!ニュース",
-      "published_at": "2026-12-22",
-      "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE9Vd0R0X0dFbmJYTGstZDV4U25LYng0UnhOeWhfSlBON2xHY2Q0YnJLWjhUMGZhb0tWTThHTzY5cWR3OWpMMXJ3WnNZSnZhZDY4RF80TXRFcXpUNmxRSGQtVW5xTWdMWTQ5VW5EZHZaMUxtb2JvYVkyUWlscnBqSlk?oc=5",
+      "artist": "Ado",
+      "title": "Ado、14万人動員の日産スタジアム公演から話題曲「モンストロ」ライブ映像公開",
+      "source": "山陽新聞",
+      "published_at": "2026-12-23",
+      "url": "https://news.google.com/rss/articles/CBMi7wJBVV95cUxQV1NJbm5sdWJfZ2ZsWmhWTHg5QUY4bGwxVUkyY2g4U2JPNGpGekpxS1BDSVQ3SVZvMmRNa3oyb3lWdkctam5QMC1IZmpOTFExV29FMkpJdEZqTU4wRWdUQkU1S2pNUlZnRFlJOXBidnNhNkFyMUhSRTJvUEZDUjVDY3gyUHotS2pycFRSUG1kZ2t2VWZjNERIMWxaWXA1eFhXblhEcDE3STdCa0UtOWZNTkNxeWkwYTNkbDRqUXdrdl9QZnlnb2w4MHc1dnZaQXpLNlN0QVh2ZjhnQWowTlRvMy1hSk1uMHRJdTNzLXlibjZ0U0FKMmJRQXRyR3ZUanAzX1R4TnVLdVNIT2VxNVRvd09XUXdUMXhqY1cyMzRKNWxDNEt2RXJNVXY5RmJpUkZWQzJYb3kwS1RHcFVCd1kyOGFZQWExRmo5ek9LWnYxYzFQWUJmRGkzLU1pblJyNzNwQzZiNk1MejVvRi1CVEgw?oc=5",
       "extracted_count": 0
     },
     {
@@ -1755,19 +1755,19 @@
     },
     {
       "artist": "藤井 風",
-      "title": "藤井⾵、東京ドーム＆バンコクでワールドツアー追加公演決定",
-      "source": "OTOTOY",
-      "published_at": "2026-12-21",
-      "url": "https://ototoy.jp/news/133400",
-      "extracted_count": 2
-    },
-    {
-      "artist": "藤井 風",
       "title": "藤井 風(Fujii Kaze)、ワールドツアー追加公演決定 来年4月に再び東京ドーム2Days、5月にはバンコクでスタジアム公演",
       "source": "オリコンニュース",
       "published_at": "2026-12-21",
       "url": "https://www.oricon.co.jp/news/2501201/",
       "extracted_count": 2
+    },
+    {
+      "artist": "藤井 風",
+      "title": "藤井⾵、東京ドーム＆バンコクでワールドツアー追加公演決定",
+      "source": "OTOTOY",
+      "published_at": "2026-12-21",
+      "url": "https://ototoy.jp/news/133400",
+      "extracted_count": 0
     },
     {
       "artist": "藤井 風",
@@ -1791,14 +1791,6 @@
       "source": "Qetic",
       "published_at": "2026-12-21",
       "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE5PdGZsckdEOUZQSzFKWXU3UmdsdzBreWphYUtFMFo4Z2tvRGp2RlZ5LWsyV2RqakFDWVJmUk9IYjNqMlp5ckpnU3BpVko0N1hDaDlRUEFiVFJVcC1Ld0FYUW5FODdFOE5uaU4xb0stNEE?oc=5",
-      "extracted_count": 0
-    },
-    {
-      "artist": "藤井 風",
-      "title": "藤井 風、初出演『フジロック』のライブ映像をYouTubeでプレミア公開",
-      "source": "山陽新聞",
-      "published_at": "2026-12-20",
-      "url": "https://news.google.com/rss/articles/CBMiekFVX3lxTE5pVmlLZ0Q5aGNlZ21oU25OXzVLVHZiS09DZF9SY2lGTWNLWnlrd0dTR1p6Vjd4QWdDRzVDWEZDVDhkSnI3bVRrLXd6amZhMTE0NlZKRm8tR1REN1VXTXBjcS1fZ1lfSlBPM2twR0YzMTZLdlRxRU5IYzZB?oc=5",
       "extracted_count": 0
     },
     {
@@ -1874,6 +1866,14 @@
       "extracted_count": 0
     },
     {
+      "artist": "藤井 風",
+      "title": "Fujii Kaze（藤井 風）、サングラスに愛のメッセージ「好きやねん」　ツアー大阪公演オフショで多彩な表情",
+      "source": "リアルサウンド",
+      "published_at": "2026-12-15",
+      "url": "https://realsound.jp/2026/12/post-2614756.html",
+      "extracted_count": 0
+    },
+    {
       "artist": "宇多田ヒカル",
       "title": "Heize、デビュー12年目で初の日本単独公演「Close to You」を開催 宇多田ヒカル「First Love」カバーも披露",
       "source": "音楽業界総合情報サイト",
@@ -1890,27 +1890,11 @@
       "extracted_count": 0
     },
     {
-      "artist": "宇多田ヒカル",
-      "title": "Heize、初の日本単独公演を開催！宇多田ヒカル「First Love」とOriginal Love「接吻」をカバー",
-      "source": "WWSチャンネル",
-      "published_at": "2026-12-12",
-      "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE9RSm9ZQXJPYkNKaXlnT0EzbW1uSnFzYW9aVXlLaEFYLUNxSHlmSUE0RF9Md0oySEVwd0praUNkTUJBVGJnWExhcjRPVTFPRldRX1RsMk9lVkhDZw?oc=5",
-      "extracted_count": 0
-    },
-    {
       "artist": "Vaundy",
       "title": "Vaundy、TikTokにて過去ライブ3週連続配信決定！",
       "source": "au Webポータル",
       "published_at": "2026-12-11",
       "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE9VeGRFLUZlUkxoVUJFbG1oQ2gydGc3UkE1ZkRGcHJreEFOMWs2TW1yRFBPVEYtOG5CNE5Odm80VzNGYm13X2NXN3NpSlFtMlYxSlhyRVF2dzJyRXhrREUxUmxycUJ3TzFySUhmTV93?oc=5",
-      "extracted_count": 0
-    },
-    {
-      "artist": "Ado",
-      "title": "Adoの日本武道館やBTSライブ、SUPER BEAVER初のドームツアーなど、音楽時間を彩る“Lemino HOT SELECTION”",
-      "source": "WEBザテレビジョン",
-      "published_at": "2026-12-09",
-      "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTFBjby1GeUhlOXhDbHdCMnplZHd0YUpDOHljTGNaZTVQckYwYk5GN1JTZkxpQ0JKdnhTbkhfc0pZMjVmUjd6NUYtcEtQQnVncFRoQlpCNVh3S3g?oc=5",
       "extracted_count": 0
     },
     {
@@ -1955,6 +1939,14 @@
     },
     {
       "artist": "椎名林檎",
+      "title": "椎名林檎＞今年の全国ツアー11月の最終公演を来年3月にWOWOWで独占放送・配信 過去の全国ツアーや歴代「党大会」ライブも（MANTANWEB）",
+      "source": "Yahoo!ニュース",
+      "published_at": "2026-12-04",
+      "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE9MSkg1NkxIRGdtVDF0YWt0N3FZREZudG5UdnRMWFdNSWFYNzFtY1czM2V2bGxsMmRsQk1uR1otSk10U2pFNEVGNWs5R0tkUDB6Zmo2c1NjV2xMN1VvbVNwbU5lYjBucVZRX3hDUmJhODRMYlVvMEtWRzhRdWNoWGc?oc=5",
+      "extracted_count": 0
+    },
+    {
+      "artist": "椎名林檎",
       "title": "「椎名林檎と彼奴等と試す煩悩菩提」の模様を WOWOW で 2027 年 3 月に独占放送・配信！ さらに歴代の“彼奴等”ツアーや「党大会」ライブの模様を合わせて計 6 番組を同月に一挙放送・配信！",
       "source": "UNIVERSAL MUSIC JAPAN",
       "published_at": "2026-12-04",
@@ -1967,14 +1959,6 @@
       "source": "ぴあエンタメ情報",
       "published_at": "2026-12-02",
       "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTE5SS2JfYWwxOEp1LUJ5R1k3a19WRWhVWHhhWnFPUHE3SFJyX2pzSnRqQmV1RXNzOGZSam9kVWxpeERCU1RxNHh0MWJTZnFEV1JaMUtteTdCMFNqMXBicGxwWUIzeTNSMlpERFVmQWJ3MA?oc=5",
-      "extracted_count": 0
-    },
-    {
-      "artist": "宇多田ヒカル",
-      "title": "【ビルボード】EBiDAN「Yes! 東京」ストリーミング・ソング首位返り咲き 来日ツアー中のBIGBANG＆SixTONESの宇多田ヒカル提供曲が当週初登場",
-      "source": "Billboard JAPAN",
-      "published_at": "2026-12-02",
-      "url": "https://www.billboard-japan.com/d_news/detail/167976",
       "extracted_count": 0
     },
     {
@@ -2030,7 +2014,7 @@
       "title": "RADWIMPS、FCツアー追加公演より「娑婆堕罵 -Shabadaba-」ライブ初披露映像を公開",
       "source": "Billboard JAPAN",
       "published_at": "2026-11-25",
-      "url": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE1EbmtSa002NUpsSHVkSG9IUlBIdjg5a05PaFc3NzNnR2dMTThGc1ZPMjNXYVdqTExxMW9VX0VVZFJnYzRVd2dSR1J1R3l3TmI2UFVRNlBZdzBaUFRHYnhnNkpB?oc=5",
+      "url": "https://www.billboard-japan.com/d_news/detail/167771",
       "extracted_count": 0
     },
     {
@@ -2067,10 +2051,10 @@
     },
     {
       "artist": "ヨルシカ",
-      "title": "ヨルシカ LIVE TOUR 2024「前世 再演」セットリストまとめ - もとりょこblog -",
+      "title": "【ヨルシカ セトリ】LIVE TOUR 2026 一人称全公演セットリストまとめ - もとりょこblog -",
       "source": "もとりょこblog -",
       "published_at": "2026-11-22",
-      "url": "https://news.google.com/rss/articles/CBMiSkFVX3lxTE5lZEE5dXVCZUxEdFhPNWdsU1VLaTFPR0ZLdkhSX3lBRUFYVEdPWVg1MUlMczNTQWdGYnRYQ0hmcVFTX1RUaU41b19R?oc=5",
+      "url": "https://news.google.com/rss/articles/CBMiSkFVX3lxTFBFSnRvRVBVRERjM25YMmstTnBoZlVnMUxjckViZ2hfdDJYV1VXbjhSeUJ2eVZ0dDItZ0dfMkNwcjdBVi1Wdi1MaHlB?oc=5",
       "extracted_count": 0
     },
     {
@@ -2199,6 +2183,22 @@
       "source": "ポップシーン",
       "published_at": "2026-11-07",
       "url": "https://news.google.com/rss/articles/CBMiR0FVX3lxTE5sU1llQzFWQTF1aFdJRmVxZVVqMVIyRXlXREhZck5yUWFlT01ldjROZFpJRzh5V3hFS2pVZC0yc0ZUZDZXdDdV?oc=5",
+      "extracted_count": 0
+    },
+    {
+      "artist": "SAKANACTION",
+      "title": "サカナクション、11/7より2ヶ月にわたり過去ライヴ映像公開する\"冬のサカナクションLIVE特集\"開催。第1弾は\"SAKANAQUARIUM 2013 sakanaction\"。開催に先立ち「忘れられないの」期間限定公開",
+      "source": "Skream!",
+      "published_at": "2026-11-04",
+      "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE04TnFhdmxHbkJZWHRXblo0all6bDR6Q3JPVWQyVWVtOVIyQ2RCZEozdzdlOUJ6bjFCMU9Ka3ZybGN0OVRFSDlYRFpzczZORE95VDFVa3Z3N2NqWGg4V2NPYQ?oc=5",
+      "extracted_count": 0
+    },
+    {
+      "artist": "SAKANACTION",
+      "title": "サカナクション、過去のライブ映像を隔週で限定公開 『SAKANAQUARIUM 2013 sakanaction』からスタート",
+      "source": "ぴあエンタメ情報",
+      "published_at": "2026-11-04",
+      "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTE1TWGVqMVBpdGkyNi15c0paVzNnR1JaUzFuZGxYNkREYWJkcGl2aDdiTFZJRG81UENHWjktX0FTbVpqLTZNOXgxTUh2d2tlbVhzaG4ycTNlVFRWNF9HdmZaekRnd2lmTExtUWg3UGRrcw?oc=5",
       "extracted_count": 0
     }
   ]
