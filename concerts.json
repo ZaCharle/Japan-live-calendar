@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-25 12:14 JST",
+  "updated_at": "2026-12-26 02:57 JST",
   "artists": [
     {
       "name": "藤井 風",
@@ -242,6 +242,15 @@
       "venue": "国立代々木競技場 第一体育館（BE FES）",
       "time": "開場 10:00 / 開演 11:00",
       "url": "https://www.suchmos.com/live/"
+    },
+    {
+      "artist": "Vaundy",
+      "tour": "Related LIVE REPORT",
+      "date": "2027-02-06",
+      "region": "山口",
+      "venue": "柳井市にて\"柳井金魚ちょうちん ひな祭り音楽祭\"来年",
+      "time": "详见特設サイト",
+      "url": "https://skream.jp/news/2026/11/vaundy_lala_arena_tokyo-bay_2days.php"
     },
     {
       "artist": "ZUTOMAYO",
@@ -1789,10 +1798,10 @@
     },
     {
       "artist": "Suchmos",
-      "title": "Suchmos×藤井 風（Fujii Kaze）の豪華共演 「MINT」「Miree」のライブ映像をクリスマスに公開（オリコン）",
-      "source": "Yahoo!ニュース",
+      "title": "Suchmos、今年開催した全国対バンツアーからFujii Kazeと共演した「MINT」、「Miree」のライブ映像をクリスマスに同時公開",
+      "source": "USENの音楽情報サイト",
       "published_at": "2026-12-25",
-      "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTFB1SnU1NUhwRVFRekthdnVveVFqWWdrTE54VVhaOXVPOWxoQ2xXSjZPTUo2TENOYklWOER4dkVBYk82TC1mOGRYNTlNVHl1cHhnZjl5S01sVzJERzhoNHc0WGU5UlpIZ2FPeUhkWGYyWm1wb2FvYlUwVElITDU4T0k?oc=5",
+      "url": "https://news.google.com/rss/articles/CBMidEFVX3lxTE5mVTN3U01TNEV4R2xUZ2Q2dmFDYlR1VXl2cy1BNEtKU2FQQlQ5ZWRWZUs3TXZ4eU1nclI3a2ljMEJlZUtqbDlrbEFWZldJTWEyNS1nLTdTUEJZWXFfVmp0RjRQVmMxSnhEbmZSN05jcFQ4NUJu?oc=5",
       "extracted_count": 0
     },
     {
@@ -1821,6 +1830,14 @@
     },
     {
       "artist": "toe",
+      "title": "toeがチャリティーフェスを初開催、純利益は国境なき医師団へ",
+      "source": "カルチャーメディアNiEW",
+      "published_at": "2026-12-25",
+      "url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE1pSktKaVluU3VTN2RocXFvclh4MzBpU04tcTRQQUJFRmFrZ2w5QVRvUHY2NXdoWU52c3JqaFBLNDlSTG1CQjRLYW5FS0VWVTNZ?oc=5",
+      "extracted_count": 0
+    },
+    {
+      "artist": "toe",
       "title": "toe主催のチャリティ型音楽フェス 『DO THE RIGHT THING MUSIC FESTIVAL』初開催",
       "source": "Spincoaster（スピンコースター）",
       "published_at": "2026-12-25",
@@ -1837,34 +1854,18 @@
     },
     {
       "artist": "宇多田ヒカル",
-      "title": "画像・写真 | 米津玄師、ツアー千秋楽に宇多田ヒカルがサプライズ登場 ヒット曲「JANE DOE」を2人で初めてライブ披露 7枚目",
-      "source": "オリコンニュース",
+      "title": "米津玄師、“サメ”にまたがり熱唱 宇多田ヒカルがサプライズ登場したアリーナツアー千秋楽",
+      "source": "日テレNEWS NNN",
       "published_at": "2026-12-24",
-      "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE5XRm9QUWhIOVNKUnQyVmg0eGRmcm5VZWNaM2dXTWhWeXdteF9HQ0dUVmV2YmpNa2NMalF1bVlBVElLenYxUXZpRk9GOGJUTlFGR19SZmtnd2l4QQ?oc=5",
+      "url": "https://news.google.com/rss/articles/CBMifEFVX3lxTE1HVlpONVRWUTlUTUZCQ0JySkdPVXlUVjRJeWdTRS1Ec0R5dEtISml2YVY4Yjg4ZlFhT0taNnpTYkEyUzk2ZURJcm5aMmdKbENSWU9YYmw1TVl0UTdza3VaZll2bGtTdWoyaVd1eFVqelFTdUEtVEp4NzdXRGo?oc=5",
       "extracted_count": 0
     },
     {
       "artist": "宇多田ヒカル",
       "title": "米津玄師、ツアー千秋楽に宇多田ヒカルがサプライズ登場 ヒット曲「JANE DOE」を2人で初めてライブ披露",
-      "source": "オリコンニュース",
+      "source": "山陽新聞",
       "published_at": "2026-12-24",
-      "url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE9xYTNyekgtcDRUR2lwUFRuaHQzUVo4blkwR0lQSzBVdHJoMmxmTUduVUJRWGFjQTBLY3d6T2hyX29Ra0l1cXhiZEdWM0kzd2s?oc=5",
-      "extracted_count": 0
-    },
-    {
-      "artist": "宇多田ヒカル",
-      "title": "米津玄師ツアー千秋楽に宇多田ヒカルが登場！ 初のコラボステージで「JANE DOE」披露（クランクイン！）",
-      "source": "Yahoo!ニュース",
-      "published_at": "2026-12-24",
-      "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE5uTDd4YlF2ZnNJbGZWZTBzeWhNbUVjck5JcTVsdkRkc1ZXUlZSSldoY2xISTdna19VMWpvODdnb0ZLY29CcURmdno4dlh4NGFXSTFYVERaYXRYNDFRWklONUhqQXVjSjV3TG4wTnFBaTM1OG9kSnRocE9yNDNhMUk?oc=5",
-      "extracted_count": 0
-    },
-    {
-      "artist": "宇多田ヒカル",
-      "title": "米津玄師、“サメ”にまたがり熱唱 宇多田ヒカルがサプライズ登場したアリーナツアー千秋楽",
-      "source": "日テレNEWS NNN",
-      "published_at": "2026-12-24",
-      "url": "https://news.google.com/rss/articles/CBMifEFVX3lxTE1HVlpONVRWUTlUTUZCQ0JySkdPVXlUVjRJeWdTRS1Ec0R5dEtISml2YVY4Yjg4ZlFhT0taNnpTYkEyUzk2ZURJcm5aMmdKbENSWU9YYmw1TVl0UTdza3VaZll2bGtTdWoyaVd1eFVqelFTdUEtVEp4NzdXRGo?oc=5",
+      "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE4xMG9nNFVUOFBta0dURV92VFNJXzBSOWpoamw1dnV4dUtLSGNkay1VSzl4dWlQcVlQM3BXWnY4OWJVdFVUVGNUcW4yZVl3dUJ5cXk0dEJOendrNm9oTEU5TVFCQl9Idkxx?oc=5",
       "extracted_count": 0
     },
     {
@@ -1876,6 +1877,22 @@
       "extracted_count": 0
     },
     {
+      "artist": "宇多田ヒカル",
+      "title": "米津玄師ツアー千秋楽に宇多田ヒカルが登場！ 初のコラボステージで「JANE DOE」披露（クランクイン！）",
+      "source": "Yahoo!ニュース",
+      "published_at": "2026-12-24",
+      "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE5uTDd4YlF2ZnNJbGZWZTBzeWhNbUVjck5JcTVsdkRkc1ZXUlZSSldoY2xISTdna19VMWpvODdnb0ZLY29CcURmdno4dlh4NGFXSTFYVERaYXRYNDFRWklONUhqQXVjSjV3TG4wTnFBaTM1OG9kSnRocE9yNDNhMUk?oc=5",
+      "extracted_count": 0
+    },
+    {
+      "artist": "宇多田ヒカル",
+      "title": "米津玄師、ツアー“GHOST”国内千秋楽で宇多田ヒカルと共演 初コラボ・ステージで「JANE DOE」を披露（CDJournal）",
+      "source": "Yahoo!ニュース",
+      "published_at": "2026-12-24",
+      "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE9iMnp0QnZENGlzR0kxVERhQm9STjZYMERkNEk4cjZTa0tMUHlvaXpVelk5cFlJWjFWa1htTFM5Tkpic2MxTERFTzRienNzWEJIWUdMLU9YT2xhZW4ycUo2aktJcm81SEJIYnpyYW5qSG9zQlhJN0hiQWhQSVdmYVk?oc=5",
+      "extracted_count": 0
+    },
+    {
       "artist": "米津玄師",
       "title": "画像・写真 | 米津玄師、ツアー千秋楽に宇多田ヒカルがサプライズ登場 ヒット曲「JANE DOE」を2人で初めてライブ披露 7枚目",
       "source": "オリコンニュース",
@@ -1885,10 +1902,10 @@
     },
     {
       "artist": "米津玄師",
-      "title": "米津玄師ツアー千秋楽に宇多田ヒカルが登場！ 初のコラボステージで「JANE DOE」披露（クランクイン！）",
+      "title": "米津玄師、ツアー千秋楽に宇多田ヒカルがサプライズ登場 ヒット曲「JANE DOE」を2人で初めてライブ披露（オリコン）",
       "source": "Yahoo!ニュース",
       "published_at": "2026-12-24",
-      "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE5uTDd4YlF2ZnNJbGZWZTBzeWhNbUVjck5JcTVsdkRkc1ZXUlZSSldoY2xISTdna19VMWpvODdnb0ZLY29CcURmdno4dlh4NGFXSTFYVERaYXRYNDFRWklONUhqQXVjSjV3TG4wTnFBaTM1OG9kSnRocE9yNDNhMUk?oc=5",
+      "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE9uYzF5d05MaVVzV2ZsMnZzeGltLUFuUXh3T2I1eEtIMWdtUW9BNGpkZ0NWVjRpOU9nQ01GRFBRR1g1YllvU2dqdkd0TTFrNk40azNROVhEVTBibEVVUTdPakJPd2NnQTVXOUoxSkcybV96MmZpN2RRbk1MRUFWbVk?oc=5",
       "extracted_count": 0
     },
     {
@@ -1901,18 +1918,18 @@
     },
     {
       "artist": "米津玄師",
-      "title": "米津玄師、“サメ”にまたがり熱唱 宇多田ヒカルがサプライズ登場したアリーナツアー千秋楽",
-      "source": "日テレNEWS NNN",
-      "published_at": "2026-12-24",
-      "url": "https://news.google.com/rss/articles/CBMifEFVX3lxTE1HVlpONVRWUTlUTUZCQ0JySkdPVXlUVjRJeWdTRS1Ec0R5dEtISml2YVY4Yjg4ZlFhT0taNnpTYkEyUzk2ZURJcm5aMmdKbENSWU9YYmw1TVl0UTdza3VaZll2bGtTdWoyaVd1eFVqelFTdUEtVEp4NzdXRGo?oc=5",
-      "extracted_count": 0
-    },
-    {
-      "artist": "米津玄師",
       "title": "米津玄師アリーナツアーに宇多田ヒカルが参戦！「チェンソーマン レゼ篇」EDでコラボ、IRIS OUTでは“サメ”に乗って歌唱【レポ】",
       "source": "アニメ！アニメ！",
       "published_at": "2026-12-24",
       "url": "https://news.google.com/rss/articles/CBMiYkFVX3lxTFBjM202M3NzUE9hLTZIZnIxZHFEbGs1RWpXNDBabVVnMmZVY01qaUR4OU1UWTVCUUxPTGE4cEM5bnZNQ2JhQkxRcDllTmc0MF9MMm1xYzNxdnp5LXdZcHNmalVR?oc=5",
+      "extracted_count": 0
+    },
+    {
+      "artist": "米津玄師",
+      "title": "米津玄師、“サメ”にまたがり熱唱 宇多田ヒカルがサプライズ登場したアリーナツアー千秋楽",
+      "source": "日テレNEWS NNN",
+      "published_at": "2026-12-24",
+      "url": "https://news.google.com/rss/articles/CBMifEFVX3lxTE1HVlpONVRWUTlUTUZCQ0JySkdPVXlUVjRJeWdTRS1Ec0R5dEtISml2YVY4Yjg4ZlFhT0taNnpTYkEyUzk2ZURJcm5aMmdKbENSWU9YYmw1TVl0UTdza3VaZll2bGtTdWoyaVd1eFVqelFTdUEtVEp4NzdXRGo?oc=5",
       "extracted_count": 0
     },
     {
@@ -1937,14 +1954,6 @@
       "source": "山陽新聞",
       "published_at": "2026-12-23",
       "url": "https://news.google.com/rss/articles/CBMi2AJBVV95cUxQdDNLUFdlSHo2dzVSMDFncXpWM0pvNjBsZmZvOHJOOGZkelVGWjljRGtVZmN0c0ZUUkVZcXRzWS1VdGhhQXVaZ0lXeUJ4dFRJZjRtZjNGTE1IQ3FVampvV0cxM29iRHBHM282ZjRxS3JiMllKX2xmc21SLXk1ckV5ZW1jZFp2MEpXSjUyeGRMMC1VWDF2eWxpS1dBSjBWUjVHQXptT2tMZ1p1YWVXOVRtN182VEw1Y3pGaldDTDQ1UjR1bmVBbkREZ25YMHdDR2hzYkFIcjdMSC1OekFtMDNMUjVhWTluYjY0QTlUa2RvMG9WRmJBay1hX0RiaFZLY0x2ck0zcGVxVU5qSEdZOF9OdzdUa1F6ZGZsX0pJZUhwcmxyQlRHaXliNG8ySDl2ZmdfZDFFeGRDcFVWTC1yX3h2ZENNMXluaXV3OFNrNzlMbGVXU2hBZlZsZQ?oc=5",
-      "extracted_count": 0
-    },
-    {
-      "artist": "宇多田ヒカル",
-      "title": "米津玄師が向き合い続けた“GHOST”の正体とは 宇多田ヒカルも駆けつけたツアー千秋楽（ライブレポート）",
-      "source": "ナタリー",
-      "published_at": "2026-12-23",
-      "url": "https://news.google.com/rss/articles/CBMiTEFVX3lxTE9xNWk1QVJ0c2VCUEM4MG4zeHRhSmlsTVRLc014RzZLWGdVeXZlbVhMX3dObWd5Z3hlaTA5aGJ2b3VSa3lYdFFsNVRYZk0?oc=5",
       "extracted_count": 0
     },
     {
@@ -1988,6 +1997,14 @@
       "extracted_count": 0
     },
     {
+      "artist": "SPITZ",
+      "title": "スピッツ SPITZ JAMBOREE TOUR '23-'24 \"HIMITSU STUDIO\"セットリスト全公演まとめ - もとりょこblog -",
+      "source": "もとりょこblog -",
+      "published_at": "2026-12-22",
+      "url": "https://news.google.com/rss/articles/CBMiSkFVX3lxTFB0RHB5SlUxa2NpMmJkd3RHRWF1MTZ4SnhBcVIza3A0d0ZVRURwMjI0bjYtNjNFbmt4VXBKMXN4Nkt0RDRaNGE2Qmhn?oc=5",
+      "extracted_count": 0
+    },
+    {
       "artist": "RADWIMPS",
       "title": "RADWIMPSのセトリ定番曲15選！初心者向けライブ予習ガイド - もとりょこblog -",
       "source": "もとりょこblog -",
@@ -2001,7 +2018,7 @@
       "source": "OTOTOY",
       "published_at": "2026-12-21",
       "url": "https://ototoy.jp/news/133400",
-      "extracted_count": 0
+      "extracted_count": 2
     },
     {
       "artist": "藤井 風",
@@ -2009,6 +2026,14 @@
       "source": "ナタリー",
       "published_at": "2026-12-21",
       "url": "https://natalie.mu/music/news/703935",
+      "extracted_count": 0
+    },
+    {
+      "artist": "藤井 風",
+      "title": "吉瀬美智子、藤井風ライブ鑑賞報告も「黙っているべき」一部で反発の声…“1人参戦”タレントには称賛も（SmartFLASH）",
+      "source": "Yahoo!ニュース",
+      "published_at": "2026-12-21",
+      "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE5yM0dFcDFfMXMzeW9IbDJXbWxqb3BRMWN1MkdwUU1nSnZXR3RHX0pBaFNWOHZGcWdvRVBhMXRkektjZ2xPUHdMRWVLajdNVXlYMWhoRDlXeTBzSWV5QjZsM3ZnWTUwZlVPX2xDcUk1RXZJQ3hwNHZ2MDlxUGd3YTQ?oc=5",
       "extracted_count": 0
     },
     {
@@ -2028,27 +2053,27 @@
       "extracted_count": 0
     },
     {
+      "artist": "Vaundy",
+      "title": "Vaundy DOME TOUR 2026 \"SILENCE\" 全公演セットリストまとめ - もとりょこblog -",
+      "source": "もとりょこblog -",
+      "published_at": "2026-12-20",
+      "url": "https://news.google.com/rss/articles/CBMiSkFVX3lxTE9lSW1YTDFnTEJFT0VjY0ZwQnc4SWdqVzR1U09ydkp4eXdxSkhZZ2g5MzJNQ09Ga3BGYzlMUEFyUjlvZ1NqaUdleEhn?oc=5",
+      "extracted_count": 0
+    },
+    {
+      "artist": "RADWIMPS",
+      "title": "RADWIMPS 20th ANNIVERSARY LIVE TOUR 全公演セットリストまとめ - もとりょこblog -",
+      "source": "もとりょこblog -",
+      "published_at": "2026-12-20",
+      "url": "https://news.google.com/rss/articles/CBMiSkFVX3lxTE9OME9XZk5pTHRib0VFTnE1Tm5PY2VvY0NuajN4ZVhTS2xFOHY4U0VYeXN2WGxkWlpiRDBISmhqdWxpYUVMNzJxVS1R?oc=5",
+      "extracted_count": 0
+    },
+    {
       "artist": "ONE OK ROCK",
       "title": "ONE OK ROCK DETOX JAPAN TOUR 2025 全公演セットリストまとめ - もとりょこblog -",
       "source": "もとりょこblog -",
       "published_at": "2026-12-19",
       "url": "https://news.google.com/rss/articles/CBMiSkFVX3lxTE5vNHRacVBKbmdRVGFqZWxGclNPbElEdzczVS1lZE5OOGc1U1psNlc5bTdIdVNaMV9vc0UzOGZIOUpRWFBud3JTN3V3?oc=5",
-      "extracted_count": 0
-    },
-    {
-      "artist": "ONE OK ROCK",
-      "title": "ONE OK ROCK AMBITIONS EUROPEAN TOUR 2017全公演セットリストまとめ - もとりょこblog -",
-      "source": "もとりょこblog -",
-      "published_at": "2026-12-19",
-      "url": "https://news.google.com/rss/articles/CBMiSkFVX3lxTE9ZSTY0YWtLNzBLOFdZWDc5bWRCWUhCY1lLTFJ2enpnNVJnYWNna1gwTWVFYTZMMzcyU1hOSGRZeXlhYlBCSDN4SlV3?oc=5",
-      "extracted_count": 0
-    },
-    {
-      "artist": "藤井 風",
-      "title": "藤井風ライブ映像 無料公開の意義",
-      "source": "Yahoo!ニュース",
-      "published_at": "2026-12-18",
-      "url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE1rUFpmMjl0c2ZIQ2NWMmdRRWJGR19LNjFLUWxEcEdOVnduSXctSDhJc1BpZXVabEtpZzBlVzU5WW8zZU9sLWlOZi03M0Y3dFpZ?oc=5",
       "extracted_count": 0
     },
     {
@@ -2073,6 +2098,14 @@
       "source": "リアルサウンド",
       "published_at": "2026-12-15",
       "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTFA3SmhvYmxxdWpDYllsVXdTbGFocFdGeEl1SmtNNXBoYnNWSFktcEx0ZUpVcmtEVXJUbVZ2RVpqS2VVZk9TOGhRcXYyb1lkTnhjZlkwb1ZtdG84Z9IBX0FVX3lxTE9nSWZHQkEyQzlxWm1KMUFtM2Y4STNKdjBhVlpSUDVRRjNHV3RNQTVfQ0NuWmlvMzJwYzJEaEZ0aGJtNm5WbTQySUwyS2xIM19mX3UwY2FFd21LbGhkQ1A4?oc=5",
+      "extracted_count": 0
+    },
+    {
+      "artist": "ONE OK ROCK",
+      "title": "ONE OK ROCK、『DETOX』ツアーの最終章がIGアリーナより開幕 YAOのサプライズパフォーマンスも",
+      "source": "山陽新聞",
+      "published_at": "2026-12-15",
+      "url": "https://news.google.com/rss/articles/CBMihgFBVV95cUxNd0JfVWpEcl82SGZYWXdTQ1VFR1RDMEZkSXBBMUpjaTRNXzFfMXpvdlJ5NXlOdzgyUUpESFV6NnVCU2NSU1FkZm1PVWtucEJjdlJyMEZzSUpoRm5GM3NoWkRFNHZGRjhFRUtqOHZveW1IRjY5N1pwN2tyb1c1SEpSdVAxQ1RIZw?oc=5",
       "extracted_count": 0
     },
     {
@@ -2141,6 +2174,14 @@
     },
     {
       "artist": "椎名林檎",
+      "title": "椎名林檎＞今年の全国ツアー11月の最終公演を来年3月にWOWOWで独占放送・配信 過去の全国ツアーや歴代「党大会」ライブも（MANTANWEB）",
+      "source": "Yahoo!ニュース",
+      "published_at": "2026-12-04",
+      "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE9MSkg1NkxIRGdtVDF0YWt0N3FZREZudG5UdnRMWFdNSWFYNzFtY1czM2V2bGxsMmRsQk1uR1otSk10U2pFNEVGNWs5R0tkUDB6Zmo2c1NjV2xMN1VvbVNwbU5lYjBucVZRX3hDUmJhODRMYlVvMEtWRzhRdWNoWGc?oc=5",
+      "extracted_count": 0
+    },
+    {
+      "artist": "椎名林檎",
       "title": "椎名林檎の全国ツアー「椎名林檎と彼奴等と試す煩悩菩提」がWOWOWで2027年3月に独占放送・配信！歴代の“彼奴等”ツアーや「党大会」ライブの模様を合わせて計6番組を同月に一挙お届け！",
       "source": "PR TIMES",
       "published_at": "2026-12-04",
@@ -2180,43 +2221,11 @@
       "extracted_count": 0
     },
     {
-      "artist": "ONE OK ROCK",
-      "title": "（写真）ONE OK ROCK「Fever」ライブパフォーマンスビデオ公開 ロサンゼルスの砂漠で撮影",
-      "source": "クランクイン！",
-      "published_at": "2026-12-01",
-      "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTFAxeVB5XzliWktPdy1aNmZmR3dDZXlNVDBfVTN5anhNenNyMmg2RXhISnlrazRIS1FLbGRXUEc1ZUlkQk9yT2pmSDRHdUktZ0xPQk9hclJaOFRrQQ?oc=5",
-      "extracted_count": 0
-    },
-    {
       "artist": "King Gnu",
       "title": "ライブに行くならPontaパス King Gnu 10th Anniversary Opening Live “KICKOFF”Pontaパス先行が決定！！",
       "source": "PR TIMES",
       "published_at": "2026-11-30",
       "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTE9wb05zTUdOeTU4WGJ5VUlRQlF0MVk3TXpGdVhtVjJaMXVPWnEtdy1jdUZORnB5dFc4cE5sTnZkTXU4ZTk5SVVyMmw3eFhKZ05VWkdmUTZJZDc0S1dmWnQ4NWN3M0NkU3QtZ3hV?oc=5",
-      "extracted_count": 0
-    },
-    {
-      "artist": "RADWIMPS",
-      "title": "【JAPAN最新号】RADWIMPS、初のFCツアー「ユーリンチー」おかわり追加公演レポ＋話題の最新曲“夕星-ゆうづつ-”“汝、星のごとく”“娑婆堕罵 -Shabadaba-”徹底レビュー",
-      "source": "rockinon.com",
-      "published_at": "2026-11-30",
-      "url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE13X0V2d0tZNzZySE5TUWRNM09lQ1VUaFlPUFRSSzJ4SzVFdDh6OXM3c1FFT2QzNEJ3Yzd4akhxR2VXSm9rc2c3aThnaTk0MUxL?oc=5",
-      "extracted_count": 0
-    },
-    {
-      "artist": "あいみょん",
-      "title": "神戸に「あいみょん」が来るみたい。『全国ツアー』で、ジーライオンアリーナでの全4公演が決定",
-      "source": "神戸ジャーナル",
-      "published_at": "2026-11-28",
-      "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE1oWlVsZm1idHFheVRQamd6VTVEaWxsR2NrNmFiYTB5QmJRNVYwNFlzb0owUEdtYnZIdjJncHhwTENjOFRfLUZGNkc3TTJpYXpVZlA2U2dPOE9DWWU4TFE?oc=5",
-      "extracted_count": 0
-    },
-    {
-      "artist": "RADWIMPS",
-      "title": "RADWIMPS、FCツアー追加公演より「娑婆堕罵 -Shabadaba-」ライブ初披露映像を公開",
-      "source": "Billboard JAPAN",
-      "published_at": "2026-11-25",
-      "url": "https://www.billboard-japan.com/d_news/detail/167771",
       "extracted_count": 0
     }
   ]
