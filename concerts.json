@@ -1,5 +1,5 @@
 {
-  "updated_at": "2027-01-01 04:04 JST",
+  "updated_at": "2027-01-01 12:51 JST",
   "artists": [
     {
       "name": "藤井 風",
@@ -1879,6 +1879,14 @@
       "extracted_count": 0
     },
     {
+      "artist": "米津玄師",
+      "title": "米津玄師さん、台北ドームで世界ツアー開幕 8万4000人来場（みんなの経済新聞ネットワーク）",
+      "source": "Yahoo!ニュース",
+      "published_at": "2026-12-28",
+      "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTFB2MVE3YlRmRjRZbHJHMndtN1l0ME1ua0RhVlkyV202WWVmMm40OUlTNmRlb3ZxcWhGNGpHOThtUXlUZWJCTFhyeEdfaVIybFZ2SGtpUk4tVFRaenFtZ0ljR2ZTR29vbFZnWjVlTXJVMFd0NFJEUm1YUkRRb1RVQUk?oc=5",
+      "extracted_count": 0
+    },
+    {
       "artist": "ヨルシカ",
       "title": "ヨルシカ、ライブ映像作品『ヨルシカLIVE「盗作」』全編公開",
       "source": "Billboard JAPAN",
@@ -1992,14 +2000,6 @@
     },
     {
       "artist": "King Gnu",
-      "title": "【紅白】King Gnu、4年ぶりの出場を発表 来年にバンド10周年「周年前夜にこのような晴れ舞台をいただけて光栄」【コメントあり】",
-      "source": "オリコンニュース",
-      "published_at": "2026-12-24",
-      "url": "https://www.oricon.co.jp/news/2502011/full/",
-      "extracted_count": 0
-    },
-    {
-      "artist": "King Gnu",
       "title": "【King Gnu セトリ】CEN+RAL Tour 2026 全公演セットリストまとめ - もとりょこblog -",
       "source": "もとりょこblog -",
       "published_at": "2026-12-24",
@@ -2081,9 +2081,9 @@
     {
       "artist": "toe",
       "title": "toeが出演決定、福岡の音楽酒場TRESOLが15周年記念ライブをDRUM LOGOSで開催",
-      "source": "音楽業界総合情報サイト",
+      "source": "エンタメ特化型情報メディア スパイス",
       "published_at": "2026-12-24",
-      "url": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE5LTU1jVV9OdlpTbi1KcG1FdnB0UUppSFBwdFJTbzM0RkItTFRySTBieEVRU3gwQTUxUE1iaFlzME84ay1CVVZOUERXMUxibkdXMkE?oc=5",
+      "url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE1tcE9fLXBtQUVZN0VqeVV6UDNLYzc2VDE3cmN1ZWdfaG1SRGF5dGNMWTBfemJKa0NVRGU2WTBGMURITm1zLWxyeEI3ZmhzT2fSAVRBVV95cUxQU1VNMUkyd21jbTdLWDgzMTBGcXRIbVNSS1E3b2JfNnl5S2tqZDE4eDM3ZFllUExTQVY1ZnVPVWVIUW9RNnhnY050TUxrQjdYTFprZWQ?oc=5",
       "extracted_count": 0
     },
     {
@@ -2104,14 +2104,6 @@
     },
     {
       "artist": "米津玄師",
-      "title": "【ライブレポート】米津玄師『GHOST』が示した“現代の理想的なライブ” 宇多田ヒカルとの共演、そして「ついてきてくれますか」に宿る信頼",
-      "source": "THE FIRST TIMES",
-      "published_at": "2026-12-23",
-      "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE56Z21GeU9fT2c1cF9KWk05WjVTdnNsX2tRaGtva2ZJRzBCMXVZaHhIa1pNWGlNOWh0TnRDbzNvazJOdEZiUXRMbWlJTEpWdGp4V240MVJmVHgtaG8?oc=5",
-      "extracted_count": 0
-    },
-    {
-      "artist": "米津玄師",
       "title": "米津玄師が向き合い続けた“GHOST”の正体とは 宇多田ヒカルも駆けつけたツアー千秋楽",
       "source": "ナタリー",
       "published_at": "2026-12-23",
@@ -2120,10 +2112,10 @@
     },
     {
       "artist": "米津玄師",
-      "title": "「米津玄師 2026 TOUR / GHOST」ライブレポート - 米津玄師 official site「REISSUE RECORDS」",
-      "source": "米津玄師 official site「REISSUE RECORDS」",
+      "title": "「米津玄師 2026 TOUR / GHOST」神奈川・Kアリーナ横浜公演の様子。",
+      "source": "ナタリー",
       "published_at": "2026-12-23",
-      "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE9FdjU4TURRSVR0SjVaM2laYjlVaVp0OWNVZ2Ruak5uWFcwcldqTFM2SncyaXhSdVFkTC1nV3FVYVphaGRYQ1dYc2w3T25kS01FNElJUGxYYUlfQmtfcjJWQkM4cGFqeE9ISWJiMw?oc=5",
+      "url": "https://natalie.mu/music/gallery/news/704306/3057609",
       "extracted_count": 0
     },
     {
@@ -2153,9 +2145,9 @@
     {
       "artist": "あいみょん",
       "title": "＜ライブレポート＞あいみょん、デビュー11年目を日本武道館で迎える――「幸せと思っては音楽ができなかった」10年を超えて得たものとは",
-      "source": "Billboard JAPAN",
+      "source": "Yahoo!ニュース",
       "published_at": "2026-12-22",
-      "url": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE5oWU1IdWJrWFVHZnQxMUxnRTR0MHZ2dTd3T25HUWRFSW9qLU56LW5NOXRGVW9MTkpsVDBPNnRmUFFpUTZkcDZOdllqeWpLdzNudlhVb1FOaGdMVml3cWpiVGln?oc=5",
+      "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE5STWVqYnhyVjRac1NUeVVTLXVtdGc5SnJUaDlWNUw3RDlyNFQ4SG9sMkhRRVFZNThVckVxTVJYR3c1LUZ2SUFkWDltcDREYkMwTl8zOWhERW9Rc2tJeFdPbjdrc3Z1VGJxeDdYa0NvYWk4ZlNFSUo3a25KUmNKWVU?oc=5",
       "extracted_count": 0
     },
     {
@@ -2228,6 +2220,14 @@
       "source": "Yahoo!ニュース",
       "published_at": "2026-12-18",
       "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTFBoZ1Y4WUVrT2ljZ01rS2t3SFRzTHJ4T3d3cmJ4ZFVuYzE2SjJFOUk1MXdJejBWd09SV0hGRWhmYjRDdU5mTXVTRmsxd0tISG1Sa3lKMTUwT0RLcUJhZjFBZVE0Nm1Tb1hFdGE2MGF6a3d2ZHJCTjZfcGRSVmxqX3c?oc=5",
+      "extracted_count": 0
+    },
+    {
+      "artist": "藤井 風",
+      "title": "Fujii Kaze（藤井 風）、サングラスに愛のメッセージ「好きやねん」　ツアー大阪公演オフショで多彩な表情",
+      "source": "リアルサウンド",
+      "published_at": "2026-12-15",
+      "url": "https://realsound.jp/2026/12/post-2614756.html",
       "extracted_count": 0
     },
     {
